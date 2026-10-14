@@ -12,8 +12,9 @@ export interface Professional {
 }
 
 export const BOOKING_URL = "https://topsalao.com/app/index.html?id=30506";
-export const WHATSAPP_URL = "https://wa.me/5524988214214";
-export const PHONE_DISPLAY = "(24) 98821-4214";
+export const WHATSAPP_URL =
+  "https://wa.me/5524988214214?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20barbearia%20Paulo%20e%20Soneli.";
+export const PHONE_DISPLAY = "+55 (24) 98821-4214";
 
 export const professionals: Professional[] = [
   {

@@ -204,3 +204,46 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Tesoura realista + penteado ---------- */
+@keyframes bg-scissor-approach {
+  0%, 100% { transform: translateX(26px); }
+  25%, 70% { transform: translateX(0); }
+}
+@keyframes bg-blade-top {
+  0%, 20% { transform: rotate(0deg); }
+  35% { transform: rotate(-14deg); }
+  48%, 100% { transform: rotate(0deg); }
+}
+@keyframes bg-blade-bottom {
+  0%, 20% { transform: rotate(0deg); }
+  35% { transform: rotate(14deg); }
+  48%, 100% { transform: rotate(0deg); }
+}
+@keyframes hair-trim {
+  0%, 45% { transform: scaleX(1); }
+  50%, 85% { transform: scaleX(0.9); }
+  100% { transform: scaleX(1); }
+}
+@keyframes hair-bit-fall {
+  0%, 46% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translate(6px, 70px) rotate(60deg); opacity: 0; }
+}
+@utility animate-bg-approach { animation: bg-scissor-approach 3.6s ease-in-out infinite; }
+@utility animate-bg-blade-top { animation: bg-blade-top 3.6s ease-in-out infinite; transform-origin: 120px 100px; }
+@utility animate-bg-blade-bottom { animation: bg-blade-bottom 3.6s ease-in-out infinite; transform-origin: 120px 100px; }
+@utility animate-hair-trim { animation: hair-trim 3.6s ease-in-out infinite; transform-origin: 30px 100px; }
+@utility animate-hair-bit { animation: hair-bit-fall 3.6s ease-in infinite; }
+
+/* ---------- Mascote em pé ---------- */
+@keyframes m-blade-l { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
+@keyframes m-blade-r { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
+@keyframes m-breathe { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.97); } }
+@keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes m-walk { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@utility animate-m-blade-l { animation: m-blade-l 1.8s ease-in-out infinite; transform-origin: 32px 40px; }
+@utility animate-m-blade-r { animation: m-blade-r 1.8s ease-in-out infinite; transform-origin: 32px 40px; }
+@utility animate-m-breathe { animation: m-breathe 2.6s ease-in-out infinite; transform-origin: 32px 76px; }
+@utility animate-m-blink { animation: m-blink 4s linear infinite; transform-box: fill-box; transform-origin: center; }
+@utility animate-m-walk { animation: m-walk 0.5s ease-in-out infinite; transform-origin: 32px 76px; }
