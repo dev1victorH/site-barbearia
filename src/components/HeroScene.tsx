@@ -195,7 +195,7 @@ export function HeroScene() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(58% 44% at 50% 46%, oklch(0.09 0.01 60 / 0.82), transparent 76%)",
+                "radial-gradient(72% 54% at 50% 46%, oklch(0.07 0.01 60 / 0.94), transparent 82%)",
             }}
           />
           <div
@@ -241,7 +241,7 @@ export function HeroScene() {
         <div
           ref={steamC}
           aria-hidden="true"
-          className="steam-layer z-30"
+          className="steam-layer z-[18]"
           style={{
             background:
               "radial-gradient(64% 58% at 48% 102%, oklch(0.93 0.02 85 / 0.4), transparent 82%), radial-gradient(52% 50% at 18% 102%, oklch(0.93 0.02 85 / 0.26), transparent 84%), radial-gradient(52% 50% at 84% 102%, oklch(0.93 0.02 85 / 0.26), transparent 84%)",
