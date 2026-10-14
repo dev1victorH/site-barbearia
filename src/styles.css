@@ -108,8 +108,8 @@
 }
 
 @keyframes shine-sweep {
-  0% { transform: translateX(-120%) skewX(-20deg); }
-  100% { transform: translateX(220%) skewX(-20deg); }
+  0% { transform: translateX(-260%) skewX(-20deg); }
+  100% { transform: translateX(360%) skewX(-20deg); }
 }
 
 @keyframes fade-slide-up {
@@ -172,6 +172,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
+    left: 0;
     width: 40%;
     background: linear-gradient(
       90deg,
@@ -179,7 +180,7 @@
       oklch(0.95 0.015 90 / 35%),
       transparent
     );
-    transform: translateX(-120%) skewX(-20deg);
+    transform: translateX(-260%) skewX(-20deg);
     pointer-events: none;
   }
   &:hover {
