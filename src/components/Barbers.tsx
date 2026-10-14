@@ -1,37 +1,136 @@
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { professionals } from "@/data/services";
 import { useServices } from "./services-context";
 
+gsap.registerPlugin(ScrollTrigger);
+
+/** Foto de trabalho exibida atrás do nome ativo. */
+const workPhoto: Record<string, string> = {
+  sol: "/images/cat-sobrancelha.webp",
+  paulo: "/images/corte-05.webp",
+  matheus: "/images/cat-tratamentos.webp",
+};
+
+function Arrow() {
+  return (
+    <svg viewBox="0 0 48 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-[0.28em] w-[0.56em]" aria-hidden="true">
+      <path d="M2 12h42M34 3l10 9-10 9" />
+    </svg>
+  );
+}
+
 export function Barbers() {
   const { openPro } = useServices();
+  const root = useRef<HTMLElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+  const [reduce, setReduce] = useState(false);
+  const n = professionals.length;
+
+  useEffect(() => {
+    const r = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setReduce(r);
+    if (r || !root.current || !list.current) return;
+    const ul = list.current;
+    const ctx = gsap.context(() => {
+      const state = { p: 0 };
+      const apply = () => {
+        const h = (ul.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
+        ul.style.transform = `translate3d(0, ${-(state.p * (n - 1) + 0.5) * h}px, 0)`;
+        setActive(Math.round(state.p * (n - 1)));
+      };
+      apply();
+      gsap.to(state, {
+        p: 1,
+        ease: "none",
+        onUpdate: apply,
+        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.6, onRefresh: apply },
+      });
+    }, root);
+    return () => ctx.revert();
+  }, [n]);
+
+  const current = professionals[active]!;
+
+  if (reduce) {
+    return (
+      <section id="barbeiros" className="px-6 py-24">
+        <span className="label-caps block text-gold">Quem cuida de você</span>
+        <ul className="mt-8 space-y-10">
+          {professionals.map((p) => (
+            <li key={p.id}>
+              <button onClick={() => openPro(p.id)} className="flex w-full items-center justify-between gap-4 text-left font-display text-[17vw] uppercase leading-none md:text-[12vw]">
+                {p.name} <Arrow />
+              </button>
+              <p className="mt-2 text-sm text-muted-foreground">{p.specialties}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  }
 
   return (
-    <section id="barbeiros" className="bg-background py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-6">
-        <span className="label-caps block text-center text-gold">Quem cuida de você</span>
-        <h2 className="mt-4 text-center font-display text-4xl sm:text-5xl">Nossos barbeiros</h2>
-
-        <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6">
-          {professionals.map((p) => (
-            <article key={p.id} className="group flex flex-col items-center text-center">
-              <div className="blade-clip duotone portrait-fade aspect-[4/5] w-full max-w-xs overflow-hidden">
-                <img
-                  src={`/images/barbeiro-${p.id}.webp`}
-                  alt={`${p.name}, da equipe da Barbearia Paulo e Soneli`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <h3 className="mt-6 font-display text-3xl uppercase tracking-wide">{p.name}</h3>
-              <p className="mt-2 max-w-xs text-sm text-muted-foreground">{p.specialties}</p>
-              <button
-                onClick={() => openPro(p.id)}
-                className="mt-5 border-b border-gold-soft/60 pb-0.5 text-sm text-gold-soft transition-colors hover:border-gold-soft hover:text-cream"
-              >
-                Ver serviços
-              </button>
-            </article>
+    <section id="barbeiros" ref={root} className="relative" style={{ height: `${100 + n * 70}svh` }}>
+      <div className="sticky top-0 h-svh overflow-hidden">
+        {/* Fotos de trabalho atrás da linha ativa: reveal horizontal por clip-path */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 h-[clamp(150px,19vw,300px)] -translate-y-1/2">
+          {professionals.map((p, i) => (
+            <div
+              key={p.id}
+              className="absolute inset-0 overflow-hidden transition-[clip-path] duration-700 ease-[cubic-bezier(.7,0,.2,1)]"
+              style={{ clipPath: i === active ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
+            >
+              <img src={workPhoto[p.id]} alt="" loading="lazy" className="h-full w-full object-cover" style={{ filter: "brightness(0.4) saturate(0.8)" }} />
+            </div>
           ))}
         </div>
+
+        {/* Coluna de especialidades */}
+        <div className="absolute inset-x-6 top-20 z-10 md:inset-x-auto md:left-8 md:top-1/2 md:w-[24%] md:-translate-y-1/2">
+          <span className="label-caps block text-gold">Quem cuida de você</span>
+          <div className="mt-4 flex items-center gap-4 md:block">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35 }}
+                className="flex items-center gap-4 md:block"
+              >
+                <img
+                  src={`/images/barbeiro-${current.id}.webp`}
+                  alt={`${current.name}, da equipe da Barbearia Paulo e Soneli`}
+                  className="blade-clip duotone h-20 w-16 shrink-0 object-cover object-top md:h-40 md:w-32"
+                />
+                <p className="max-w-xs text-sm text-muted-foreground md:mt-5 md:text-base">{current.specialties}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Lista gigante */}
+        <ul ref={list} className="absolute inset-x-0 top-1/2 z-10 will-change-transform md:left-[30%]">
+          {professionals.map((p, i) => (
+            <li key={p.id}>
+              <button
+                onClick={() => openPro(p.id)}
+                aria-label={`Ver serviços de ${p.name}`}
+                className="group flex w-full items-center justify-between gap-4 px-6 py-[0.08em] text-left font-display text-[17vw] uppercase leading-none text-foreground transition-opacity duration-500 md:pr-10 md:text-[12vw]"
+                style={{ opacity: i === active ? 1 : 0.2 }}
+              >
+                <span>{p.name}</span>
+                <span className="text-gold transition-transform duration-300 group-hover:translate-x-3">
+                  <Arrow />
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
