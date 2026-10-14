@@ -10,6 +10,7 @@ import { Gallery } from "@/components/Gallery";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,6 +37,7 @@ function Index() {
   return (
     <ServicesProvider>
       <div className="relative min-h-screen overflow-x-hidden">
+        <SmoothScroll />
         {/* Grão de filme sutil sobre o site inteiro */}
         <div aria-hidden="true" className="film-grain" />
 
