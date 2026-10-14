@@ -40,7 +40,7 @@ const steps = [
 ];
 
 function Index() {
-  const [activeId, setActiveId] = useState(professionals[0].id);
+  const [activeId, setActiveId] = useState(professionals[0]!.id);
   const active = professionals.find((p) => p.id === activeId)!;
 
   return (
