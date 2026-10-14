@@ -1,17 +1,11 @@
 import { professionals } from "@/data/services";
 import { useServices } from "./services-context";
 
-const photos: Record<string, string> = {
-  sol: "/images/barbeiro-sol.webp",
-  paulo: "/images/barbeiro-paulo.webp",
-  matheus: "/images/barbeiro-matheus.webp",
-};
-
 export function Barbers() {
   const { openPro } = useServices();
 
   return (
-    <section id="barbeiros" className="py-24 sm:py-32">
+    <section id="barbeiros" className="bg-background py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <span className="label-caps block text-center text-gold">Quem cuida de você</span>
         <h2 className="mt-4 text-center font-display text-4xl sm:text-5xl">Nossos barbeiros</h2>
@@ -19,12 +13,12 @@ export function Barbers() {
         <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6">
           {professionals.map((p) => (
             <article key={p.id} className="group flex flex-col items-center text-center">
-              <div className="blade-clip aspect-[4/5] w-full max-w-xs overflow-hidden">
+              <div className="blade-clip duotone aspect-[4/5] w-full max-w-xs overflow-hidden">
                 <img
-                  src={photos[p.id]}
-                  alt={`Detalhe do trabalho de ${p.name}`}
+                  src={`/images/barbeiro-${p.id}.webp`}
+                  alt={`${p.name}, da equipe da Barbearia Paulo e Soneli`}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
               <h3 className="mt-6 font-display text-3xl uppercase tracking-wide">{p.name}</h3>

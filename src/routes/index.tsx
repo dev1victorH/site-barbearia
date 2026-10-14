@@ -1,7 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicesProvider } from "@/components/services-context";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { IntroCurtain } from "@/components/IntroCurtain";
 import { HeroScene } from "@/components/HeroScene";
 import { Manifesto } from "@/components/Manifesto";
+import { ExpandImage } from "@/components/ExpandImage";
+import { BladeImages } from "@/components/BladeImages";
 import { Barbers } from "@/components/Barbers";
 import { Categories } from "@/components/Categories";
 import { Services } from "@/components/Services";
@@ -10,7 +14,6 @@ import { Gallery } from "@/components/Gallery";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,14 +39,17 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <ServicesProvider>
-      <div className="relative min-h-screen overflow-x-hidden">
+      <div className="relative min-h-screen overflow-x-clip">
         <SmoothScroll />
+        <IntroCurtain />
         {/* Grão de filme sutil sobre o site inteiro */}
         <div aria-hidden="true" className="film-grain" />
 
         <main>
           <HeroScene />
           <Manifesto />
+          <ExpandImage />
+          <BladeImages />
           <Barbers />
           <Categories />
           <Services />

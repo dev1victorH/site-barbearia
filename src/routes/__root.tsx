@@ -110,6 +110,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <noscript>
+          <style>{".hero-photo{opacity:1!important}.intro-curtain{display:none!important}"}</style>
+        </noscript>
         {children}
         <Scripts />
       </body>
