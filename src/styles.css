@@ -213,6 +213,7 @@
 .duotone > img {
   mix-blend-mode: luminosity;
   opacity: 0.94;
+  filter: brightness(0.72) contrast(1.08);
 }
 
 /* Retratos: as bordas do recorte se dissolvem no fundo da seção */
