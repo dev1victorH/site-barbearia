@@ -1,5 +1,5 @@
 import { useState, type MouseEvent, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface AnimatedButtonProps {
@@ -25,6 +25,19 @@ export function AnimatedButton({
   const reduce = useReducedMotion();
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const external = href.startsWith("http");
+  // Efeito magnético (desktop): o botão segue levemente o cursor.
+  const mx = useSpring(useMotionValue(0), { stiffness: 220, damping: 18 });
+  const my = useSpring(useMotionValue(0), { stiffness: 220, damping: 18 });
+  const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left - r.width / 2) * 0.25);
+    my.set((e.clientY - r.top - r.height / 2) * 0.35);
+  };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
 
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -40,15 +53,18 @@ export function AnimatedButton({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-lg border-2 border-gold"
           animate={{ scale: [1, 1.25], opacity: [0.6, 0] }}
-          transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1.3, ease: "easeOut" }}
+          transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1.8, ease: "easeOut" }}
         />
       )}
       <motion.a
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         onClick={onClick}
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+        style={{ x: mx, y: my }}
         aria-label={ariaLabel}
-        whileHover={reduce ? {} : { y: -2, scale: 1.04, boxShadow: "0 10px 28px -8px var(--gold)" }}
+        whileHover={reduce ? {} : { scale: 1.04, boxShadow: "0 10px 28px -8px var(--gold)" }}
         whileTap={reduce ? {} : { scale: 0.97 }}
         transition={{ type: "spring", stiffness: 400, damping: 22 }}
         className={cn(

@@ -14,6 +14,8 @@ import { Gallery } from "@/components/Gallery";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { ToneZone } from "@/components/ToneZone";
+import { CustomCursor } from "@/components/CustomCursor";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,16 +52,24 @@ function Index() {
           <Manifesto />
           <ExpandImage />
           <BladeImages />
-          <Barbers />
-          <Categories />
-          <Services />
-          <Steps />
-          <Gallery />
-          <FinalCta />
         </main>
-
-        <Footer />
+        <ToneZone>
+          <div data-tone="charcoal"><Barbers /></div>
+          <div data-tone="cream">
+            <Categories />
+            <Services />
+          </div>
+          <div data-tone="copper">
+            <Steps />
+            <Gallery />
+          </div>
+          <div data-tone="charcoal">
+            <FinalCta />
+            <Footer />
+          </div>
+        </ToneZone>
         <WhatsAppFloat />
+        <CustomCursor />
       </div>
     </ServicesProvider>
   );
