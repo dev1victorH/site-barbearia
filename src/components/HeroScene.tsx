@@ -195,7 +195,7 @@ export function HeroScene() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(72% 54% at 50% 46%, oklch(0.07 0.01 60 / 0.94), transparent 82%)",
+                "radial-gradient(80% 60% at 50% 46%, oklch(0.06 0.01 60 / 0.97), transparent 86%)",
             }}
           />
           <div
@@ -203,7 +203,7 @@ export function HeroScene() {
             className="wordmark-photo absolute inset-0 flex flex-col items-center justify-center text-center"
             style={{
               backgroundImage:
-                "url(/images/hero.webp), linear-gradient(180deg, oklch(0.58 0.07 80), oklch(0.4 0.09 70))",
+                "url(/images/hero.webp), linear-gradient(180deg, oklch(0.95 0.02 85), oklch(0.8 0.09 76))",
               backgroundBlendMode: "screen",
               filter: "drop-shadow(0 6px 26px oklch(0.05 0.01 60 / 0.9))",
               fontFamily: "var(--font-display)",
