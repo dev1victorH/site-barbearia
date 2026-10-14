@@ -217,6 +217,6 @@
 
 /* Retratos: as bordas do recorte se dissolvem no fundo da seção */
 .portrait-fade {
-  -webkit-mask-image: radial-gradient(118% 105% at 50% 38%, #000 62%, transparent 96%);
-  mask-image: radial-gradient(118% 105% at 50% 38%, #000 62%, transparent 96%);
+  -webkit-mask-image: radial-gradient(104% 100% at 50% 45%, #000 84%, transparent 100%);
+  mask-image: radial-gradient(104% 100% at 50% 45%, #000 84%, transparent 100%);
 }

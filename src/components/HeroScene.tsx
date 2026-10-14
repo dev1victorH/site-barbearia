@@ -203,7 +203,8 @@ export function HeroScene() {
             className="wordmark-photo absolute inset-0 flex flex-col items-center justify-center text-center"
             style={{
               backgroundImage:
-                "linear-gradient(180deg, oklch(0.93 0.03 85 / 0.95), oklch(0.74 0.11 72 / 0.85)), url(/images/hero.webp)",
+                "url(/images/hero.webp), linear-gradient(180deg, oklch(0.58 0.07 80), oklch(0.4 0.09 70))",
+              backgroundBlendMode: "screen",
               filter: "drop-shadow(0 6px 26px oklch(0.05 0.01 60 / 0.9))",
               fontFamily: "var(--font-display)",
               fontSize: "clamp(3.2rem, 18vw, 16rem)",
