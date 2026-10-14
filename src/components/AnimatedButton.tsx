@@ -55,7 +55,7 @@ export function AnimatedButton({
           "btn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg font-medium tracking-wide",
           variant === "solid"
             ? "bg-primary text-primary-foreground hover:bg-gold-soft"
-            : "border border-gold/60 text-gold hover:border-gold-soft hover:text-gold-soft",
+            : "border border-gold/70 bg-background/60 text-gold-soft backdrop-blur-[2px] hover:border-gold-soft hover:text-gold-soft",
           size === "lg" && "px-8 py-4 text-base",
           size === "md" && "px-5 py-2.5 text-sm",
           size === "sm" && "px-3 py-1.5 text-xs",

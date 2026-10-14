@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { CategoryId } from "@/data/services";
 import { professionals } from "@/data/services";
+import { scrollToId } from "@/lib/scroll-lock";
 
 interface ServicesState {
   proId: string;
@@ -16,7 +17,7 @@ export function ServicesProvider({ children }: { children: ReactNode }) {
   const [category, setCategory] = useState<CategoryId | "todos">("todos");
 
   const scrollToServices = () => {
-    document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" });
+    scrollToId("servicos");
   };
 
   const openPro = (id: string) => {
