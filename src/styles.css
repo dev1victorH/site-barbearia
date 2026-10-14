@@ -119,6 +119,17 @@
   100% { transform: translateX(360%) skewX(-20deg); }
 }
 
+/* Lâminas da tesoura do wordmark girando em torno do mesmo pivô */
+@keyframes wm-blade-a {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@keyframes wm-blade-b {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
 @keyframes fade-slide-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
