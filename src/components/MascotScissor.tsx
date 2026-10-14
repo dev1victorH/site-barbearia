@@ -84,7 +84,7 @@ export function MascotScissor() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="animate-bubble-pop pointer-events-auto absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-xl border border-gold/40 bg-card px-3 py-2 text-xs font-medium text-foreground shadow-lg"
+              className="animate-bubble-pop pointer-events-auto absolute bottom-full left-0 mb-2 whitespace-nowrap rounded-xl border border-gold/40 bg-card px-3 py-2 text-xs font-medium text-foreground shadow-lg"
             >
               Bora agendar? ✂️
             </a>
