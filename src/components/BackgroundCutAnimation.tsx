@@ -95,7 +95,7 @@ export function BackgroundCutAnimation() {
           strokeWidth="1.3"
           strokeLinecap="round"
           style={{ originX: 0, originY: 0.5 }}
-          animate={reduce ? undefined : { scaleX: [1, 1, 0.985, 0.985, 0.97, 0.97, 0.955, 0.955, 1] }}
+          animate={reduce ? {} : { scaleX: [1, 1, 0.985, 0.985, 0.97, 0.97, 0.955, 0.955, 1] }}
           transition={{ ...loop, times: [0, 0.22, 0.24, 0.42, 0.44, 0.62, 0.64, 0.8, 0.95] }}
         >
           {strands.map((d) => (
@@ -140,7 +140,7 @@ export function BackgroundCutAnimation() {
 
         {/* Tesoura: entra, avança a cada corte e recua */}
         <motion.g
-          animate={reduce ? undefined : { x: [40, 0, 0, -8, -8, -16, -16, 40], opacity: [0, 1, 1, 1, 1, 1, 1, 0] }}
+          animate={reduce ? {} : { x: [40, 0, 0, -8, -8, -16, -16, 40], opacity: [0, 1, 1, 1, 1, 1, 1, 0] }}
           transition={{ ...loop, times: [0, 0.1, 0.24, 0.3, 0.44, 0.5, 0.75, 0.95] }}
         >
           <g transform={`rotate(-20 ${PX} ${PY})`}>

@@ -48,8 +48,8 @@ export function AnimatedButton({
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         onClick={onClick}
         aria-label={ariaLabel}
-        whileHover={reduce ? undefined : { y: -2, scale: 1.04, boxShadow: "0 10px 28px -8px var(--gold)" }}
-        whileTap={reduce ? undefined : { scale: 0.97 }}
+        whileHover={reduce ? {} : { y: -2, scale: 1.04, boxShadow: "0 10px 28px -8px var(--gold)" }}
+        whileTap={reduce ? {} : { scale: 0.97 }}
         transition={{ type: "spring", stiffness: 400, damping: 22 }}
         className={cn(
           "btn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg font-medium tracking-wide",

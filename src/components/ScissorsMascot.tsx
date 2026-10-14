@@ -164,7 +164,7 @@ export function ScissorsMascot() {
                 style={{ originX: 0.5, originY: 1 }}
                 animate={
                   reduce
-                    ? undefined
+                    ? {}
                     : walking
                       ? { rotate: 7, scaleY: 1 }
                       : { rotate: 0, scaleY: [1, 1.03, 1] }
