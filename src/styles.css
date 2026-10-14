@@ -32,14 +32,18 @@
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-warm-gray: var(--warm-gray);
+  --color-section: var(--section);
+  --color-blush: var(--blush);
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
   /* Paleta Paulo e Soneli: carvão, off-white, dourado, cinza quente */
-  --background: oklch(0.17 0.005 60); /* #141414 carvão */
+  --background: oklch(0.178 0 0); /* #121212 carvão */
+  --section: oklch(0.205 0.004 75); /* #181715 */
+  --blush: oklch(0.72 0.12 15);
   --foreground: oklch(0.95 0.015 90); /* #F5F1EA off-white */
   --card: oklch(0.21 0.006 60);
   --card-foreground: oklch(0.95 0.015 90);
@@ -55,11 +59,11 @@
   --accent-foreground: oklch(0.17 0.005 60);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.95 0.015 90);
-  --border: oklch(0.68 0.11 85 / 25%);
+  --border: oklch(0.68 0.11 85 / 30%);
   --input: oklch(0.68 0.11 85 / 35%);
   --ring: oklch(0.68 0.11 85);
   --gold: oklch(0.68 0.11 85);
-  --gold-soft: oklch(0.78 0.09 88);
+  --gold-soft: oklch(0.81 0.11 87); /* #E0BE6A */
   --warm-gray: oklch(0.62 0.02 80);
 }
 
