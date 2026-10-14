@@ -31,40 +31,44 @@
   --color-ring: var(--ring);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-copper: var(--copper);
+  --color-cream: var(--cream);
+  --color-cream-foreground: var(--cream-foreground);
   --color-warm-gray: var(--warm-gray);
   --color-section: var(--section);
-  --color-blush: var(--blush);
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.75rem;
-  /* Paleta Paulo e Soneli: carvão, off-white, dourado, cinza quente */
-  --background: oklch(0.178 0 0); /* #121212 carvão */
-  --section: oklch(0.205 0.004 75); /* #181715 */
-  --blush: oklch(0.72 0.12 15);
-  --foreground: oklch(0.95 0.015 90); /* #F5F1EA off-white */
-  --card: oklch(0.21 0.006 60);
-  --card-foreground: oklch(0.95 0.015 90);
-  --popover: oklch(0.21 0.006 60);
-  --popover-foreground: oklch(0.95 0.015 90);
-  --primary: oklch(0.68 0.11 85); /* #C9A24B dourado */
-  --primary-foreground: oklch(0.17 0.005 60);
-  --secondary: oklch(0.24 0.008 70);
-  --secondary-foreground: oklch(0.95 0.015 90);
-  --muted: oklch(0.24 0.008 70);
-  --muted-foreground: oklch(0.62 0.02 80); /* #8A8478 cinza quente */
-  --accent: oklch(0.68 0.11 85);
-  --accent-foreground: oklch(0.17 0.005 60);
+  --radius: 0.5rem;
+  /* Paleta Paulo e Soneli: carvão, creme, dourado envelhecido, cobre, cinza quente */
+  --background: oklch(0.16 0.005 60); /* #0E0D0C carvão */
+  --section: oklch(0.20 0.007 60); /* #1A1816 carvão claro */
+  --foreground: oklch(0.93 0.02 85); /* #EFE8DC creme */
+  --card: oklch(0.20 0.007 60);
+  --card-foreground: oklch(0.93 0.02 85);
+  --popover: oklch(0.20 0.007 60);
+  --popover-foreground: oklch(0.93 0.02 85);
+  --primary: oklch(0.66 0.10 80); /* #B8924A dourado envelhecido */
+  --primary-foreground: oklch(0.16 0.005 60);
+  --secondary: oklch(0.24 0.01 65);
+  --secondary-foreground: oklch(0.93 0.02 85);
+  --muted: oklch(0.24 0.01 65);
+  --muted-foreground: oklch(0.60 0.02 75); /* #8A8478 cinza quente */
+  --accent: oklch(0.66 0.10 80);
+  --accent-foreground: oklch(0.16 0.005 60);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.95 0.015 90);
-  --border: oklch(0.68 0.11 85 / 30%);
-  --input: oklch(0.68 0.11 85 / 35%);
-  --ring: oklch(0.68 0.11 85);
-  --gold: oklch(0.68 0.11 85);
-  --gold-soft: oklch(0.81 0.11 87); /* #E0BE6A */
-  --warm-gray: oklch(0.62 0.02 80);
+  --destructive-foreground: oklch(0.93 0.02 85);
+  --border: oklch(0.66 0.10 80 / 25%);
+  --input: oklch(0.66 0.10 80 / 30%);
+  --ring: oklch(0.66 0.10 80);
+  --gold: oklch(0.66 0.10 80);
+  --gold-soft: oklch(0.76 0.10 82);
+  --copper: oklch(0.58 0.11 50); /* #A8643A cobre */
+  --cream: oklch(0.93 0.02 85); /* #EFE8DC */
+  --cream-foreground: oklch(0.22 0.01 60);
+  --warm-gray: oklch(0.60 0.02 75);
 }
 
 @layer base {
@@ -83,32 +87,31 @@
   }
 }
 
-/* ---------- Animações ---------- */
-
-@keyframes scissor-snips {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-16deg); }
+/* Rótulos pequenos em caixa alta com tracking 0.2em */
+@utility label-caps {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.6875rem;
 }
 
-@keyframes scissor-snips-b {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(16deg); }
+/* Preços com números tabulares */
+@utility price-num {
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes strand-fall {
-  0%, 55% { transform: translateY(0) rotate(0deg); opacity: 0; }
-  60% { opacity: 1; }
-  100% { transform: translateY(120px) rotate(35deg); opacity: 0; }
+/* Grão de filme sutil sobre o site inteiro */
+@utility film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-@keyframes float-sway {
-  0%, 100% { transform: translateY(0) rotate(-6deg); }
-  50% { transform: translateY(-14px) rotate(6deg); }
-}
-
-@keyframes pulse-gold {
-  0%, 100% { box-shadow: 0 0 0 0 oklch(0.68 0.11 85 / 45%); }
-  50% { box-shadow: 0 0 0 12px oklch(0.68 0.11 85 / 0%); }
+/* Forma de marca: paralelogramo inclinado (corte de navalha) */
+@utility blade-clip {
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
 }
 
 @keyframes shine-sweep {
@@ -121,49 +124,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes mascot-hop {
-  0%, 100% { transform: translateY(0) scale(1); }
-  40% { transform: translateY(-18px) scale(1.08); }
-  70% { transform: translateY(0) scale(0.96); }
-}
-
-@keyframes bubble-pop {
-  from { opacity: 0; transform: translateY(6px) scale(0.9); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@utility animate-blade-a {
-  animation: scissor-snips 2.4s ease-in-out infinite;
-  transform-origin: 32px 32px;
-}
-
-@utility animate-blade-b {
-  animation: scissor-snips-b 2.4s ease-in-out infinite;
-  transform-origin: 32px 32px;
-}
-
-@utility animate-strand-fall {
-  animation: strand-fall 2.4s ease-in infinite;
-}
-
-@utility animate-float-sway {
-  animation: float-sway 5s ease-in-out infinite;
-}
-
-@utility animate-pulse-gold {
-  animation: pulse-gold 2.2s ease-in-out infinite;
-}
-
 @utility animate-fade-slide-up {
   animation: fade-slide-up 0.5s ease-out both;
-}
-
-@utility animate-mascot-hop {
-  animation: mascot-hop 0.6s ease-out;
-}
-
-@utility animate-bubble-pop {
-  animation: bubble-pop 0.25s ease-out both;
 }
 
 /* Botão com brilho dourado deslizante no hover */
@@ -181,7 +143,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      oklch(0.95 0.015 90 / 35%),
+      oklch(0.93 0.02 85 / 35%),
       transparent
     );
     transform: translateX(-260%) skewX(-20deg);
@@ -208,46 +170,3 @@
     scroll-behavior: auto !important;
   }
 }
-
-/* ---------- Tesoura realista + penteado ---------- */
-@keyframes bg-scissor-approach {
-  0%, 100% { transform: translateX(26px); }
-  25%, 70% { transform: translateX(0); }
-}
-@keyframes bg-blade-top {
-  0%, 20% { transform: rotate(0deg); }
-  35% { transform: rotate(-14deg); }
-  48%, 100% { transform: rotate(0deg); }
-}
-@keyframes bg-blade-bottom {
-  0%, 20% { transform: rotate(0deg); }
-  35% { transform: rotate(14deg); }
-  48%, 100% { transform: rotate(0deg); }
-}
-@keyframes hair-trim {
-  0%, 45% { transform: scaleX(1); }
-  50%, 85% { transform: scaleX(0.9); }
-  100% { transform: scaleX(1); }
-}
-@keyframes hair-bit-fall {
-  0%, 46% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
-  50% { opacity: 1; }
-  100% { transform: translate(6px, 70px) rotate(60deg); opacity: 0; }
-}
-@utility animate-bg-approach { animation: bg-scissor-approach 3.6s ease-in-out infinite; }
-@utility animate-bg-blade-top { animation: bg-blade-top 3.6s ease-in-out infinite; transform-origin: 120px 100px; }
-@utility animate-bg-blade-bottom { animation: bg-blade-bottom 3.6s ease-in-out infinite; transform-origin: 120px 100px; }
-@utility animate-hair-trim { animation: hair-trim 3.6s ease-in-out infinite; transform-origin: 30px 100px; }
-@utility animate-hair-bit { animation: hair-bit-fall 3.6s ease-in infinite; }
-
-/* ---------- Mascote em pé ---------- */
-@keyframes m-blade-l { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-8deg); } }
-@keyframes m-blade-r { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(8deg); } }
-@keyframes m-breathe { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.97); } }
-@keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-@keyframes m-walk { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-@utility animate-m-blade-l { animation: m-blade-l 1.8s ease-in-out infinite; transform-origin: 32px 40px; }
-@utility animate-m-blade-r { animation: m-blade-r 1.8s ease-in-out infinite; transform-origin: 32px 40px; }
-@utility animate-m-breathe { animation: m-breathe 2.6s ease-in-out infinite; transform-origin: 32px 76px; }
-@utility animate-m-blink { animation: m-blink 4s linear infinite; transform-box: fill-box; transform-origin: center; }
-@utility animate-m-walk { animation: m-walk 0.5s ease-in-out infinite; transform-origin: 32px 76px; }
