@@ -13,7 +13,7 @@ export function Barbers() {
         <div className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-6">
           {professionals.map((p) => (
             <article key={p.id} className="group flex flex-col items-center text-center">
-              <div className="blade-clip duotone aspect-[4/5] w-full max-w-xs overflow-hidden">
+              <div className="blade-clip duotone portrait-fade aspect-[4/5] w-full max-w-xs overflow-hidden">
                 <img
                   src={`/images/barbeiro-${p.id}.webp`}
                   alt={`${p.name}, da equipe da Barbearia Paulo e Soneli`}
@@ -25,7 +25,7 @@ export function Barbers() {
               <p className="mt-2 max-w-xs text-sm text-muted-foreground">{p.specialties}</p>
               <button
                 onClick={() => openPro(p.id)}
-                className="mt-5 border-b border-gold/60 pb-0.5 text-sm text-gold transition-colors hover:border-gold-soft hover:text-gold-soft"
+                className="mt-5 border-b border-gold-soft/60 pb-0.5 text-sm text-gold-soft transition-colors hover:border-gold-soft hover:text-cream"
               >
                 Ver serviços
               </button>

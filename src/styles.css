@@ -214,3 +214,9 @@
   mix-blend-mode: luminosity;
   opacity: 0.94;
 }
+
+/* Retratos: as bordas do recorte se dissolvem no fundo da seção */
+.portrait-fade {
+  -webkit-mask-image: radial-gradient(118% 105% at 50% 38%, #000 62%, transparent 96%);
+  mask-image: radial-gradient(118% 105% at 50% 38%, #000 62%, transparent 96%);
+}

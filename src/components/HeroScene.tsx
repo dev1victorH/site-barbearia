@@ -70,8 +70,8 @@ export function HeroScene() {
       const oy = (bh - h) / 2;
       const px = bw * ORIGIN_X + ZOOM * (ox - bw * ORIGIN_X);
       const py = bh * ORIGIN_Y + ZOOM * (oy - bh * ORIGIN_Y);
-      textEl.style.backgroundSize = `${w * ZOOM}px ${h * ZOOM}px`;
-      textEl.style.backgroundPosition = `${px}px ${py}px`;
+      textEl.style.backgroundSize = `cover, ${w * ZOOM}px ${h * ZOOM}px`;
+      textEl.style.backgroundPosition = `center, ${px}px ${py}px`;
     };
     align();
     const ro = new ResizeObserver(align);
@@ -192,11 +192,19 @@ export function HeroScene() {
 
         <div ref={logoBox} aria-hidden="true" className="absolute inset-0 z-20 opacity-0">
           <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(58% 44% at 50% 46%, oklch(0.09 0.01 60 / 0.82), transparent 76%)",
+            }}
+          />
+          <div
             ref={logoText}
             className="wordmark-photo absolute inset-0 flex flex-col items-center justify-center text-center"
             style={{
-              backgroundImage: "url(/images/hero.webp)",
-              filter: "brightness(1.85) contrast(1.08) saturate(1.1)",
+              backgroundImage:
+                "linear-gradient(180deg, oklch(0.93 0.03 85 / 0.95), oklch(0.74 0.11 72 / 0.85)), url(/images/hero.webp)",
+              filter: "drop-shadow(0 6px 26px oklch(0.05 0.01 60 / 0.9))",
               fontFamily: "var(--font-display)",
               fontSize: "clamp(3.2rem, 18vw, 16rem)",
               letterSpacing: "0.06em",
