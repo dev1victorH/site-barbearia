@@ -32,7 +32,7 @@ export function Gallery() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
-        const s = Number(el.dataset.speed ?? 1);
+        const s = Number(el.dataset["speed"] ?? 1);
         const dist = (s - 1) * -400;
         gsap.fromTo(el, { y: -dist / 2 }, {
           y: dist / 2,

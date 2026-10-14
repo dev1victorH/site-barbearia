@@ -21,7 +21,7 @@ export function ToneZone({ children }: { children: ReactNode }) {
           start: "top 55%",
           end: "bottom 55%",
           onToggle: (self) => {
-            if (self.isActive) zone.dataset.zoneTone = el.dataset.tone ?? "charcoal";
+            if (self.isActive) zone.dataset["zoneTone"] = el.dataset["tone"] ?? "charcoal";
           },
         });
       });
