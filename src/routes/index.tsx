@@ -1,16 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Calendar, CheckCircle2, MessageCircle, Scissors } from "lucide-react";
-import { ScissorsBackground } from "@/components/ScissorsBackground";
-import { MascotScissor } from "@/components/MascotScissor";
-import { GoldButton } from "@/components/GoldButton";
-import {
-  BOOKING_URL,
-  PHONE_DISPLAY,
-  WHATSAPP_URL,
-  professionals,
-} from "@/data/services";
-import { cn } from "@/lib/utils";
+import { Calendar, CheckCircle2, ListChecks, MessageCircle } from "lucide-react";
+import { BackgroundCutAnimation } from "@/components/BackgroundCutAnimation";
+import { ScissorsMascot } from "@/components/ScissorsMascot";
+import { AnimatedButton } from "@/components/AnimatedButton";
+import { ServicesTabs } from "@/components/ServicesTabs";
+import { Gallery } from "@/components/Gallery";
+import { BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,109 +29,57 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  { icon: Scissors, title: "Escolha o serviço", text: "Veja a lista do seu profissional favorito." },
+  { icon: ListChecks, title: "Escolha o serviço", text: "Veja a lista do seu profissional favorito." },
   { icon: Calendar, title: "Clique em agendar", text: "Você será levado à nossa agenda online." },
-  { icon: CheckCircle2, title: "Confirme seu horário", text: "Pronto! É só chegar no horário marcado." },
+  { icon: CheckCircle2, title: "Confirme o horário", text: "Pronto! É só chegar no horário marcado." },
 ];
 
 function Index() {
-  const [activeId, setActiveId] = useState(professionals[0]!.id);
-  const active = professionals.find((p) => p.id === activeId)!;
-
   return (
     <div className="relative min-h-screen overflow-x-hidden">
-      <ScissorsBackground />
-      <MascotScissor />
+      <ScissorsMascot />
 
-      <main className="relative z-10">
-        {/* Hero */}
-        <section className="mx-auto flex min-h-[90vh] max-w-3xl flex-col items-center justify-center px-6 text-center">
-          <span className="mb-6 text-xs uppercase tracking-[0.35em] text-muted-foreground">
-            Barbearia
-          </span>
-          <h1 className="font-display text-5xl font-semibold leading-tight sm:text-7xl">
-            Paulo <span className="italic text-gold">e</span> Soneli
-          </h1>
-          <div className="my-6 h-px w-24 bg-gold/60" />
-          <p className="max-w-md text-lg text-muted-foreground">
-            Tradição, estilo e cuidado em cada corte.
-          </p>
-          <div className="mt-10">
-            <GoldButton href={BOOKING_URL} size="lg" pulse>
-              <Calendar className="h-5 w-5" /> Agendar horário
-            </GoldButton>
-          </div>
-        </section>
-
-        {/* Profissionais e serviços */}
-        <section id="servicos" className="mx-auto max-w-4xl px-6 py-20">
-          <h2 className="text-center font-display text-3xl sm:text-4xl">Profissionais & serviços</h2>
-          <p className="mt-3 text-center text-muted-foreground">
-            Escolha um profissional para ver os serviços.
-          </p>
-
-          <div role="tablist" className="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
-            {professionals.map((p) => {
-              const selected = p.id === activeId;
-              return (
-                <button
-                  key={p.id}
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveId(p.id)}
-                  className={cn(
-                    "btn-shine rounded-lg border px-3 py-5 text-center sm:py-7",
-                    selected
-                      ? "border-gold bg-gold/10 shadow-lg"
-                      : "border-border bg-card/60 hover:border-gold/60",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "block font-display text-2xl sm:text-3xl",
-                      selected ? "text-gold" : "text-foreground",
-                    )}
-                  >
-                    {p.name}
-                  </span>
-                  <span className="mt-1 hidden text-xs text-muted-foreground sm:block">{p.role}</span>
-                </button>
-              );
-            })}
+      <main>
+        {/* Primeira metade: Hero + Serviços, com a animação de fundo */}
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_75%,transparent)]"
+          >
+            <BackgroundCutAnimation />
           </div>
 
-          <div key={active.id} role="tabpanel" className="mt-8 rounded-lg border border-border bg-card/70 p-5 backdrop-blur-sm sm:p-8">
-            {active.notice && (
-              <p className="mb-5 rounded-md border border-gold/40 bg-gold/10 px-4 py-2.5 text-sm text-gold-soft">
-                {active.notice}
-              </p>
-            )}
-            <ul className="divide-y divide-border">
-              {active.services.map((s, i) => (
-                <li
-                  key={s.name}
-                  className="animate-fade-slide-up flex items-baseline justify-between gap-4 py-3.5"
-                  style={{ animationDelay: `${i * 35}ms` }}
-                >
-                  <span className="text-foreground">{s.name}</span>
-                  <span className="shrink-0 whitespace-nowrap font-medium text-gold">{s.price}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 text-center">
-              <GoldButton href={BOOKING_URL}>
-                Agendar com {active.name}
-              </GoldButton>
+          <section className="relative z-10 mx-auto flex min-h-[92vh] max-w-5xl flex-col items-center justify-center px-6 text-center sm:items-start sm:text-left">
+            <span className="mb-6 text-xs uppercase tracking-[0.35em] text-muted-foreground">Barbearia</span>
+            <h1 className="font-display text-5xl font-semibold leading-tight sm:text-7xl">
+              Paulo <span className="italic text-gold">e</span> Soneli
+            </h1>
+            <div className="my-6 h-px w-24 bg-gold/60" />
+            <p className="max-w-md text-lg text-muted-foreground">Tradição, estilo e cuidado em cada corte</p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <AnimatedButton href={BOOKING_URL} size="lg" pulse>
+                <Calendar className="h-5 w-5" /> Agendar horário
+              </AnimatedButton>
+              <AnimatedButton href="#servicos" size="lg" variant="outline">
+                Ver serviços
+              </AnimatedButton>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Como agendar */}
-        <section className="mx-auto max-w-4xl px-6 py-20">
+          <section id="servicos" className="relative z-10 mx-auto max-w-4xl px-6 py-24">
+            <h2 className="text-center font-display text-3xl sm:text-4xl">Profissionais & serviços</h2>
+            <p className="mt-3 text-center text-muted-foreground">Escolha um profissional para ver os serviços.</p>
+            <ServicesTabs />
+          </section>
+        </div>
+
+        <Gallery />
+
+        <section className="mx-auto max-w-4xl px-6 py-24">
           <h2 className="text-center font-display text-3xl sm:text-4xl">Como agendar</h2>
           <ol className="mt-12 grid gap-6 sm:grid-cols-3">
             {steps.map((step, i) => (
-              <li key={step.title} className="rounded-lg border border-border bg-card/60 p-6 text-center">
+              <li key={step.title} className="rounded-xl border border-border bg-card/60 p-6 text-center">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold/60 text-gold">
                   <step.icon className="h-5 w-5" />
                 </div>
@@ -147,29 +90,29 @@ function Index() {
             ))}
           </ol>
           <div className="mt-10 text-center">
-            <GoldButton href={BOOKING_URL} pulse>
+            <AnimatedButton href={BOOKING_URL}>
               <Calendar className="h-4 w-4" /> Agendar agora
-            </GoldButton>
+            </AnimatedButton>
           </div>
         </section>
 
-        {/* Contato */}
-        <section className="mx-auto max-w-xl px-6 py-20 text-center">
-          <h2 className="font-display text-3xl sm:text-4xl">Contato</h2>
-          <p className="mt-4 text-2xl font-medium text-gold">{PHONE_DISPLAY}</p>
-          <div className="mt-8">
-            <GoldButton href={WHATSAPP_URL} variant="outline">
-              <MessageCircle className="h-4 w-4" /> Falar no WhatsApp
-            </GoldButton>
+        <section className="bg-section py-24">
+          <div className="mx-auto max-w-xl px-6 text-center">
+            <h2 className="font-display text-3xl sm:text-4xl">Contato</h2>
+            <p className="mt-4 text-2xl font-medium text-gold">{PHONE_DISPLAY}</p>
+            <div className="mt-8">
+              <AnimatedButton href={WHATSAPP_URL} size="lg">
+                <MessageCircle className="h-5 w-5" /> Falar no WhatsApp
+              </AnimatedButton>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="relative z-10 border-t border-border py-8 text-center text-sm text-muted-foreground">
+      <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
         <span className="font-display text-base text-foreground">Paulo e Soneli</span> · Barbearia
       </footer>
 
-      {/* WhatsApp flutuante */}
       <a
         href={WHATSAPP_URL}
         target="_blank"
