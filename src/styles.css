@@ -259,5 +259,14 @@
   color: transparent;
 }
 
+/* Anel da logo girando devagar em volta do PS (origem = centro do anel no viewBox) */
+@keyframes logo-spin {
+  to { transform: rotate(360deg); }
+}
+.logo-spin {
+  transform-origin: 55.64% 51.71%;
+  animation: logo-spin 40s linear infinite;
+}
+
 /* Cursor personalizado (só desktop) */
 html.has-cursor, html.has-cursor * { cursor: none !important; }

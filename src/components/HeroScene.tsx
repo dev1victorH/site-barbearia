@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Calendar } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
+import { BrandLogo } from "./BrandLogo";
 import { RevealLines } from "./RevealLines";
 import { BOOKING_URL } from "@/data/services";
 import { shouldPlayIntro } from "@/lib/intro";
@@ -144,13 +145,7 @@ export function HeroScene() {
           className="relative z-10 flex h-full flex-col will-change-[filter,opacity,transform]"
         >
           <header className="flex items-center justify-center px-6 pt-5">
-            <img
-              src="/brand/logo-ps.svg"
-              alt="PS Barber in family, logo da Barbearia Paulo e Soneli"
-              width={532}
-              height={497}
-              className="h-24 w-auto sm:h-28"
-            />
+            <BrandLogo className="h-24 sm:h-28" />
           </header>
 
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">

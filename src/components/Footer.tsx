@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
+import { BrandLogo } from "./BrandLogo";
 import { Wordmark } from "./Wordmark";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,14 +48,7 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <img
-            src="/brand/logo-ps.svg"
-            alt="PS Barber in family"
-            width={532}
-            height={497}
-            loading="lazy"
-            className="h-28 w-auto"
-          />
+          <BrandLogo className="h-28" lazy />
           <div className="text-center sm:text-right">
             <span className="label-caps text-muted-foreground">Contato</span>
             <p className="mt-2 text-lg font-medium text-brand">{PHONE_DISPLAY}</p>
