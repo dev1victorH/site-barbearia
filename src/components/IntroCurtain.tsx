@@ -84,7 +84,7 @@ export function IntroCurtain() {
       <svg
         viewBox="0 0 40 40"
         aria-hidden="true"
-        className="h-24 w-24 text-gold sm:h-32 sm:w-32"
+        className="h-24 w-24 text-brand sm:h-32 sm:w-32"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.6"
@@ -138,7 +138,7 @@ export function IntroCurtain() {
       <button
         ref={skip}
         type="button"
-        className="label-caps absolute bottom-8 right-8 border-b border-gold/40 pb-1 text-gold/70 transition-colors hover:text-gold"
+        className="label-caps absolute bottom-8 right-8 border-b border-brand/40 pb-1 text-brand/70 transition-colors hover:text-brand"
       >
         Pular
       </button>

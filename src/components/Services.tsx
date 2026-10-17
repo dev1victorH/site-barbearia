@@ -11,13 +11,13 @@ export function Services() {
     category === "todos" ? active.services : active.services.filter((s) => s.categoria === category);
 
   return (
-    <section id="servicos" className="bg-cream py-24 text-cream-foreground sm:py-32">
+    <section id="servicos" className="bg-paper py-24 text-paper-foreground sm:py-32">
       <div className="mx-auto max-w-4xl px-6">
-        <span className="label-caps block text-center text-copper">Serviços e preços</span>
+        <span className="label-caps block text-center text-brand-deep">Serviços e preços</span>
         <h2 className="mt-4 text-center font-display text-4xl sm:text-5xl">Escolha seu serviço</h2>
 
         {/* Abas por profissional */}
-        <div role="tablist" className="mt-12 grid grid-cols-3 gap-2 rounded-xl border border-cream-foreground/15 p-1.5">
+        <div role="tablist" className="mt-12 grid grid-cols-3 gap-2 rounded-xl border border-paper-foreground/15 p-1.5">
           {professionals.map((p) => {
             const selected = p.id === proId;
             return (
@@ -38,12 +38,12 @@ export function Services() {
                 <span
                   className={cn(
                     "relative block font-display text-xl sm:text-2xl",
-                    selected ? "text-copper" : "text-cream-foreground",
+                    selected ? "text-brand-deep" : "text-paper-foreground",
                   )}
                 >
                   {p.name}
                 </span>
-                <span className="relative mt-0.5 hidden text-xs text-cream-foreground/60 sm:block">
+                <span className="relative mt-0.5 hidden text-xs text-paper-foreground/60 sm:block">
                   {p.role}
                 </span>
               </button>
@@ -63,7 +63,7 @@ export function Services() {
                   "rounded-full border px-4 py-1.5 text-xs transition-colors",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-cream-foreground/20 text-cream-foreground/70 hover:border-copper hover:text-copper",
+                    : "border-paper-foreground/20 text-paper-foreground/70 hover:border-brand-deep hover:text-brand-deep",
                 )}
               >
                 {c.label}
@@ -75,7 +75,7 @@ export function Services() {
         {/* Lista de serviços */}
         <div className="mt-8">
           {active.notice && (
-            <p className="mb-5 rounded-lg border border-copper/40 bg-copper/10 px-4 py-2.5 text-sm text-copper">
+            <p className="mb-5 rounded-lg border border-brand-deep/40 bg-brand-deep/10 px-4 py-2.5 text-sm text-brand-deep">
               {active.notice}
             </p>
           )}
@@ -91,28 +91,28 @@ export function Services() {
                 <motion.li
                   key={s.name}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                  className="group flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border-b border-cream-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-cream-foreground/5 sm:flex-nowrap"
+                  className="group flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border-b border-paper-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-paper-foreground/5 sm:flex-nowrap"
                 >
                   <span className="min-w-0">
                     {s.name}
                     {s.categoria === "combos" && (
-                      <span className="ml-2 inline-block rounded-full border border-copper/60 px-2 py-0.5 align-middle text-[0.625rem] uppercase tracking-wider text-copper">
+                      <span className="ml-2 inline-block rounded-full border border-brand-deep/60 px-2 py-0.5 align-middle text-[0.625rem] uppercase tracking-wider text-brand-deep">
                         Combo
                       </span>
                     )}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden flex-1 border-b border-dotted border-cream-foreground/25 sm:block"
+                    className="hidden flex-1 border-b border-dotted border-paper-foreground/25 sm:block"
                   />
-                  <span className="price-num ml-auto shrink-0 whitespace-nowrap font-medium text-copper sm:ml-0">
+                  <span className="price-num ml-auto shrink-0 whitespace-nowrap font-medium text-brand-deep sm:ml-0">
                     {s.price}
                   </span>
                   <AnimatedButton
                     href={BOOKING_URL}
                     size="sm"
                     variant="outline"
-                    className="border-copper/50 text-copper hover:border-copper hover:text-copper sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100"
+                    className="border-brand-deep/50 text-brand-deep hover:border-brand-deep hover:text-brand-deep sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100"
                     ariaLabel={`Agendar ${s.name} com ${active.name}`}
                   >
                     Agendar →
@@ -120,7 +120,7 @@ export function Services() {
                 </motion.li>
               ))}
               {filtered.length === 0 && (
-                <li className="py-8 text-center text-sm text-cream-foreground/60">
+                <li className="py-8 text-center text-sm text-paper-foreground/60">
                   Nenhum serviço nesta categoria para {active.name}.
                 </li>
               )}

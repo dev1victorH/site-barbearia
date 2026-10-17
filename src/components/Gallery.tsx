@@ -47,7 +47,7 @@ export function Gallery() {
   return (
     <section id="galeria" ref={root} className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <span className="label-caps block text-center text-gold">Nosso trabalho fala</span>
+        <span className="label-caps block text-center text-brand">Nosso trabalho fala</span>
         <h2 className="mt-4 text-center font-display text-4xl sm:text-6xl">Galeria</h2>
 
         <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
@@ -105,7 +105,7 @@ export function Gallery() {
             <button
               onClick={close}
               aria-label="Fechar foto ampliada"
-              className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-cream/40 text-cream transition-colors hover:border-gold hover:text-gold"
+              className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-paper/40 text-paper transition-colors hover:border-brand hover:text-brand"
             >
               <X className="h-5 w-5" />
             </button>

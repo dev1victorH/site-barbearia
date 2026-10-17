@@ -18,10 +18,10 @@ export function Manifesto() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.set("[data-word]", { opacity: 0.42, color: "#9A9387" });
+      gsap.set("[data-word]", { opacity: 0.42, color: "#8E9099" });
       gsap.to("[data-word]", {
         opacity: 1,
-        color: "#0E0D0C",
+        color: "#131417",
         ease: "none",
         stagger: 0.4,
         scrollTrigger: {
@@ -37,9 +37,9 @@ export function Manifesto() {
   }, []);
 
   return (
-    <div ref={root} className="bg-cream px-6 pt-[14svh] pb-[24svh] text-cream-foreground">
+    <div ref={root} className="bg-paper px-6 pt-[14svh] pb-[24svh] text-paper-foreground">
       <div className="mx-auto max-w-4xl">
-        <span className="label-caps block text-center text-copper">Nosso manifesto</span>
+        <span className="label-caps block text-center text-brand-deep">Nosso manifesto</span>
         <p className="mt-10 text-center font-display text-3xl leading-[1.15] sm:text-5xl sm:leading-[1.15]">
           {words.map((w, i) => (
             <span key={`${w}-${i}`} data-word className="inline-block" style={{ opacity: 0.42 }}>

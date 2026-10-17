@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Calendar } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
-import { Wordmark } from "./Wordmark";
+import { BrandLogo } from "./BrandLogo";
 import { RevealLines } from "./RevealLines";
 import { BOOKING_URL } from "@/data/services";
 import { shouldPlayIntro } from "@/lib/intro";
@@ -28,7 +28,7 @@ export function HeroScene() {
   const logoBox = useRef<HTMLDivElement>(null);
   const logoText = useRef<HTMLDivElement>(null);
   const sub = useRef<HTMLDivElement>(null);
-  const cream = useRef<HTMLDivElement>(null);
+  const paper = useRef<HTMLDivElement>(null);
   const steamA = useRef<HTMLDivElement>(null);
   const steamB = useRef<HTMLDivElement>(null);
   const steamC = useRef<HTMLDivElement>(null);
@@ -43,7 +43,7 @@ export function HeroScene() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       rootEl.style.height = "100svh";
       photoEl.style.opacity = "1";
-      for (const el of [logoBox.current, cream.current, steamA.current, steamB.current, steamC.current]) {
+      for (const el of [logoBox.current, paper.current, steamA.current, steamB.current, steamC.current]) {
         if (el) el.style.display = "none";
       }
       return;
@@ -117,7 +117,7 @@ export function HeroScene() {
           { opacity: 0.6, yPercent: -25, duration: 0.26 },
           0.76,
         )
-        .to(cream.current, { opacity: 1, duration: 0.24 }, 0.8);
+        .to(paper.current, { opacity: 1, duration: 0.24 }, 0.8);
     }, rootEl);
 
     return () => {
@@ -144,12 +144,12 @@ export function HeroScene() {
           ref={copy}
           className="relative z-10 flex h-full flex-col will-change-[filter,opacity,transform]"
         >
-          <header className="flex items-center justify-center px-6 py-6">
-            <Wordmark className="text-lg text-foreground sm:text-xl" />
+          <header className="flex items-center justify-center px-6 pt-5">
+            <BrandLogo className="h-24 sm:h-28" />
           </header>
 
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <span className="label-caps text-gold">Barbearia Paulo e Soneli</span>
+            <span className="label-caps text-brand">Barbearia Paulo e Soneli</span>
             <RevealLines
               as="h1"
               onMount
@@ -157,7 +157,7 @@ export function HeroScene() {
               lines={["Tradição,", "estilo e cuidado", "em cada corte"]}
               className="mt-5 font-display text-5xl font-medium leading-[1.02] sm:text-7xl"
             />
-            <div className="my-7 h-px w-20 bg-gold/60" />
+            <div className="my-7 h-px w-20 bg-brand/60" />
             <div className="flex flex-wrap items-center justify-center gap-4">
               <AnimatedButton href={BOOKING_URL} size="lg" pulse>
                 <Calendar className="h-5 w-5" /> Agendar horário
@@ -176,7 +176,7 @@ export function HeroScene() {
           style={{
             zIndex: 15,
             background:
-              "radial-gradient(58% 54% at 22% 102%, oklch(0.93 0.02 85 / 0.3), transparent 80%), radial-gradient(48% 46% at 62% 102%, oklch(0.93 0.02 85 / 0.22), transparent 82%)",
+              "radial-gradient(58% 54% at 22% 102%, rgb(244 244 246 / 0.3), transparent 80%), radial-gradient(48% 46% at 62% 102%, rgb(244 244 246 / 0.22), transparent 82%)",
           }}
         />
         <div
@@ -186,7 +186,7 @@ export function HeroScene() {
           style={{
             zIndex: 16,
             background:
-              "radial-gradient(54% 50% at 78% 102%, oklch(0.93 0.02 85 / 0.26), transparent 80%), radial-gradient(44% 42% at 36% 102%, oklch(0.76 0.1 82 / 0.16), transparent 82%)",
+              "radial-gradient(54% 50% at 78% 102%, rgb(244 244 246 / 0.26), transparent 80%), radial-gradient(44% 42% at 36% 102%, rgb(240 124 180 / 0.16), transparent 82%)",
           }}
         />
 
@@ -195,17 +195,16 @@ export function HeroScene() {
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(80% 60% at 50% 46%, oklch(0.06 0.01 60 / 0.97), transparent 86%)",
+                "radial-gradient(80% 60% at 50% 46%, rgb(10 11 13 / 0.97), transparent 86%)",
             }}
           />
           <div
             ref={logoText}
             className="wordmark-photo absolute inset-0 flex flex-col items-center justify-center text-center"
             style={{
-              backgroundImage:
-                "url(/images/hero.webp), linear-gradient(180deg, oklch(0.95 0.02 85), oklch(0.8 0.09 76))",
+              backgroundImage: "url(/images/hero.webp), linear-gradient(180deg, #f4f4f6, #f07cb4)",
               backgroundBlendMode: "screen",
-              filter: "drop-shadow(0 6px 26px oklch(0.05 0.01 60 / 0.9))",
+              filter: "drop-shadow(0 6px 26px rgb(5 6 8 / 0.9))",
               fontFamily: "var(--font-display)",
               fontSize: "clamp(3.2rem, 18vw, 16rem)",
               letterSpacing: "0.06em",
@@ -216,7 +215,7 @@ export function HeroScene() {
             <span className="block">PAULO</span>
             <svg
               viewBox="0 0 40 40"
-              className="my-[0.03em] h-[0.3em] w-[0.3em] text-gold"
+              className="my-[0.03em] h-[0.3em] w-[0.3em] text-brand"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.4"
@@ -232,7 +231,7 @@ export function HeroScene() {
           </div>
           <div
             ref={sub}
-            className="label-caps absolute inset-x-0 bottom-[11%] text-center font-display text-lg text-cream opacity-0 sm:text-2xl"
+            className="label-caps absolute inset-x-0 bottom-[11%] text-center font-display text-lg text-paper opacity-0 sm:text-2xl"
           >
             Barbearia
           </div>
@@ -244,11 +243,11 @@ export function HeroScene() {
           className="steam-layer z-[18]"
           style={{
             background:
-              "radial-gradient(64% 58% at 48% 102%, oklch(0.93 0.02 85 / 0.4), transparent 82%), radial-gradient(52% 50% at 18% 102%, oklch(0.93 0.02 85 / 0.26), transparent 84%), radial-gradient(52% 50% at 84% 102%, oklch(0.93 0.02 85 / 0.26), transparent 84%)",
+              "radial-gradient(64% 58% at 48% 102%, rgb(244 244 246 / 0.4), transparent 82%), radial-gradient(52% 50% at 18% 102%, rgb(244 244 246 / 0.26), transparent 84%), radial-gradient(52% 50% at 84% 102%, rgb(244 244 246 / 0.26), transparent 84%)",
           }}
         />
 
-        <div ref={cream} aria-hidden="true" className="absolute inset-0 z-40 bg-cream opacity-0" />
+        <div ref={paper} aria-hidden="true" className="absolute inset-0 z-40 bg-paper opacity-0" />
       </div>
     </div>
   );

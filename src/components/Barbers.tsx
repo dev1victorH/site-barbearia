@@ -27,6 +27,8 @@ export function Barbers() {
   const root = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
+  /** Barbeiro sob o cursor (ou foco/toque): a foto dele aparece levemente ampliada. */
+  const [hovered, setHovered] = useState<number | null>(null);
   const [reduce, setReduce] = useState(false);
   const n = professionals.length;
 
@@ -53,12 +55,12 @@ export function Barbers() {
     return () => ctx.revert();
   }, [n]);
 
-  const current = professionals[active]!;
+  const current = professionals[hovered ?? active]!;
 
   if (reduce) {
     return (
       <section id="barbeiros" className="px-6 py-24">
-        <span className="label-caps block text-gold">Quem cuida de você</span>
+        <span className="label-caps block text-brand">Quem cuida de você</span>
         <ul className="mt-8 space-y-10">
           {professionals.map((p) => (
             <li key={p.id}>
@@ -91,7 +93,7 @@ export function Barbers() {
 
         {/* Coluna de especialidades */}
         <div className="absolute inset-x-6 top-20 z-10 md:inset-x-auto md:left-8 md:top-1/2 md:w-[24%] md:-translate-y-1/2">
-          <span className="label-caps block text-gold">Quem cuida de você</span>
+          <span className="label-caps block text-brand">Quem cuida de você</span>
           <div className="mt-4 flex items-center gap-4 md:block">
             <AnimatePresence mode="wait">
               <motion.div
@@ -105,7 +107,8 @@ export function Barbers() {
                 <img
                   src={`/images/barbeiro-${current.id}.webp`}
                   alt={`${current.name}, da equipe da Barbearia Paulo e Soneli`}
-                  className="blade-clip duotone h-20 w-16 shrink-0 object-cover object-top md:h-40 md:w-32"
+                  className="blade-clip duotone h-20 w-16 shrink-0 origin-left object-cover object-top transition-transform duration-300 ease-out md:h-40 md:w-32 md:origin-top-left"
+                  style={{ transform: hovered !== null ? "scale(1.1)" : undefined }}
                 />
                 <p className="max-w-xs text-sm text-muted-foreground md:mt-5 md:text-base">{current.specialties}</p>
               </motion.div>
@@ -119,12 +122,16 @@ export function Barbers() {
             <li key={p.id}>
               <button
                 onClick={() => openPro(p.id)}
+                onPointerEnter={() => setHovered(i)}
+                onPointerLeave={() => setHovered(null)}
+                onFocus={() => setHovered(i)}
+                onBlur={() => setHovered(null)}
                 aria-label={`Ver serviços de ${p.name}`}
                 className="group flex w-full items-center justify-between gap-4 px-6 py-[0.08em] text-left font-display text-[17vw] uppercase leading-none text-foreground transition-opacity duration-500 md:pr-10 md:text-[12vw]"
                 style={{ opacity: i === active ? 1 : 0.2 }}
               >
                 <span>{p.name}</span>
-                <span className="text-gold transition-transform duration-300 group-hover:translate-x-3">
+                <span className="text-brand transition-transform duration-300 group-hover:translate-x-3">
                   <Arrow />
                 </span>
               </button>

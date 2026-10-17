@@ -36,7 +36,7 @@ export function Categories() {
   return (
     <section ref={root} className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <span className="label-caps block text-center text-copper">O que fazemos</span>
+        <span className="label-caps block text-center text-brand-deep">O que fazemos</span>
         <RevealLines lines={["Muito além", "da tesoura"]} className="mt-4 text-center font-display text-5xl leading-[1] sm:text-7xl" />
 
         <div
@@ -57,7 +57,7 @@ export function Categories() {
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              <span className="absolute bottom-4 left-4 right-4 font-display text-2xl text-cream transition-transform duration-500 group-hover:-translate-y-2">
+              <span className="absolute bottom-4 left-4 right-4 font-display text-2xl text-paper transition-transform duration-500 group-hover:-translate-y-2">
                 {c.label}
               </span>
             </button>

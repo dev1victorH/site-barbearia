@@ -37,14 +37,14 @@ export function Steps() {
   return (
     <section ref={root} className="py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-6">
-        <span className="label-caps block text-center text-gold">Simples assim</span>
+        <span className="label-caps block text-center text-brand">Simples assim</span>
         <h2 className="mt-4 text-center font-display text-4xl sm:text-6xl">Como agendar</h2>
         <ol data-steps className="relative mt-16 space-y-16 pl-16 sm:pl-24">
           <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-px bg-border sm:left-8" />
-          <span data-line-fill aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-px origin-top bg-copper sm:left-8" />
+          <span data-line-fill aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-px origin-top bg-sky sm:left-8" />
           {steps.map((step, i) => (
             <li key={step.title} data-step className="relative">
-              <span className="absolute -left-16 top-0 flex h-10 w-10 items-center justify-center rounded-full border border-copper bg-background font-display text-lg text-copper sm:-left-24 sm:h-16 sm:w-16 sm:text-2xl">
+              <span className="absolute -left-16 top-0 flex h-10 w-10 items-center justify-center rounded-full border border-sky bg-background font-display text-lg text-sky sm:-left-24 sm:h-16 sm:w-16 sm:text-2xl">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="font-display text-3xl text-foreground sm:text-5xl">{step.title}</h3>

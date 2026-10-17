@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
+import { BrandLogo } from "./BrandLogo";
 import { Wordmark } from "./Wordmark";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -39,7 +40,7 @@ export function Footer() {
                   <a
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="text-sm text-muted-foreground transition-colors hover:text-gold"
+                    className="text-sm text-muted-foreground transition-colors hover:text-brand"
                   >
                     {l.label}
                   </a>
@@ -47,9 +48,10 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+          <BrandLogo className="h-28" lazy />
           <div className="text-center sm:text-right">
             <span className="label-caps text-muted-foreground">Contato</span>
-            <p className="mt-2 text-lg font-medium text-gold">{PHONE_DISPLAY}</p>
+            <p className="mt-2 text-lg font-medium text-brand">{PHONE_DISPLAY}</p>
           </div>
         </div>
       </div>
