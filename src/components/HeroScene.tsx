@@ -10,25 +10,41 @@ import { shouldPlayIntro } from "@/lib/intro";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** "e" desenhado como tesoura: a argola é a barriga da letra, a lâmina é o traço do meio. */
-function ScissorsE({ className }: { className?: string }) {
+/** Tesourinha que abre e fecha devagar: as duas metades giram no mesmo parafuso. */
+function CuttingScissors({ className }: { className?: string }) {
+  const half = (flip: boolean) => (
+    // espelho no <g> de fora; o giro (CSS) no de dentro, para um não apagar o outro
+    <g transform={flip ? "matrix(1 0 0 -1 0 32)" : undefined}>
+      <g className="scissor-half" style={{ transformOrigin: "27px 16px" }}>
+        {/* lâmina */}
+        <path
+          d="M25 16.6 C 38 12.2, 52 11.8, 62 15 C 52 15.7, 39 16.3, 25 16.6 Z"
+          fill="currentColor"
+        />
+        {/* cabo até a argola do lado oposto */}
+        <path
+          d="M27 16 L 15.5 22.6"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <ellipse
+          cx="10.5"
+          cy="24.6"
+          rx="5.6"
+          ry="4.4"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          fill="none"
+        />
+      </g>
+    </g>
+  );
   return (
-    <svg
-      viewBox="0 0 60 60"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      {/* argola aberta embaixo à direita, como o "e" */}
-      <path d="M44 31 A16 16 0 1 0 39.5 42.5" strokeWidth="3.6" />
-      {/* lâmina inferior: traço do meio do "e", passando da argola */}
-      <path d="M12 31 L56 31" strokeWidth="2.8" />
-      {/* lâmina superior aberta */}
-      <path d="M30 31 L55 19" strokeWidth="2.4" />
-      {/* parafuso */}
-      <circle cx="30" cy="31" r="2.4" fill="currentColor" stroke="none" />
+    <svg viewBox="0 0 64 32" className={className} aria-hidden="true">
+      {half(false)}
+      {half(true)}
+      <circle cx="27" cy="16" r="1.9" fill="currentColor" />
     </svg>
   );
 }
@@ -50,7 +66,7 @@ export function HeroScene() {
   const copy = useRef<HTMLDivElement>(null);
   const logoBox = useRef<HTMLDivElement>(null);
   const logoText = useRef<HTMLDivElement>(null);
-  const sub = useRef<HTMLDivElement>(null);
+  const sub = useRef<HTMLSpanElement>(null);
   const paper = useRef<HTMLDivElement>(null);
   const steamA = useRef<HTMLDivElement>(null);
   const steamB = useRef<HTMLDivElement>(null);
@@ -66,7 +82,13 @@ export function HeroScene() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       rootEl.style.height = "100svh";
       photoEl.style.opacity = "1";
-      for (const el of [logoBox.current, paper.current, steamA.current, steamB.current, steamC.current]) {
+      for (const el of [
+        logoBox.current,
+        paper.current,
+        steamA.current,
+        steamB.current,
+        steamC.current,
+      ]) {
         if (el) el.style.display = "none";
       }
       return;
@@ -237,20 +259,31 @@ export function HeroScene() {
               lineHeight: 0.9,
             }}
           >
-            {/* Nome em escada: PAULO à esquerda, o "e" de tesoura e SONELI deslocados à direita */}
+            {/* Nome em escada: "Barbearia" + tesoura em cima, PAULO à esquerda, "& SONELI" à direita */}
             <div className="inline-flex flex-col">
+              <span
+                ref={sub}
+                className="mb-[0.18em] flex items-center gap-3 self-start pl-[0.08em] font-display text-[max(0.16em,0.8rem)] uppercase tracking-[0.42em] text-paper opacity-0"
+                style={{ WebkitTextFillColor: "currentColor", lineHeight: 1 }}
+              >
+                Barbearia
+                <CuttingScissors className="h-[2.1em] w-[4.2em] text-brand-soft" />
+              </span>
               <span className="block self-start">PAULO</span>
-              <span className="flex items-center gap-[0.12em] self-end pl-[1.2em]">
-                <ScissorsE className="h-[0.78em] w-[0.78em] shrink-0 -translate-y-[0.02em] text-brand" />
+              <span className="flex items-baseline gap-[0.14em] self-end pl-[1.2em]">
+                <span
+                  className="font-display italic text-brand"
+                  style={{
+                    WebkitTextFillColor: "currentColor",
+                    fontSize: "0.9em",
+                    letterSpacing: 0,
+                  }}
+                >
+                  &amp;
+                </span>
                 <span className="block">SONELI</span>
               </span>
             </div>
-          </div>
-          <div
-            ref={sub}
-            className="label-caps absolute inset-x-0 bottom-[11%] text-center font-display text-lg text-paper opacity-0 sm:text-2xl"
-          >
-            Barbearia
           </div>
         </div>
 
