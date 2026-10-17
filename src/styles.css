@@ -259,13 +259,25 @@
   color: transparent;
 }
 
-/* Anel da logo girando devagar em volta do PS (origem = centro do anel no viewBox) */
-@keyframes logo-spin {
-  to { transform: rotate(360deg); }
+/* Logo em 3D girando devagar de lado (eixo vertical), como uma moeda */
+@keyframes logo-3d-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
 }
-.logo-spin {
+.logo-3d {
+  perspective: 900px;
+}
+.logo-3d-spin {
+  transform-style: preserve-3d;
   transform-origin: 55.64% 51.71%;
-  animation: logo-spin 40s linear infinite;
+  animation: logo-3d-spin 16s linear infinite;
+}
+.logo-3d-face {
+  transform-style: preserve-3d;
+  transform-origin: 55.64% 51.71%;
+}
+.logo-3d-layer {
+  backface-visibility: hidden;
 }
 
 /* Cursor personalizado (só desktop) */
