@@ -10,6 +10,29 @@ import { shouldPlayIntro } from "@/lib/intro";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** "e" desenhado como tesoura: a argola é a barriga da letra, a lâmina é o traço do meio. */
+function ScissorsE({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 60 60"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      {/* argola aberta embaixo à direita, como o "e" */}
+      <path d="M44 31 A16 16 0 1 0 39.5 42.5" strokeWidth="3.6" />
+      {/* lâmina inferior: traço do meio do "e", passando da argola */}
+      <path d="M12 31 L56 31" strokeWidth="2.8" />
+      {/* lâmina superior aberta */}
+      <path d="M30 31 L55 19" strokeWidth="2.4" />
+      {/* parafuso */}
+      <circle cx="30" cy="31" r="2.4" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 const ZOOM = 1.6;
 const ORIGIN_X = 0.5;
 const ORIGIN_Y = 0.62;
@@ -109,6 +132,8 @@ export function HeroScene() {
         .to(steamB.current, { opacity: 0, duration: 0.18 }, 0.5)
         .to(photoEl, { opacity: 0.16, duration: 0.2 }, 0.46)
         .fromTo(logoBox.current, { opacity: 0 }, { opacity: 1, duration: 0.26 }, 0.5)
+        // o nome aparece num degradê que corre da esquerda para a direita
+        .fromTo(textEl, { "--reveal": 0 }, { "--reveal": 1, duration: 0.24 }, 0.52)
         .fromTo(sub.current, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.18 }, 0.66)
         .to(logoBox.current, { scale: 1.07, duration: 0.22 }, 0.74)
         .fromTo(
@@ -200,34 +225,26 @@ export function HeroScene() {
           />
           <div
             ref={logoText}
-            className="wordmark-photo absolute inset-0 flex flex-col items-center justify-center text-center"
+            className="wordmark-photo wordmark-reveal absolute inset-0 flex items-center justify-center"
             style={{
               backgroundImage: "url(/images/hero.webp), linear-gradient(180deg, #f4f4f6, #f07cb4)",
               backgroundBlendMode: "screen",
               filter: "drop-shadow(0 6px 26px rgb(5 6 8 / 0.9))",
               fontFamily: "var(--font-display)",
-              fontSize: "clamp(3.2rem, 18vw, 16rem)",
+              fontSize: "clamp(2.4rem, 13vw, 12rem)",
               letterSpacing: "0.06em",
               fontWeight: 600,
               lineHeight: 0.9,
             }}
           >
-            <span className="block">PAULO</span>
-            <svg
-              viewBox="0 0 40 40"
-              className="my-[0.03em] h-[0.3em] w-[0.3em] text-brand"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            >
-              <line x1="20" y1="20" x2="34" y2="7" />
-              <circle cx="10" cy="29" r="4" />
-              <line x1="20" y1="20" x2="34" y2="33" />
-              <circle cx="10" cy="11" r="4" />
-              <circle cx="20" cy="20" r="2" fill="currentColor" stroke="none" />
-            </svg>
-            <span className="block">SONELI</span>
+            {/* Nome em escada: PAULO à esquerda, o "e" de tesoura e SONELI deslocados à direita */}
+            <div className="inline-flex flex-col">
+              <span className="block self-start">PAULO</span>
+              <span className="flex items-center gap-[0.12em] self-end pl-[1.2em]">
+                <ScissorsE className="h-[0.78em] w-[0.78em] shrink-0 -translate-y-[0.02em] text-brand" />
+                <span className="block">SONELI</span>
+              </span>
+            </div>
           </div>
           <div
             ref={sub}
