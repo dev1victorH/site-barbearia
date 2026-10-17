@@ -51,7 +51,7 @@ export function AnimatedButton({
       {pulse && !reduce && (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-lg border-2 border-gold"
+          className="pointer-events-none absolute inset-0 rounded-lg border-2 border-brand"
           animate={{ scale: [1, 1.25], opacity: [0.6, 0] }}
           transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1.8, ease: "easeOut" }}
         />
@@ -64,14 +64,14 @@ export function AnimatedButton({
         onMouseLeave={onLeave}
         style={{ x: mx, y: my }}
         aria-label={ariaLabel}
-        whileHover={reduce ? {} : { scale: 1.04, boxShadow: "0 10px 28px -8px var(--gold)" }}
+        whileHover={reduce ? {} : { scale: 1.04, boxShadow: "0 10px 28px -8px var(--brand)" }}
         whileTap={reduce ? {} : { scale: 0.97 }}
         transition={{ type: "spring", stiffness: 400, damping: 22 }}
         className={cn(
           "btn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg font-medium tracking-wide",
           variant === "solid"
-            ? "bg-primary text-primary-foreground hover:bg-gold-soft"
-            : "border border-gold/70 bg-background/60 text-gold-soft backdrop-blur-[2px] hover:border-gold-soft hover:text-gold-soft",
+            ? "bg-primary text-primary-foreground hover:bg-brand-soft"
+            : "border border-brand/70 bg-background/60 text-brand-soft backdrop-blur-[2px] hover:border-brand-soft hover:text-brand-soft",
           size === "lg" && "px-8 py-4 text-base",
           size === "md" && "px-5 py-2.5 text-sm",
           size === "sm" && "px-3 py-1.5 text-xs",

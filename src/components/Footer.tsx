@@ -39,7 +39,7 @@ export function Footer() {
                   <a
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="text-sm text-muted-foreground transition-colors hover:text-gold"
+                    className="text-sm text-muted-foreground transition-colors hover:text-brand"
                   >
                     {l.label}
                   </a>
@@ -47,9 +47,17 @@ export function Footer() {
               ))}
             </ul>
           </nav>
+          <img
+            src="/brand/logo-ps.svg"
+            alt="PS Barber in family"
+            width={532}
+            height={497}
+            loading="lazy"
+            className="h-28 w-auto"
+          />
           <div className="text-center sm:text-right">
             <span className="label-caps text-muted-foreground">Contato</span>
-            <p className="mt-2 text-lg font-medium text-gold">{PHONE_DISPLAY}</p>
+            <p className="mt-2 text-lg font-medium text-brand">{PHONE_DISPLAY}</p>
           </div>
         </div>
       </div>

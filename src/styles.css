@@ -29,12 +29,13 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
-  --color-copper: var(--copper);
-  --color-cream: var(--cream);
-  --color-cream-foreground: var(--cream-foreground);
-  --color-warm-gray: var(--warm-gray);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-deep: var(--brand-deep);
+  --color-sky: var(--sky);
+  --color-paper: var(--paper);
+  --color-paper-foreground: var(--paper-foreground);
+  --color-cool-gray: var(--cool-gray);
   --color-section: var(--section);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -42,33 +43,34 @@
 
 :root {
   --radius: 0.5rem;
-  /* Paleta Paulo e Soneli: carvão, creme, dourado envelhecido, cobre, cinza quente */
-  --background: oklch(0.16 0.005 60); /* #0E0D0C carvão */
-  --section: oklch(0.20 0.007 60); /* #1A1816 carvão claro */
-  --foreground: oklch(0.93 0.02 85); /* #EFE8DC creme */
-  --card: oklch(0.20 0.007 60);
-  --card-foreground: oklch(0.93 0.02 85);
-  --popover: oklch(0.20 0.007 60);
-  --popover-foreground: oklch(0.93 0.02 85);
-  --primary: oklch(0.66 0.10 80); /* #B8924A dourado envelhecido */
-  --primary-foreground: oklch(0.16 0.005 60);
-  --secondary: oklch(0.24 0.01 65);
-  --secondary-foreground: oklch(0.93 0.02 85);
-  --muted: oklch(0.24 0.01 65);
-  --muted-foreground: oklch(0.60 0.02 75); /* #8A8478 cinza quente */
-  --accent: oklch(0.66 0.10 80);
-  --accent-foreground: oklch(0.16 0.005 60);
+  /* Paleta da logo "PS Barber in family": grafite (parede), branco, magenta e azul-céu */
+  --background: #131417; /* grafite */
+  --section: #1c1d21; /* grafite claro */
+  --foreground: #f4f4f6; /* branco suave */
+  --card: #1c1d21;
+  --card-foreground: #f4f4f6;
+  --popover: #1c1d21;
+  --popover-foreground: #f4f4f6;
+  --primary: #e0478f; /* magenta da logo, ajustado para contraste no escuro */
+  --primary-foreground: #131417;
+  --secondary: #26282d;
+  --secondary-foreground: #f4f4f6;
+  --muted: #26282d;
+  --muted-foreground: #9a9ca6; /* cinza frio */
+  --accent: #e0478f;
+  --accent-foreground: #131417;
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.93 0.02 85);
-  --border: oklch(0.66 0.10 80 / 25%);
-  --input: oklch(0.66 0.10 80 / 30%);
-  --ring: oklch(0.66 0.10 80);
-  --gold: oklch(0.66 0.10 80);
-  --gold-soft: oklch(0.76 0.10 82);
-  --copper: oklch(0.58 0.11 50); /* #A8643A cobre */
-  --cream: oklch(0.93 0.02 85); /* #EFE8DC */
-  --cream-foreground: oklch(0.22 0.01 60);
-  --warm-gray: oklch(0.60 0.02 75);
+  --destructive-foreground: #f4f4f6;
+  --border: rgb(224 71 143 / 0.25);
+  --input: rgb(224 71 143 / 0.3);
+  --ring: #e0478f;
+  --brand: #e0478f;
+  --brand-soft: #f07cb4;
+  --brand-deep: #b0226a; /* magenta escuro, para texto sobre fundo claro */
+  --sky: #3ba7df; /* azul-céu da mecha da logo */
+  --paper: #efeff2; /* cinza muito claro */
+  --paper-foreground: #1b1c20;
+  --cool-gray: #9a9ca6;
 }
 
 @layer base {
@@ -139,7 +141,7 @@
   animation: fade-slide-up 0.5s ease-out both;
 }
 
-/* Botão com brilho dourado deslizante no hover */
+/* Botão com brilho deslizante no hover */
 @utility btn-shine {
   position: relative;
   overflow: hidden;
@@ -154,7 +156,7 @@
     background: linear-gradient(
       90deg,
       transparent,
-      oklch(0.93 0.02 85 / 35%),
+      rgb(255 255 255 / 35%),
       transparent
     );
     transform: translateX(-260%) skewX(-20deg);
@@ -206,9 +208,9 @@
   background-clip: text;
 }
 
-/* Duotone carvão → dourado para unificar as fotos reais da equipe */
+/* Duotone grafite → magenta suave para unificar as fotos reais da equipe */
 .duotone {
-  background-image: linear-gradient(to top, oklch(0.16 0.005 60), oklch(0.66 0.1 80));
+  background-image: linear-gradient(to top, #131417, #c97ea4);
 }
 .duotone > img {
   mix-blend-mode: luminosity;
@@ -223,12 +225,12 @@
 }
 
 /* ===== Fundo que muda de cor por seção ===== */
-@property --background { syntax: "<color>"; inherits: true; initial-value: #0e0d0c; }
-@property --foreground { syntax: "<color>"; inherits: true; initial-value: #efe8dc; }
-@property --muted-foreground { syntax: "<color>"; inherits: true; initial-value: #8a8478; }
-@property --border { syntax: "<color>"; inherits: true; initial-value: rgb(184 146 74 / 0.25); }
-@property --card { syntax: "<color>"; inherits: true; initial-value: #1a1816; }
-@property --section { syntax: "<color>"; inherits: true; initial-value: #1a1816; }
+@property --background { syntax: "<color>"; inherits: true; initial-value: #131417; }
+@property --foreground { syntax: "<color>"; inherits: true; initial-value: #f4f4f6; }
+@property --muted-foreground { syntax: "<color>"; inherits: true; initial-value: #9a9ca6; }
+@property --border { syntax: "<color>"; inherits: true; initial-value: rgb(224 71 143 / 0.25); }
+@property --card { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
+@property --section { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
 
 .tone-zone {
   background-color: var(--background);
@@ -236,22 +238,22 @@
   transition: --background 0.6s ease, --foreground 0.6s ease, --muted-foreground 0.6s ease,
     --border 0.6s ease, --card 0.6s ease, --section 0.6s ease;
 }
-.tone-zone[data-zone-tone="charcoal"] {
-  --background: #0e0d0c; --foreground: #efe8dc; --muted-foreground: #8a8478;
-  --border: rgb(184 146 74 / 0.25); --card: #1a1816; --section: #1a1816;
+.tone-zone[data-zone-tone="graphite"] {
+  --background: #131417; --foreground: #f4f4f6; --muted-foreground: #9a9ca6;
+  --border: rgb(224 71 143 / 0.25); --card: #1c1d21; --section: #1c1d21;
 }
-.tone-zone[data-zone-tone="cream"] {
-  --background: #efe8dc; --foreground: #0e0d0c; --muted-foreground: #6e685d;
-  --border: rgb(184 146 74 / 0.4); --card: #e6ddcd; --section: #e6ddcd;
+.tone-zone[data-zone-tone="light"] {
+  --background: #efeff2; --foreground: #1b1c20; --muted-foreground: #5e606a;
+  --border: rgb(176 34 106 / 0.28); --card: #e3e3e9; --section: #e3e3e9;
 }
-.tone-zone[data-zone-tone="copper"] {
-  --background: #2a1a12; --foreground: #efe8dc; --muted-foreground: #a0978a;
-  --border: rgb(184 146 74 / 0.28); --card: #33211a; --section: #33211a;
+.tone-zone[data-zone-tone="deep"] {
+  --background: #0f1a24; --foreground: #f4f4f6; --muted-foreground: #9aa6b2;
+  --border: rgb(59 167 223 / 0.28); --card: #15232f; --section: #15232f;
 }
 
-/* Wordmark do rodapé: creme com leve gradiente dourado */
+/* Wordmark do rodapé: branco com leve gradiente magenta */
 .footer-mark {
-  background: linear-gradient(180deg, #efe8dc 30%, #d9c08a 100%);
+  background: linear-gradient(180deg, #f4f4f6 30%, #f07cb4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

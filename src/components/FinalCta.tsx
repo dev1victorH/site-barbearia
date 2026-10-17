@@ -36,7 +36,7 @@ export function FinalCta() {
       <div className="relative z-10 px-6 text-center">
         <RevealLines
           lines={["Seu próximo corte", "começa aqui."]}
-          className="mx-auto max-w-3xl font-display text-5xl leading-[1.02] text-cream sm:text-7xl"
+          className="mx-auto max-w-3xl font-display text-5xl leading-[1.02] text-paper sm:text-7xl"
         />
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <AnimatedButton href={BOOKING_URL} size="lg" pulse>

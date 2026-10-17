@@ -54,16 +54,16 @@ function Index() {
           <BladeImages />
         </main>
         <ToneZone>
-          <div data-tone="charcoal"><Barbers /></div>
-          <div data-tone="cream">
+          <div data-tone="graphite"><Barbers /></div>
+          <div data-tone="light">
             <Categories />
             <Services />
           </div>
-          <div data-tone="copper">
+          <div data-tone="deep">
             <Steps />
             <Gallery />
           </div>
-          <div data-tone="charcoal">
+          <div data-tone="graphite">
             <FinalCta />
             <Footer />
           </div>

@@ -65,7 +65,7 @@ export function BladeImages() {
               />
             </div>
           ))}
-          <div data-blade className="blade-clip aspect-[3/5] bg-cream/90 will-change-transform" />
+          <div data-blade className="blade-clip aspect-[3/5] bg-paper/90 will-change-transform" />
         </div>
       </div>
     </div>

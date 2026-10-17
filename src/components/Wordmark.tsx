@@ -11,7 +11,7 @@ export function Wordmark({ className }: WordmarkProps) {
       <svg
         aria-hidden="true"
         viewBox="0 0 40 40"
-        className="inline-block h-[0.9em] w-[0.9em] -translate-y-[0.08em] text-gold"
+        className="inline-block h-[0.9em] w-[0.9em] -translate-y-[0.08em] text-brand"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.4"

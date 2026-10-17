@@ -47,7 +47,7 @@ export function ExpandImage() {
 
   return (
     <div ref={root} className="relative h-[150svh] md:h-[185svh]">
-      <div className="sticky top-0 h-svh overflow-hidden bg-cream">
+      <div className="sticky top-0 h-svh overflow-hidden bg-paper">
         <div
           ref={card}
           className="absolute inset-0 overflow-hidden will-change-[clip-path]"
@@ -70,7 +70,7 @@ export function ExpandImage() {
           <RevealLines
             lines={["Corte de verdade.", "Feito com tempo."]}
             mutedFrom={1}
-            className="font-display text-4xl leading-[1.05] text-cream-foreground sm:text-6xl"
+            className="font-display text-4xl leading-[1.05] text-paper-foreground sm:text-6xl"
           />
         </div>
       </div>
