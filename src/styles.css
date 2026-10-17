@@ -215,6 +215,10 @@
   mask-image: linear-gradient(90deg, #000 calc(var(--reveal) * 140% - 40%), transparent calc(var(--reveal) * 140%));
 }
 
+/* Tesoura do hero cortando devagar */
+@keyframes scissor-cut { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(-1deg); } }
+.scissor-half { animation: scissor-cut 2.8s ease-in-out infinite; }
+
 /* Duotone grafite → magenta suave para unificar as fotos reais da equipe */
 .duotone {
   background-image: linear-gradient(to top, #131417, #c97ea4);
