@@ -50,7 +50,7 @@ function CuttingScissors({ className }: { className?: string }) {
 }
 
 const ZOOM = 1.6;
-const ORIGIN_X = 0.5;
+const ORIGIN_X = 0.47;
 const ORIGIN_Y = 0.62;
 
 /**
@@ -179,8 +179,8 @@ export function HeroScene() {
       <div ref={stage} className="sticky top-0 h-svh overflow-hidden bg-background">
         <img
           ref={photo}
-          src="/images/hero.webp"
-          alt="Interior da barbearia Paulo e Soneli, com cadeira, espelho e luz quente"
+          src="/images/hero-barbearia-noite.webp"
+          alt="Interior da barbearia Paulo e Soneli à noite, com luz quente"
           className="hero-photo absolute inset-0 h-full w-full object-cover will-change-transform"
           style={{ transformOrigin: "50% 62%", opacity: 0 }}
         />
@@ -249,7 +249,7 @@ export function HeroScene() {
             ref={logoText}
             className="wordmark-photo wordmark-reveal absolute inset-0 flex items-center justify-center"
             style={{
-              backgroundImage: "url(/images/hero.webp), linear-gradient(180deg, #f4f4f6, #f07cb4)",
+              backgroundImage: "url(/images/hero-barbearia-noite.webp), linear-gradient(180deg, #f4f4f6, #f07cb4)",
               backgroundBlendMode: "screen",
               filter: "drop-shadow(0 6px 26px rgb(5 6 8 / 0.9))",
               fontFamily: "var(--font-display)",

@@ -8,12 +8,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 /** Colagem assimétrica: posição, proporção e velocidade de cada foto. */
 const photos = [
-  { src: "/images/corte-01.webp", alt: "Corte degradê finalizado", cls: "md:col-span-5 aspect-[4/5]", speed: 0.85 },
-  { src: "/images/corte-02.webp", alt: "Barba alinhada na navalha", cls: "md:col-span-4 md:col-start-8 md:mt-32 aspect-[3/4]", speed: 1.15 },
-  { src: "/images/corte-03.webp", alt: "Corte social na tesoura", cls: "md:col-span-3 md:col-start-2 md:-mt-10 aspect-square", speed: 1.05 },
-  { src: "/images/corte-04.webp", alt: "Detalhe de pigmentação", cls: "md:col-span-4 md:col-start-6 md:mt-16 aspect-[4/5]", speed: 0.9 },
-  { src: "/images/corte-05.webp", alt: "Corte navalhado", cls: "md:col-span-3 md:col-start-10 md:-mt-24 aspect-[3/4]", speed: 1.2 },
-  { src: "/images/corte-06.webp", alt: "Acabamento de barba", cls: "md:col-span-6 md:col-start-3 md:mt-10 aspect-[16/10]", speed: 0.8 },
+  { src: "/images/galeria-01.webp", alt: "Degradê baixo finalizado, vista de trás e lateral", cls: "md:col-span-5 aspect-[4/5]", speed: 0.85 },
+  { src: "/images/galeria-02.webp", alt: "Barba cheia alinhada na navalha, de perfil", cls: "md:col-span-4 md:col-start-8 md:mt-32 aspect-[3/4]", speed: 1.15 },
+  { src: "/images/galeria-03.webp", alt: "Corte social feito na tesoura, de perfil", cls: "md:col-span-3 md:col-start-2 md:-mt-10 aspect-square", speed: 1.05 },
+  { src: "/images/galeria-04.webp", alt: "Cabelo crespo com degradê e risco desenhado na lateral", cls: "md:col-span-4 md:col-start-6 md:mt-16 aspect-[4/5]", speed: 0.9 },
+  { src: "/images/galeria-05.webp", alt: "Corte navalhado com topo texturizado, vista de trás", cls: "md:col-span-3 md:col-start-10 md:-mt-24 aspect-[3/4]", speed: 1.2 },
+  { src: "/images/galeria-06.webp", alt: "Cliente na cadeira vendo o corte e a barba finalizados no espelho", cls: "md:col-span-6 md:col-start-3 md:mt-10 aspect-[16/10]", speed: 0.8 },
 ];
 
 export function Gallery() {

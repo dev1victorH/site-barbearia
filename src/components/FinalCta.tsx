@@ -27,8 +27,8 @@ export function FinalCta() {
     <section ref={root} className="relative flex min-h-[90svh] items-center justify-center overflow-hidden">
       <img
         data-cta-img
-        src="/images/final-cta.webp"
-        alt="Cadeira de barbeiro em luz quente"
+        src="/images/final-barbearia.webp"
+        alt="Cadeira de barbeiro vazia na barbearia Paulo e Soneli"
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover will-change-transform"
       />
