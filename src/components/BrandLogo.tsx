@@ -10,7 +10,7 @@ interface BrandLogoProps {
 const DEPTH = [1.5, 3, 4.5, 6, 7.5, 9, 10.5];
 const FRONT = 12;
 
-/** Um lado da "moeda": anel no plano, espessura magenta e o PS à frente. */
+/** Um lado da "moeda": anel no plano, espessura dourada e o PS à frente. */
 function Face({ back, loading }: { back?: boolean; loading: "lazy" | undefined }) {
   const layer = (src: string, z: number, key?: number) => (
     <img

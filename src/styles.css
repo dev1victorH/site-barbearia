@@ -43,7 +43,7 @@
 
 :root {
   --radius: 0.5rem;
-  /* Paleta da logo "PS Barber in family": grafite (parede), branco, magenta e azul-céu */
+  /* Paleta "PS Barber in family": grafite (parede), branco, prata da logo e detalhes dourados */
   --background: #131417; /* grafite */
   --section: #1c1d21; /* grafite claro */
   --foreground: #f4f4f6; /* branco suave */
@@ -51,23 +51,23 @@
   --card-foreground: #f4f4f6;
   --popover: #1c1d21;
   --popover-foreground: #f4f4f6;
-  --primary: #e0478f; /* magenta da logo, ajustado para contraste no escuro */
+  --primary: #c9a45c; /* dourado champanhe, contraste alto sobre o grafite */
   --primary-foreground: #131417;
   --secondary: #26282d;
   --secondary-foreground: #f4f4f6;
   --muted: #26282d;
   --muted-foreground: #9a9ca6; /* cinza frio */
-  --accent: #e0478f;
+  --accent: #c9a45c;
   --accent-foreground: #131417;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: #f4f4f6;
-  --border: rgb(224 71 143 / 0.25);
-  --input: rgb(224 71 143 / 0.3);
-  --ring: #e0478f;
-  --brand: #e0478f;
-  --brand-soft: #f07cb4;
-  --brand-deep: #b0226a; /* magenta escuro, para texto sobre fundo claro */
-  --sky: #3ba7df; /* azul-céu da mecha da logo */
+  --border: rgb(201 164 92 / 0.22);
+  --input: rgb(201 164 92 / 0.3);
+  --ring: #c9a45c;
+  --brand: #c9a45c;
+  --brand-soft: #e3c98f;
+  --brand-deep: #7a5c22; /* dourado escuro, para texto sobre fundo claro (contraste 5,4:1) */
+  --sky: #a7abb2; /* prata da logo (substitui o azul) */
   --paper: #efeff2; /* cinza muito claro */
   --paper-foreground: #1b1c20;
   --cool-gray: #9a9ca6;
@@ -219,9 +219,9 @@
 @keyframes scissor-cut { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(-1deg); } }
 .scissor-half { animation: scissor-cut 2.8s ease-in-out infinite; }
 
-/* Duotone grafite → magenta suave para unificar as fotos reais da equipe */
+/* Duotone grafite → bronze suave para unificar as fotos reais da equipe */
 .duotone {
-  background-image: linear-gradient(to top, #131417, #c97ea4);
+  background-image: linear-gradient(to top, #131417, #b89a6a);
 }
 .duotone > img {
   mix-blend-mode: luminosity;
@@ -239,7 +239,7 @@
 @property --background { syntax: "<color>"; inherits: true; initial-value: #131417; }
 @property --foreground { syntax: "<color>"; inherits: true; initial-value: #f4f4f6; }
 @property --muted-foreground { syntax: "<color>"; inherits: true; initial-value: #9a9ca6; }
-@property --border { syntax: "<color>"; inherits: true; initial-value: rgb(224 71 143 / 0.25); }
+@property --border { syntax: "<color>"; inherits: true; initial-value: rgb(201 164 92 / 0.22); }
 @property --card { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
 @property --section { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
 
@@ -251,20 +251,20 @@
 }
 .tone-zone[data-zone-tone="graphite"] {
   --background: #131417; --foreground: #f4f4f6; --muted-foreground: #9a9ca6;
-  --border: rgb(224 71 143 / 0.25); --card: #1c1d21; --section: #1c1d21;
+  --border: rgb(201 164 92 / 0.22); --card: #1c1d21; --section: #1c1d21;
 }
 .tone-zone[data-zone-tone="light"] {
   --background: #efeff2; --foreground: #1b1c20; --muted-foreground: #5e606a;
-  --border: rgb(176 34 106 / 0.28); --card: #e3e3e9; --section: #e3e3e9;
+  --border: rgb(122 92 34 / 0.26); --card: #e3e3e9; --section: #e3e3e9;
 }
 .tone-zone[data-zone-tone="deep"] {
-  --background: #0f1a24; --foreground: #f4f4f6; --muted-foreground: #9aa6b2;
-  --border: rgb(59 167 223 / 0.28); --card: #15232f; --section: #15232f;
+  --background: #0d0d0f; --foreground: #f4f4f6; --muted-foreground: #a3a5ad;
+  --border: rgb(201 164 92 / 0.24); --card: #18181b; --section: #18181b;
 }
 
-/* Wordmark do rodapé: branco com leve gradiente magenta */
+/* Wordmark do rodapé: branco com leve gradiente dourado */
 .footer-mark {
-  background: linear-gradient(180deg, #f4f4f6 30%, #f07cb4 100%);
+  background: linear-gradient(180deg, #f4f4f6 30%, #c9a45c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
