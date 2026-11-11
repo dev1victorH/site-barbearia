@@ -43,6 +43,7 @@ export function BrandLogo({ className, lazy }: BrandLogoProps) {
   return (
     <span
       role="img"
+      data-pause-offscreen
       aria-label="PS Barber in family, logo da Barbearia Paulo e Soneli"
       className={cn("logo-3d relative inline-block aspect-[532/497]", className)}
     >

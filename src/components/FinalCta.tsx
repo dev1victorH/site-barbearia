@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Calendar, MessageCircle } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
 import { RevealLines } from "./RevealLines";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { BOOKING_URL, WHATSAPP_URL } from "@/data/services";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,7 +44,7 @@ export function FinalCta() {
             <Calendar className="h-5 w-5" /> Agendar horário
           </AnimatedButton>
           <AnimatedButton href={WHATSAPP_URL} size="lg" variant="outline">
-            <MessageCircle className="h-5 w-5" /> WhatsApp
+            <WhatsAppIcon className="h-5 w-5" /> WhatsApp
           </AnimatedButton>
         </div>
       </div>

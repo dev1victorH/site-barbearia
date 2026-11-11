@@ -9,6 +9,7 @@ const blades = [
   { src: "/images/corte-02.webp", alt: "Barba alinhada na navalha" },
   { src: "/images/corte-05.webp", alt: "Corte navalhado em acabamento" },
   { src: "/images/corte-03.webp", alt: "Corte social feito na tesoura" },
+  { src: "/images/corte-06.webp", alt: "Barbeiro finalizando o corte na tesoura" },
 ];
 
 /** Cena 6 · imagens recortadas no paralelogramo de lâmina entram deslizando da esquerda. */
@@ -65,7 +66,6 @@ export function BladeImages() {
               />
             </div>
           ))}
-          <div data-blade className="blade-clip aspect-[3/5] bg-paper/90 will-change-transform" />
         </div>
       </div>
     </div>

@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
+import { RevealLines } from "./RevealLines";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,15 +21,39 @@ const photos = [
 
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
-  const close = useCallback(() => setOpen(null), []);
+  /** Direção da última troca de foto (-1 anterior, 1 próxima, 0 = acabou de abrir). */
+  const [dir, setDir] = useState(0);
+  const touchX = useRef<number | null>(null);
   const root = useRef<HTMLElement>(null);
 
+  const show = useCallback((i: number) => {
+    setDir(0);
+    setOpen(i);
+  }, []);
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback((d: 1 | -1) => {
+    setDir(d);
+    setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length));
+  }, []);
+
+  // Com a foto aberta: Esc fecha, setas trocam e a página de trás não rola.
   useEffect(() => {
     if (open === null) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, close]);
+  }, [open, close, step]);
+
+  const isOpen = open !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    lockScroll();
+    return () => unlockScroll();
+  }, [isOpen]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
@@ -48,14 +75,17 @@ export function Gallery() {
     <section id="galeria" ref={root} className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <span className="label-caps block text-center text-brand">Nosso trabalho fala</span>
-        <h2 className="mt-4 text-center font-display text-4xl sm:text-6xl">Galeria</h2>
+        <RevealLines
+          lines={["Galeria"]}
+          className="mt-4 text-center font-display text-4xl sm:text-6xl"
+        />
 
         <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
           {photos.map((p, i) => (
             <div key={p.src} data-speed={p.speed} className={`${p.cls} ${i % 2 ? "mt-10 md:mt-0" : ""} will-change-transform`}>
               <motion.button
                 layoutId={`photo-${i}`}
-                onClick={() => setOpen(i)}
+                onClick={() => show(i)}
                 className="group block h-full w-full overflow-hidden rounded-md"
                 aria-label={`Ampliar foto: ${p.alt}`}
                 data-cursor="ver"
@@ -71,13 +101,6 @@ export function Gallery() {
           ))}
         </div>
 
-        {/* Espaço reservado para avaliações reais do Google */}
-        <div className="mt-24 rounded-xl border border-dashed border-border p-8 text-center">
-          <span className="label-caps text-muted-foreground">Avaliações do Google</span>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Em breve, depoimentos reais dos nossos clientes aqui.
-          </p>
-        </div>
       </div>
 
       <AnimatePresence>
@@ -88,24 +111,78 @@ export function Gallery() {
             aria-label={photos[open]!.alt}
             className="fixed inset-0 z-[100] flex items-center justify-center p-6"
             onClick={close}
+            onTouchStart={(e) => {
+              touchX.current = e.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const start = touchX.current;
+              touchX.current = null;
+              const end = e.changedTouches[0]?.clientX;
+              if (start === null || end === undefined) return;
+              // deslizar o dedo para os lados troca de foto
+              if (Math.abs(end - start) > 48) step(end < start ? 1 : -1);
+            }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
           >
             <motion.div
-              className="absolute inset-0 bg-black/90"
+              className="absolute inset-0 bg-black/95"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
             />
+            {/* Ao abrir, a foto cresce a partir da miniatura; ao trocar, a nova entra deslizando */}
             <motion.div
-              layoutId={`photo-${open}`}
+              key={open}
+              {...(dir === 0 ? { layoutId: `photo-${open}` } : {})}
+              initial={dir === 0 ? false : { opacity: 0, x: dir * 48 }}
+              animate={{ opacity: 1, x: 0 }}
               className="relative overflow-hidden rounded-md"
-              transition={{ type: "spring", stiffness: 260, damping: 30 }}
+              transition={
+                dir === 0
+                  ? { type: "spring", stiffness: 260, damping: 30 }
+                  : { duration: 0.3, ease: [0.2, 0.7, 0.2, 1] }
+              }
+              onClick={(e) => e.stopPropagation()}
             >
-              <img src={photos[open]!.src} alt={photos[open]!.alt} className="max-h-[85vh] max-w-full object-contain" />
+              <img
+                src={photos[open]!.src}
+                alt={photos[open]!.alt}
+                className="max-h-[78vh] max-w-full object-contain"
+              />
             </motion.div>
+
+            <p
+              aria-live="polite"
+              className="pointer-events-none absolute inset-x-16 bottom-5 text-center text-xs text-paper/70 md:bottom-6 md:text-sm"
+            >
+              <span className="price-num text-brand-soft">
+                {open + 1} / {photos.length}
+              </span>
+              <span className="mt-1 hidden md:block">{photos[open]!.alt}</span>
+            </p>
+
+            {(
+              [
+                { d: -1, label: "Foto anterior", Icon: ChevronLeft, side: "left-3 md:left-6" },
+                { d: 1, label: "Próxima foto", Icon: ChevronRight, side: "right-3 md:right-6" },
+              ] as const
+            ).map(({ d, label, Icon, side }) => (
+              <button
+                key={label}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  step(d);
+                }}
+                aria-label={label}
+                className={`absolute bottom-3 ${side} flex h-11 w-11 items-center justify-center rounded-full border border-paper/40 bg-black/40 text-paper transition-colors hover:border-brand hover:text-brand md:bottom-auto md:top-1/2 md:-translate-y-1/2`}
+              >
+                <Icon className="h-5 w-5" />
+              </button>
+            ))}
+
             <button
               onClick={close}
               aria-label="Fechar foto ampliada"
-              className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-paper/40 text-paper transition-colors hover:border-brand hover:text-brand"
+              className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-paper/40 bg-black/40 text-paper transition-colors hover:border-brand hover:text-brand"
             >
               <X className="h-5 w-5" />
             </button>

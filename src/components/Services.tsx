@@ -3,6 +3,7 @@ import { AnimatedButton } from "./AnimatedButton";
 import { BOOKING_URL, categories, professionals } from "@/data/services";
 import { useServices } from "./services-context";
 import { cn } from "@/lib/utils";
+import { RevealLines } from "./RevealLines";
 
 export function Services() {
   const { proId, category, openPro, setCategory } = useServices();
@@ -14,10 +15,16 @@ export function Services() {
     <section id="servicos" className="bg-paper py-24 text-paper-foreground sm:py-32">
       <div className="mx-auto max-w-4xl px-6">
         <span className="label-caps block text-center text-brand-deep">Serviços e preços</span>
-        <h2 className="mt-4 text-center font-display text-4xl sm:text-5xl">Escolha seu serviço</h2>
+        <RevealLines
+          lines={["Escolha seu serviço"]}
+          className="mt-4 text-center font-display text-4xl sm:text-5xl"
+        />
 
         {/* Abas por profissional */}
-        <div role="tablist" className="mt-12 grid grid-cols-3 gap-2 rounded-xl border border-paper-foreground/15 p-1.5">
+        <div
+          role="tablist"
+          className="mt-12 grid grid-cols-2 gap-2 rounded-xl border border-paper-foreground/15 p-1.5 sm:grid-cols-4"
+        >
           {professionals.map((p) => {
             const selected = p.id === proId;
             return (
@@ -91,7 +98,7 @@ export function Services() {
                 <motion.li
                   key={s.name}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                  className="group flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border-b border-paper-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-paper-foreground/5 sm:flex-nowrap"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-paper-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-paper-foreground/5 sm:flex"
                 >
                   <span className="min-w-0">
                     {s.name}
@@ -105,18 +112,22 @@ export function Services() {
                     aria-hidden="true"
                     className="hidden flex-1 border-b border-dotted border-paper-foreground/25 sm:block"
                   />
-                  <span className="price-num ml-auto shrink-0 whitespace-nowrap font-medium text-brand-deep sm:ml-0">
+                  {/* No celular o preço fica logo abaixo do nome e o botão sempre à direita */}
+                  <span className="price-num col-start-1 row-start-2 shrink-0 whitespace-nowrap font-medium text-brand-deep">
                     {s.price}
                   </span>
-                  <AnimatedButton
-                    href={BOOKING_URL}
-                    size="sm"
-                    variant="outline"
-                    className="border-brand-deep/50 text-brand-deep hover:border-brand-deep hover:text-brand-deep sm:opacity-0 sm:transition-opacity sm:group-hover:opacity-100"
-                    ariaLabel={`Agendar ${s.name} com ${active.name}`}
-                  >
-                    Agendar →
-                  </AnimatedButton>
+                  {/* Com mouse o botão aparece no hover ou no foco do teclado; no toque fica sempre visível */}
+                  <span className="col-start-2 row-span-2 row-start-1 shrink-0 sm:transition-opacity sm:[@media(hover:hover)]:opacity-0 sm:[@media(hover:hover)]:group-focus-within:opacity-100 sm:[@media(hover:hover)]:group-hover:opacity-100">
+                    <AnimatedButton
+                      href={BOOKING_URL}
+                      size="sm"
+                      variant="outline"
+                      className="border-brand-deep/50 text-brand-deep hover:border-brand-deep hover:text-brand-deep"
+                      ariaLabel={`Agendar ${s.name} com ${active.name}`}
+                    >
+                      Agendar →
+                    </AnimatedButton>
+                  </span>
                 </motion.li>
               ))}
               {filtered.length === 0 && (

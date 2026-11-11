@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatedButton } from "./AnimatedButton";
 import { BOOKING_URL } from "@/data/services";
+import { RevealLines } from "./RevealLines";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,7 +39,10 @@ export function Steps() {
     <section ref={root} className="py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-6">
         <span className="label-caps block text-center text-brand">Simples assim</span>
-        <h2 className="mt-4 text-center font-display text-4xl sm:text-6xl">Como agendar</h2>
+        <RevealLines
+          lines={["Como agendar"]}
+          className="mt-4 text-center font-display text-4xl sm:text-6xl"
+        />
         <ol data-steps className="relative mt-16 space-y-16 pl-16 sm:pl-24">
           <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-px bg-border sm:left-8" />
           <span data-line-fill aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-px origin-top bg-sky sm:left-8" />
