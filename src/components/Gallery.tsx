@@ -101,13 +101,6 @@ export function Gallery() {
           ))}
         </div>
 
-        {/* Espaço reservado para avaliações reais do Google */}
-        <div className="mt-24 rounded-xl border border-dashed border-border p-8 text-center">
-          <span className="label-caps text-muted-foreground">Avaliações do Google</span>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Em breve, depoimentos reais dos nossos clientes aqui.
-          </p>
-        </div>
       </div>
 
       <AnimatePresence>
