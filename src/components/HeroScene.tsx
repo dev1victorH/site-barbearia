@@ -247,6 +247,12 @@ export function HeroScene() {
               </AnimatedButton>
             </div>
           </div>
+
+          {/* Convite discreto para rolar: some junto com o texto na primeira rolagem */}
+          <div aria-hidden="true" className="scroll-hint flex flex-col items-center gap-2 pb-5">
+            <span className="label-caps text-foreground/60">Role</span>
+            <span className="scroll-hint-line" />
+          </div>
         </div>
 
         <div

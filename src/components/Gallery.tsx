@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
+import { RevealLines } from "./RevealLines";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,7 +75,10 @@ export function Gallery() {
     <section id="galeria" ref={root} className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <span className="label-caps block text-center text-brand">Nosso trabalho fala</span>
-        <h2 className="mt-4 text-center font-display text-4xl sm:text-6xl">Galeria</h2>
+        <RevealLines
+          lines={["Galeria"]}
+          className="mt-4 text-center font-display text-4xl sm:text-6xl"
+        />
 
         <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
           {photos.map((p, i) => (
