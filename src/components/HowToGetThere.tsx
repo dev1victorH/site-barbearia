@@ -68,7 +68,9 @@ export function HowToGetThere() {
           <address className="mt-8 flex items-start gap-3 not-italic text-muted-foreground">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
             <span>
-              {ADDRESS.street} · {ADDRESS.complement}
+              <span className="text-foreground">{ADDRESS.street}</span>
+              <br />
+              {ADDRESS.complement}
               <br />
               {ADDRESS.district} · {ADDRESS.city} ({ADDRESS.state})
             </span>

@@ -8,12 +8,29 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 /**
  * Atalhos fixos, que aparecem depois que o hero sai da tela.
  * Celular: barra no rodapé com "Agendar horário" e WhatsApp, sempre ao alcance do polegar.
- * Ela some perto do fim da página, onde a chamada final já tem os mesmos botões.
+ * Ela some perto do fim da página e enquanto o convite final (que tem os mesmos botões) está na tela.
  * Computador: botão redondo de WhatsApp no canto.
  */
 export function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
   const [nearEnd, setNearEnd] = useState(false);
+  /** Uma seção que já mostra os mesmos botões está na tela: a barra sai para não repetir. */
+  const [covered, setCovered] = useState(false);
+
+  useEffect(() => {
+    const targets = document.querySelectorAll("[data-hide-mobile-bar]");
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setCovered(visible.size > 0);
+    });
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,7 +50,7 @@ export function WhatsAppFloat() {
   return (
     <>
       <AnimatePresence>
-        {visible && !nearEnd && (
+        {visible && !nearEnd && !covered && (
           <motion.div
             key="barra-celular"
             className="fixed inset-x-0 bottom-0 z-50 border-t border-brand/25 bg-[#131417]/92 px-4 pt-3 backdrop-blur-md md:hidden"
