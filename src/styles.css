@@ -82,6 +82,13 @@
     scroll-behavior: auto;
   }
 
+  /* Foco de teclado visível em qualquer fundo */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -293,3 +300,9 @@
 
 /* Cursor personalizado (só desktop) */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+/* Sobre fundo claro o contorno de foco usa o dourado escuro (contraste) */
+.bg-paper :focus-visible,
+.tone-zone[data-zone-tone="light"] :focus-visible {
+  outline-color: var(--color-brand-deep);
+}
