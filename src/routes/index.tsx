@@ -14,6 +14,7 @@ import { Gallery } from "@/components/Gallery";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { SiteHeader } from "@/components/SiteHeader";
 import { ToneZone } from "@/components/ToneZone";
 import { CustomCursor } from "@/components/CustomCursor";
 
@@ -44,6 +45,7 @@ function Index() {
       <div className="relative min-h-screen overflow-x-clip">
         <SmoothScroll />
         <IntroCurtain />
+        <SiteHeader />
         {/* Grão de filme sutil sobre o site inteiro */}
         <div aria-hidden="true" className="film-grain" />
 

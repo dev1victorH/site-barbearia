@@ -208,7 +208,7 @@ export function HeroScene() {
   }, []);
 
   return (
-    <div ref={root} className="relative h-[150svh] md:h-[200svh]">
+    <div ref={root} id="inicio" className="relative h-[150svh] md:h-[200svh]">
       <div ref={stage} className="sticky top-0 h-svh overflow-hidden bg-background">
         <img
           ref={photo}

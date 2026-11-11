@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 const links = [
   { label: "Serviços", href: "#servicos" },
   { label: "Barbeiros", href: "#barbeiros" },
+  { label: "Galeria", href: "#galeria" },
   { label: "Agendar", href: BOOKING_URL, external: true },
   { label: "WhatsApp", href: WHATSAPP_URL, external: true },
 ];
