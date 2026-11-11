@@ -7,6 +7,7 @@ import { BrandLogo } from "./BrandLogo";
 import { RevealLines } from "./RevealLines";
 import { BOOKING_URL } from "@/data/services";
 import { shouldPlayIntro } from "@/lib/intro";
+import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -46,6 +47,38 @@ function CuttingScissors({ className }: { className?: string }) {
       {half(true)}
       <circle cx="27" cy="16" r="1.9" fill="currentColor" />
     </svg>
+  );
+}
+
+/** Tipografia do nome gigante, compartilhada pelas duas camadas sobrepostas. */
+const WORDMARK_TYPE = {
+  fontFamily: "var(--font-display)",
+  fontSize: "clamp(2.4rem, 13vw, 12rem)",
+  letterSpacing: "0.06em",
+  fontWeight: 600,
+  lineHeight: 0.9,
+} as const;
+
+/** Rótulo "Barbearia" + tesoura que fica acima do nome. */
+function WordmarkLabel({
+  className,
+  ref,
+}: {
+  className?: string;
+  ref?: React.Ref<HTMLSpanElement>;
+}) {
+  return (
+    <span
+      ref={ref}
+      className={cn(
+        "mb-[0.3em] flex items-center gap-3 self-start pl-[0.08em] font-display text-[max(0.16em,0.8rem)] uppercase tracking-[0.42em] text-paper sm:mb-[0.18em]",
+        className,
+      )}
+      style={{ WebkitTextFillColor: "currentColor", lineHeight: 1 }}
+    >
+      Barbearia
+      <CuttingScissors className="h-[2.1em] w-[4.2em] text-brand-soft" />
+    </span>
   );
 }
 
@@ -249,26 +282,17 @@ export function HeroScene() {
             ref={logoText}
             className="wordmark-photo wordmark-reveal absolute inset-0 flex items-center justify-center"
             style={{
-              backgroundImage: "url(/images/hero-barbearia-noite.webp), linear-gradient(180deg, #f4f4f6, #c9a45c)",
+              backgroundImage:
+                "url(/images/hero-barbearia-noite.webp), linear-gradient(180deg, #f4f4f6, #c9a45c)",
               backgroundBlendMode: "screen",
               filter: "drop-shadow(0 6px 26px rgb(5 6 8 / 0.9))",
-              fontFamily: "var(--font-display)",
-              fontSize: "clamp(2.4rem, 13vw, 12rem)",
-              letterSpacing: "0.06em",
-              fontWeight: 600,
-              lineHeight: 0.9,
+              ...WORDMARK_TYPE,
             }}
           >
             {/* Nome em escada: "Barbearia" + tesoura em cima, PAULO à esquerda, "& SONELI" à direita */}
             <div className="inline-flex flex-col">
-              <span
-                ref={sub}
-                className="mb-[0.18em] flex items-center gap-3 self-start pl-[0.08em] font-display text-[max(0.16em,0.8rem)] uppercase tracking-[0.42em] text-paper opacity-0"
-                style={{ WebkitTextFillColor: "currentColor", lineHeight: 1 }}
-              >
-                Barbearia
-                <CuttingScissors className="h-[2.1em] w-[4.2em] text-brand-soft" />
-              </span>
+              {/* só reserva o espaço: o rótulo de verdade fica na camada irmã, fora do recorte */}
+              <WordmarkLabel className="invisible" />
               <span className="block self-start">PAULO</span>
               <span className="flex items-baseline gap-[0.14em] self-end pl-[1.2em]">
                 <span
@@ -279,6 +303,25 @@ export function HeroScene() {
                     letterSpacing: 0,
                   }}
                 >
+                  &amp;
+                </span>
+                <span className="block">SONELI</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Rótulo "Barbearia" + tesoura numa camada própria, com o mesmo layout.
+              Dentro do recorte de texto (background-clip: text) um filho animado
+              era pintado uma segunda vez no canto superior esquerdo da tela. */}
+          <div
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            style={WORDMARK_TYPE}
+          >
+            <div className="inline-flex flex-col">
+              <WordmarkLabel ref={sub} className="opacity-0" />
+              <span className="invisible block self-start">PAULO</span>
+              <span className="invisible flex items-baseline gap-[0.14em] self-end pl-[1.2em]">
+                <span style={{ fontSize: "0.9em", letterSpacing: 0 }} className="italic">
                   &amp;
                 </span>
                 <span className="block">SONELI</span>
