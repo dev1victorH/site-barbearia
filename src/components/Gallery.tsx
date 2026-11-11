@@ -58,6 +58,40 @@ export function Gallery() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
     const ctx = gsap.context(() => {
+      // Entrada em "corte de navalha": uma diagonal varre cada foto e ela assenta com leve zoom.
+      const hidden = "polygon(0% 0%, 0% 0%, -30% 100%, -30% 100%)";
+      gsap.set("[data-reveal]", { clipPath: hidden });
+      ScrollTrigger.batch("[data-reveal]", {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.fromTo(
+            batch,
+            { clipPath: hidden },
+            {
+              clipPath: "polygon(0% 0%, 130% 0%, 100% 100%, -30% 100%)",
+              duration: 1.1,
+              ease: "power3.inOut",
+              stagger: 0.14,
+              // libera o recorte no fim para não atrapalhar a ampliação da foto
+              clearProps: "clipPath",
+            },
+          );
+          gsap.fromTo(
+            batch.map((el) => el.querySelector("img")),
+            // sem a transição de hover do CSS durante a entrada, senão o zoom fica arrastado
+            { scale: 1.22, transition: "none" },
+            {
+              scale: 1,
+              duration: 1.5,
+              ease: "power3.out",
+              stagger: 0.14,
+              clearProps: "transform,transition",
+            },
+          );
+        },
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
         const s = Number(el.dataset["speed"] ?? 1);
         const dist = (s - 1) * -400;
@@ -84,6 +118,7 @@ export function Gallery() {
           {photos.map((p, i) => (
             <div key={p.src} data-speed={p.speed} className={`${p.cls} ${i % 2 ? "mt-10 md:mt-0" : ""} will-change-transform`}>
               <motion.button
+                data-reveal
                 layoutId={`photo-${i}`}
                 onClick={() => show(i)}
                 className="group block h-full w-full overflow-hidden rounded-md"
