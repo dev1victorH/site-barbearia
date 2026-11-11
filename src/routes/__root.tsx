@@ -20,7 +20,13 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="max-w-md text-center">
-        <img src="/brand/logo-ps.svg" alt="" width={532} height={497} className="mx-auto h-24 w-auto" />
+        <img
+          src="/brand/logo-ps.svg"
+          alt=""
+          width={532}
+          height={497}
+          className="mx-auto h-24 w-auto"
+        />
         <p className="label-caps mt-8 text-brand">Erro 404</p>
         <h1 className="mt-4 font-display text-4xl leading-tight text-foreground sm:text-5xl">
           Essa página não existe

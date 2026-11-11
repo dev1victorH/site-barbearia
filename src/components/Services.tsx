@@ -21,7 +21,10 @@ export function Services() {
         />
 
         {/* Abas por profissional */}
-        <div role="tablist" className="mt-12 grid grid-cols-2 gap-2 rounded-xl border border-paper-foreground/15 p-1.5 sm:grid-cols-4">
+        <div
+          role="tablist"
+          className="mt-12 grid grid-cols-2 gap-2 rounded-xl border border-paper-foreground/15 p-1.5 sm:grid-cols-4"
+        >
           {professionals.map((p) => {
             const selected = p.id === proId;
             return (

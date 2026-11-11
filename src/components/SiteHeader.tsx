@@ -37,7 +37,13 @@ export function SiteHeader() {
         >
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
             <a href="#inicio" aria-label="Voltar ao topo" className="flex items-center gap-3">
-              <img src="/brand/logo-ps.svg" alt="" width={532} height={497} className="h-9 w-auto" />
+              <img
+                src="/brand/logo-ps.svg"
+                alt=""
+                width={532}
+                height={497}
+                className="h-9 w-auto"
+              />
               <span className="font-display text-lg tracking-[0.14em]">PAULO &amp; SONELI</span>
             </a>
             <nav aria-label="Principal" className="flex items-center gap-8">

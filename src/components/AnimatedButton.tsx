@@ -50,8 +50,9 @@ export function AnimatedButton({
 
   return (
     <span className="relative inline-flex" data-pause-offscreen>
-      {/* Pulso em CSS (roda fora da thread principal e pausa fora da tela) */}
-      {pulse && !reduce && (
+      {/* Pulso em CSS: roda fora da thread principal, pausa fora da tela e a regra
+          global de prefers-reduced-motion o desliga (sem depender do JavaScript). */}
+      {pulse && (
         <span
           aria-hidden="true"
           className="cta-pulse pointer-events-none absolute inset-0 rounded-lg border-2 border-brand"
