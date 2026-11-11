@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { MouseEvent } from "react";
-import { BOOKING_URL, OPENING_HOURS, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
+import { ADDRESS, BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
+import { OpeningHours } from "./OpeningHours";
 import { openExternal } from "@/lib/open-external";
 import { BrandLogo } from "./BrandLogo";
 import { Wordmark } from "./Wordmark";
@@ -81,7 +82,15 @@ export function Footer() {
               {PHONE_DISPLAY}
             </a>
             <span className="label-caps mt-6 block text-muted-foreground">Horário</span>
-            <p className="mt-2 text-sm">{OPENING_HOURS}</p>
+            <OpeningHours compact className="mx-auto mt-2 w-max sm:ml-auto sm:mr-0" />
+            <span className="label-caps mt-6 block text-muted-foreground">Endereço</span>
+            <address className="mt-2 text-sm not-italic text-muted-foreground">
+              {ADDRESS.street}
+              <br />
+              {ADDRESS.complement} · {ADDRESS.district}
+              <br />
+              {ADDRESS.city} ({ADDRESS.state})
+            </address>
           </div>
         </div>
       </div>

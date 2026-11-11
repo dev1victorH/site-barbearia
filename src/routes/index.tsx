@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ADDRESS, MAPS_URL, OPENING_HOURS } from "@/data/services";
 import { ServicesProvider } from "@/components/services-context";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { IntroCurtain } from "@/components/IntroCurtain";
@@ -20,6 +21,29 @@ import { OffscreenPauser } from "@/components/OffscreenPauser";
 import { ToneZone } from "@/components/ToneZone";
 import { CustomCursor } from "@/components/CustomCursor";
 
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const localBusiness = {
+  "@context": "https://schema.org",
+  "@type": "BarberShop",
+  name: "Barbearia Paulo e Soneli",
+  telephone: "+55-24-98821-4214",
+  hasMap: MAPS_URL,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${ADDRESS.street}, ${ADDRESS.complement}`,
+    addressLocality: ADDRESS.city,
+    addressRegion: ADDRESS.state,
+    addressCountry: "BR",
+  },
+  openingHoursSpecification: OPENING_HOURS.filter((h) => h.opens).map((h) => ({
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: h.days.map((d) => DAY_NAMES[d]),
+    opens: h.opens,
+    closes: h.closes,
+  })),
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -37,6 +61,8 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    // Dados estruturados (BarberShop) para o Google mostrar endereço e horário nas buscas.
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusiness) }],
     // A foto do topo é o maior elemento da primeira tela: começa a baixar antes do JavaScript.
     links: [
       {

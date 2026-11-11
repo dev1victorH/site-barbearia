@@ -24,8 +24,35 @@ export const BOOKING_URL = "https://topsalao.com/app/index.html?id=30506";
 export const WHATSAPP_URL =
   "https://wa.me/5524988214214?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20barbearia%20Paulo%20e%20Soneli.";
 export const PHONE_DISPLAY = "+55 (24) 98821-4214";
-/** Horário informado pelo Victor em 11/11/2026 (dias da semana ainda não confirmados). */
-export const OPENING_HOURS = "Das 9h às 19h";
+export interface OpeningRow {
+  label: string;
+  hours: string;
+  /** 0 = domingo … 6 = sábado */
+  days: number[];
+  opens?: string;
+  closes?: string;
+}
+
+/** Horário confirmado pelo Victor em 11/11/2026. */
+export const OPENING_HOURS: OpeningRow[] = [
+  {
+    label: "Segunda a sexta",
+    hours: "9h às 19h",
+    days: [1, 2, 3, 4, 5],
+    opens: "09:00",
+    closes: "19:00",
+  },
+  { label: "Sábado", hours: "9h às 17h", days: [6], opens: "09:00", closes: "17:00" },
+  { label: "Domingo", hours: "Fechado", days: [0] },
+];
+
+export const ADDRESS = {
+  street: "R. Pref. Walter Franklin, 141",
+  complement: "Galeria Central, Loja 9",
+  district: "Centro",
+  city: "Três Rios",
+  state: "RJ",
+} as const;
 export const MAPS_URL = "https://maps.app.goo.gl/kcDCNJECPr96LuHE8";
 
 export const categories: { id: CategoryId | "todos"; label: string }[] = [

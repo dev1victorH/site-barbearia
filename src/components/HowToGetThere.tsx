@@ -3,7 +3,8 @@ import { Clock, MapPin, Pause, Play } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
 import { RevealLines } from "./RevealLines";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { MAPS_URL, OPENING_HOURS, WHATSAPP_URL } from "@/data/services";
+import { ADDRESS, MAPS_URL, WHATSAPP_URL } from "@/data/services";
+import { OpeningHours } from "./OpeningHours";
 
 /**
  * Como chegar: vídeo vertical gravado do portão da Galeria Central até a porta da
@@ -66,28 +67,31 @@ export function HowToGetThere() {
             className="mt-4 font-display text-4xl leading-[1.05] sm:text-6xl"
           />
           <p className="mt-6 max-w-md text-base text-muted-foreground">
-            Estamos dentro da Galeria Central. O vídeo mostra o caminho da entrada até a nossa
-            porta, para você chegar sem precisar perguntar.
+            Estamos na loja 9 da Galeria Central, no Centro. O vídeo mostra o caminho da entrada até
+            a nossa porta, para você chegar sem precisar perguntar.
           </p>
 
           <ul className="mt-8 space-y-4">
-            <li className="flex items-center gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/40 text-brand">
-                <Clock className="h-5 w-5" />
-              </span>
-              <span>
-                <span className="label-caps block text-muted-foreground">Horário</span>
-                <span className="text-lg">{OPENING_HOURS}</span>
-              </span>
-            </li>
-            <li className="flex items-center gap-4">
+            <li className="flex items-start gap-4">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/40 text-brand">
                 <MapPin className="h-5 w-5" />
               </span>
-              <span>
-                <span className="label-caps block text-muted-foreground">Onde</span>
-                <span className="text-lg">Galeria Central · Três Rios (RJ)</span>
+              <address className="not-italic">
+                <span className="label-caps block text-muted-foreground">Endereço</span>
+                <span className="block text-lg">{ADDRESS.street}</span>
+                <span className="block text-muted-foreground">
+                  {ADDRESS.complement} · {ADDRESS.district} · {ADDRESS.city} ({ADDRESS.state})
+                </span>
+              </address>
+            </li>
+            <li className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/40 text-brand">
+                <Clock className="h-5 w-5" />
               </span>
+              <div>
+                <span className="label-caps block text-muted-foreground">Horário</span>
+                <OpeningHours className="mt-1" />
+              </div>
             </li>
           </ul>
 
