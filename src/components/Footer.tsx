@@ -1,14 +1,8 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { MouseEvent } from "react";
 import { ADDRESS, BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
 import { OpeningHours } from "./OpeningHours";
 import { openExternal } from "@/lib/open-external";
 import { BrandLogo } from "./BrandLogo";
-import { Wordmark } from "./Wordmark";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const links = [
   { label: "Serviços", href: "#servicos" },
@@ -20,31 +14,8 @@ const links = [
 ];
 
 export function Footer() {
-  const root = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-footer-mark]",
-        { yPercent: 40 },
-        {
-          yPercent: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: root.current,
-            start: "top bottom",
-            end: "bottom bottom",
-            scrub: true,
-          },
-        },
-      );
-    }, root);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <footer ref={root} className="border-t border-border">
+    <footer className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-16">
         <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-start sm:justify-between">
           <nav aria-label="Rodapé">
@@ -92,12 +63,6 @@ export function Footer() {
               {ADDRESS.city} ({ADDRESS.state})
             </address>
           </div>
-        </div>
-      </div>
-      {/* Wordmark gigante, cortado pela borda inferior */}
-      <div className="h-[6.4vw] overflow-hidden">
-        <div data-footer-mark className="will-change-transform">
-          <Wordmark className="footer-mark block whitespace-nowrap text-center text-[9.2vw] leading-[0.9]" />
         </div>
       </div>
     </footer>

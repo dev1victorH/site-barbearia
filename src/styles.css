@@ -128,17 +128,6 @@
   100% { transform: translateX(360%) skewX(-20deg); }
 }
 
-/* Lâminas da tesoura do wordmark girando em torno do mesmo pivô */
-@keyframes wm-blade-a {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-14deg); }
-}
-
-@keyframes wm-blade-b {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(14deg); }
-}
-
 @keyframes fade-slide-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
@@ -267,14 +256,6 @@
 .tone-zone[data-zone-tone="deep"] {
   --background: #0d0d0f; --foreground: #f4f4f6; --muted-foreground: #a3a5ad;
   --border: rgb(201 164 92 / 0.24); --card: #18181b; --section: #18181b;
-}
-
-/* Wordmark do rodapé: branco com leve gradiente dourado */
-.footer-mark {
-  background: linear-gradient(180deg, #f4f4f6 30%, #c9a45c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* Logo em 3D girando devagar de lado (eixo vertical), como uma moeda */
