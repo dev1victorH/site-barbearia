@@ -121,7 +121,9 @@ export function Services() {
               ))}
               {filtered.length === 0 && (
                 <li className="py-8 text-center text-sm text-paper-foreground/60">
-                  Nenhum serviço nesta categoria para {active.name}.
+                  {active.services.length === 0
+                    ? `A lista de serviços de ${active.name} chega em breve. Enquanto isso, fale com a gente pelo WhatsApp.`
+                    : `Nenhum serviço nesta categoria para ${active.name}.`}
                 </li>
               )}
             </motion.ul>

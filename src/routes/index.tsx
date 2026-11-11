@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Barbearia Paulo e Soneli: cortes, barba, sobrancelhas e mais com Sol, Paulo e Matheus. Veja os preços e agende seu horário.",
+          "Barbearia Paulo e Soneli: cortes, barba, sobrancelhas e mais com Sol, Paulo, Matheus e Malcon. Veja os preços e agende seu horário.",
       },
       { property: "og:title", content: "Paulo e Soneli — Barbearia" },
       {

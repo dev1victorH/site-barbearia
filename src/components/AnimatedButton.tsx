@@ -1,6 +1,7 @@
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { openExternal } from "@/lib/open-external";
 
 interface AnimatedButtonProps {
   href: string;
@@ -44,6 +45,7 @@ export function AnimatedButton({
     const id = Date.now() + Math.random();
     setRipples((r) => [...r, { id, x: e.clientX - rect.left, y: e.clientY - rect.top }]);
     setTimeout(() => setRipples((r) => r.filter((x) => x.id !== id)), 650);
+    if (external) openExternal(e, href);
   };
 
   return (

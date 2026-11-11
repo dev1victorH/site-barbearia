@@ -112,4 +112,12 @@ export const professionals: Professional[] = [
       { name: "Corte + selagem", price: "R$ 140,00", categoria: "combos" },
     ],
   },
+  {
+    id: "malcon",
+    name: "Malcon",
+    role: "Barbeiro",
+    // TODO: confirmar especialidades e preencher os serviços quando o Victor enviar a lista.
+    specialties: "Cortes masculinos e barba",
+    services: [],
+  },
 ];
