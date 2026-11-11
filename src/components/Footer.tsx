@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { MouseEvent } from "react";
-import { BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
+import { BOOKING_URL, OPENING_HOURS, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
 import { openExternal } from "@/lib/open-external";
 import { BrandLogo } from "./BrandLogo";
 import { Wordmark } from "./Wordmark";
@@ -13,6 +13,7 @@ const links = [
   { label: "Serviços", href: "#servicos" },
   { label: "Barbeiros", href: "#barbeiros" },
   { label: "Galeria", href: "#galeria" },
+  { label: "Como chegar", href: "#como-chegar" },
   { label: "Agendar", href: BOOKING_URL, external: true },
   { label: "WhatsApp", href: WHATSAPP_URL, external: true },
 ];
@@ -79,6 +80,8 @@ export function Footer() {
             >
               {PHONE_DISPLAY}
             </a>
+            <span className="label-caps mt-6 block text-muted-foreground">Horário</span>
+            <p className="mt-2 text-sm">{OPENING_HOURS}</p>
           </div>
         </div>
       </div>

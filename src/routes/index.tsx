@@ -13,6 +13,7 @@ import { Steps } from "@/components/Steps";
 import { Gallery } from "@/components/Gallery";
 import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
+import { HowToGetThere } from "@/components/HowToGetThere";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SiteHeader } from "@/components/SiteHeader";
 import { OffscreenPauser } from "@/components/OffscreenPauser";
@@ -77,6 +78,7 @@ function Index() {
           </div>
           <div data-tone="graphite">
             <FinalCta />
+            <HowToGetThere />
             <Footer />
           </div>
         </ToneZone>
