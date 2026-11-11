@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Clock, MapPin, Pause, Play } from "lucide-react";
+import { MapPin, Pause, Play } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
 import { RevealLines } from "./RevealLines";
-import { WhatsAppIcon } from "./WhatsAppIcon";
-import { ADDRESS, MAPS_URL, WHATSAPP_URL } from "@/data/services";
-import { OpeningHours } from "./OpeningHours";
+import { ADDRESS, MAPS_URL } from "@/data/services";
 
 /**
  * Como chegar: vídeo vertical gravado do portão da Galeria Central até a porta da
- * barbearia, com horário e botão para abrir no Google Maps.
+ * barbearia, endereço em uma linha e botão para abrir no Google Maps.
+ * Horário e contato ficam só no rodapé, para não repetir.
  * O vídeo (≈1 MB) só começa a baixar quando a seção se aproxima da tela, toca mudo
  * em loop enquanto está visível e pausa fora dela. Com movimento reduzido não toca sozinho.
  */
@@ -66,41 +65,17 @@ export function HowToGetThere() {
             mutedFrom={1}
             className="mt-4 font-display text-4xl leading-[1.05] sm:text-6xl"
           />
-          <p className="mt-6 max-w-md text-base text-muted-foreground">
-            Estamos na loja 9 da Galeria Central, no Centro. O vídeo mostra o caminho da entrada até
-            a nossa porta, para você chegar sem precisar perguntar.
-          </p>
-
-          <ul className="mt-8 space-y-4">
-            <li className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/40 text-brand">
-                <MapPin className="h-5 w-5" />
-              </span>
-              <address className="not-italic">
-                <span className="label-caps block text-muted-foreground">Endereço</span>
-                <span className="block text-lg">{ADDRESS.street}</span>
-                <span className="block text-muted-foreground">
-                  {ADDRESS.complement} · {ADDRESS.district} · {ADDRESS.city} ({ADDRESS.state})
-                </span>
-              </address>
-            </li>
-            <li className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-brand/40 text-brand">
-                <Clock className="h-5 w-5" />
-              </span>
-              <div>
-                <span className="label-caps block text-muted-foreground">Horário</span>
-                <OpeningHours className="mt-1" />
-              </div>
-            </li>
-          </ul>
-
-          <div className="mt-10 flex flex-wrap gap-4">
+          <address className="mt-8 flex items-start gap-3 not-italic text-muted-foreground">
+            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
+            <span>
+              {ADDRESS.street} · {ADDRESS.complement}
+              <br />
+              {ADDRESS.district} · {ADDRESS.city} ({ADDRESS.state})
+            </span>
+          </address>
+          <div className="mt-10">
             <AnimatedButton href={MAPS_URL} size="lg">
               <MapPin className="h-5 w-5" /> Abrir no Google Maps
-            </AnimatedButton>
-            <AnimatedButton href={WHATSAPP_URL} size="lg" variant="outline">
-              <WhatsAppIcon className="h-5 w-5" /> Tirar dúvida
             </AnimatedButton>
           </div>
         </div>
