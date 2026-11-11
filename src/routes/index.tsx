@@ -15,6 +15,7 @@ import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SiteHeader } from "@/components/SiteHeader";
+import { OffscreenPauser } from "@/components/OffscreenPauser";
 import { ToneZone } from "@/components/ToneZone";
 import { CustomCursor } from "@/components/CustomCursor";
 
@@ -34,6 +35,15 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    // A foto do topo é o maior elemento da primeira tela: começa a baixar antes do JavaScript.
+    links: [
+      {
+        rel: "preload",
+        as: "image",
+        href: "/images/hero-barbearia-noite.webp",
+        fetchPriority: "high",
+      },
     ],
   }),
   component: Index,
@@ -72,6 +82,7 @@ function Index() {
         </ToneZone>
         <WhatsAppFloat />
         <CustomCursor />
+        <OffscreenPauser />
       </div>
     </ServicesProvider>
   );

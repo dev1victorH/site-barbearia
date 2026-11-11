@@ -6,7 +6,7 @@ interface WordmarkProps {
  *  lâminas girando em torno do mesmo pivô (elemento de marca). */
 export function Wordmark({ className }: WordmarkProps) {
   return (
-    <span className={className} aria-label="Paulo e Soneli">
+    <span className={className} aria-label="Paulo e Soneli" data-pause-offscreen>
       <span className="font-display tracking-[0.12em]">PAULO</span>{" "}
       <svg
         aria-hidden="true"

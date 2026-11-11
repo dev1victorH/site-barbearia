@@ -49,13 +49,12 @@ export function AnimatedButton({
   };
 
   return (
-    <span className="relative inline-flex">
+    <span className="relative inline-flex" data-pause-offscreen>
+      {/* Pulso em CSS (roda fora da thread principal e pausa fora da tela) */}
       {pulse && !reduce && (
-        <motion.span
+        <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-lg border-2 border-brand"
-          animate={{ scale: [1, 1.25], opacity: [0.6, 0] }}
-          transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 1.8, ease: "easeOut" }}
+          className="cta-pulse pointer-events-none absolute inset-0 rounded-lg border-2 border-brand"
         />
       )}
       <motion.a

@@ -209,11 +209,16 @@ export function HeroScene() {
 
   return (
     <div ref={root} id="inicio" className="relative h-[150svh] md:h-[200svh]">
-      <div ref={stage} className="sticky top-0 h-svh overflow-hidden bg-background">
+      <div
+        ref={stage}
+        data-pause-offscreen
+        className="sticky top-0 h-svh overflow-hidden bg-background"
+      >
         <img
           ref={photo}
           src="/images/hero-barbearia-noite.webp"
           alt="Interior da barbearia Paulo e Soneli à noite, com luz quente"
+          fetchPriority="high"
           className="hero-photo absolute inset-0 h-full w-full object-cover will-change-transform"
           style={{ transformOrigin: "50% 62%", opacity: 0 }}
         />
