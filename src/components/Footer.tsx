@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import type { MouseEvent } from "react";
 import { BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
+import { openExternal } from "@/lib/open-external";
 import { BrandLogo } from "./BrandLogo";
 import { Wordmark } from "./Wordmark";
 
@@ -20,11 +22,20 @@ export function Footer() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo("[data-footer-mark]", { yPercent: 40 }, {
-        yPercent: 0,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true },
-      });
+      gsap.fromTo(
+        "[data-footer-mark]",
+        { yPercent: 40 },
+        {
+          yPercent: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: true,
+          },
+        },
+      );
     }, root);
     return () => ctx.revert();
   }, []);
@@ -39,7 +50,13 @@ export function Footer() {
                 <li key={l.label}>
                   <a
                     href={l.href}
-                    {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    {...(l.external
+                      ? {
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                          onClick: (e: MouseEvent<HTMLAnchorElement>) => openExternal(e, l.href),
+                        }
+                      : {})}
                     className="text-sm text-muted-foreground transition-colors hover:text-brand"
                   >
                     {l.label}
@@ -51,7 +68,16 @@ export function Footer() {
           <BrandLogo className="h-28" lazy />
           <div className="text-center sm:text-right">
             <span className="label-caps text-muted-foreground">Contato</span>
-            <p className="mt-2 text-lg font-medium text-brand">{PHONE_DISPLAY}</p>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => openExternal(e, WHATSAPP_URL)}
+              className="mt-2 block text-lg font-medium text-brand hover:text-brand-soft"
+              aria-label={`Falar no WhatsApp: ${PHONE_DISPLAY}`}
+            >
+              {PHONE_DISPLAY}
+            </a>
           </div>
         </div>
       </div>

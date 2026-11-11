@@ -233,7 +233,7 @@ export function HeroScene() {
           style={{
             zIndex: 16,
             background:
-              "radial-gradient(54% 50% at 78% 102%, rgb(244 244 246 / 0.26), transparent 80%), radial-gradient(44% 42% at 36% 102%, rgb(240 124 180 / 0.16), transparent 82%)",
+              "radial-gradient(54% 50% at 78% 102%, rgb(244 244 246 / 0.26), transparent 80%), radial-gradient(44% 42% at 36% 102%, rgb(201 164 92 / 0.16), transparent 82%)",
           }}
         />
 
@@ -249,7 +249,7 @@ export function HeroScene() {
             ref={logoText}
             className="wordmark-photo wordmark-reveal absolute inset-0 flex items-center justify-center"
             style={{
-              backgroundImage: "url(/images/hero-barbearia-noite.webp), linear-gradient(180deg, #f4f4f6, #f07cb4)",
+              backgroundImage: "url(/images/hero-barbearia-noite.webp), linear-gradient(180deg, #f4f4f6, #c9a45c)",
               backgroundBlendMode: "screen",
               filter: "drop-shadow(0 6px 26px rgb(5 6 8 / 0.9))",
               fontFamily: "var(--font-display)",

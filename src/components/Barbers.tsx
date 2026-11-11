@@ -7,11 +7,12 @@ import { useServices } from "./services-context";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Foto de trabalho exibida atrás do nome ativo. */
+/** Faixa de fundo exibida atrás do nome ativo: ferramentas da especialidade de cada um na bancada da barbearia. */
 const workPhoto: Record<string, string> = {
-  sol: "/images/cat-sobrancelha.webp",
-  paulo: "/images/corte-05.webp",
-  matheus: "/images/cat-tratamentos.webp",
+  sol: "/images/barbeiro-fundo-sol.webp",
+  paulo: "/images/barbeiro-fundo-paulo.webp",
+  matheus: "/images/barbeiro-fundo-matheus.webp",
+  malcon: "/images/barbeiro-fundo-malcon.webp",
 };
 
 function Arrow() {
@@ -86,7 +87,7 @@ export function Barbers() {
               className="absolute inset-0 overflow-hidden transition-[clip-path] duration-700 ease-[cubic-bezier(.7,0,.2,1)]"
               style={{ clipPath: i === active ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
             >
-              <img src={workPhoto[p.id]} alt="" loading="lazy" className="h-full w-full object-cover" style={{ filter: "brightness(0.4) saturate(0.8)" }} />
+              <img src={workPhoto[p.id]} alt="" loading="lazy" className="h-full w-full object-cover" style={{ filter: "brightness(0.62) saturate(0.85)" }} />
             </div>
           ))}
         </div>
