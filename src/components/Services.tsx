@@ -17,7 +17,7 @@ export function Services() {
         <h2 className="mt-4 text-center font-display text-4xl sm:text-5xl">Escolha seu serviço</h2>
 
         {/* Abas por profissional */}
-        <div role="tablist" className="mt-12 grid grid-cols-3 gap-2 rounded-xl border border-paper-foreground/15 p-1.5">
+        <div role="tablist" className="mt-12 grid grid-cols-2 gap-2 rounded-xl border border-paper-foreground/15 p-1.5 sm:grid-cols-4">
           {professionals.map((p) => {
             const selected = p.id === proId;
             return (
