@@ -13,7 +13,7 @@ const GLYPHS = "01<>/{}[]#$%&*+=;:";
 export function DevSignature({
   name = "Victor Almeida",
   href = SIGNATURE_URL,
-  label = "Site por",
+  label = "Desenvolvido por",
   className = "",
 }: {
   name?: string;
