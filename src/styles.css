@@ -328,7 +328,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   animation-play-state: paused !important;
 }
 
-/* Selo "20+ anos": o anel de texto gira devagar (uma volta a cada 24s) */
+/* Selo "25+ anos": o anel de texto gira devagar (uma volta a cada 24s) */
 @keyframes seal-spin {
   to { transform: rotate(360deg); }
 }
