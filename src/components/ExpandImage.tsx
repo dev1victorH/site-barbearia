@@ -68,7 +68,7 @@ export function ExpandImage() {
           className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center will-change-[opacity,transform]"
         >
           <RevealLines
-            lines={["Corte de verdade.", "Feito com tempo."]}
+            lines={["Alto padrão.", "Atendimento sem demora."]}
             mutedFrom={1}
             className="font-display text-4xl leading-[1.05] text-paper-foreground sm:text-6xl"
           />
