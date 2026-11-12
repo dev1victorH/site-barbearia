@@ -146,8 +146,20 @@ export const professionals: Professional[] = [
     id: "malcon",
     name: "Malcon",
     role: "Barbeiro",
-    // TODO: confirmar especialidades e preencher os serviços quando o Victor enviar a lista.
-    specialties: "Cortes masculinos e barba",
-    services: [],
+    // Lista de serviços enviada pelo Victor em 12/11/2026.
+    specialties: "Degradê, corte na tesoura, barba e pigmentação",
+    services: [
+      { name: "Corte degradê", price: "R$ 40,00", categoria: "cortes" },
+      { name: "Corte social", price: "R$ 40,00", categoria: "cortes" },
+      { name: "Corte na tesoura", price: "R$ 45,00", categoria: "cortes" },
+      { name: "Corte simples", price: "R$ 30,00", categoria: "cortes" },
+      { name: "Barba", price: "R$ 40,00", categoria: "barba" },
+      { name: "Corte + barba", price: "R$ 80,00", categoria: "combos" },
+      { name: "Corte + cavanhaque", price: "R$ 60,00", categoria: "combos" },
+      { name: "Corte tesoura + barba", price: "R$ 85,00", categoria: "combos" },
+      { name: "Corte + pigmentação", price: "R$ 50,00", categoria: "combos" },
+      { name: "Barba + pezinho", price: "R$ 60,00", categoria: "combos" },
+      { name: "Pezinho", price: "R$ 20,00", categoria: "tratamentos" },
+    ],
   },
 ];
