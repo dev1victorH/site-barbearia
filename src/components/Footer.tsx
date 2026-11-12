@@ -5,8 +5,8 @@ import { ADDRESS, BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/servic
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/historia";
 import { OpeningHours } from "./OpeningHours";
 import { openExternal } from "@/lib/open-external";
-import { BrandLogo } from "./BrandLogo";
 import { YearsSeal } from "./YearsSeal";
+import { DevSignature } from "./DevSignature";
 
 const links = [
   { label: "Serviços", href: "#servicos" },
@@ -44,16 +44,15 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          {/* logo e selo centralizados, um acima do outro, do mesmo tamanho */}
-          <div className="flex flex-col items-center gap-12">
-            <BrandLogo className="h-32" lazy />
+          {/* só o selo no centro (a logo já está no topo do site): rodapé mais limpo */}
+          <div className="flex flex-col items-center">
             {/* o selo leva para a página da história; o aviso só aparece no hover/foco */}
             <Link
               to="/historia"
               aria-label="Mais de 25 anos no mercado: conheça a nossa história"
               className="group relative block rounded-full outline-offset-4"
             >
-              <YearsSeal className="w-32 text-[16px] transition-transform duration-500 group-hover:scale-105" />
+              <YearsSeal className="w-40 text-[19px] transition-transform duration-500 group-hover:scale-105" />
               <span className="label-caps pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap text-brand-soft opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                 Nossa história →
               </span>
@@ -92,6 +91,10 @@ export function Footer() {
               {ADDRESS.city} ({ADDRESS.state})
             </address>
           </div>
+        </div>
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+          <span>© {new Date().getFullYear()} Barbearia Paulo e Sonely</span>
+          <DevSignature />
         </div>
       </div>
     </footer>
