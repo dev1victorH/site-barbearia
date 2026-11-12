@@ -57,7 +57,7 @@ export function PhraseBands() {
   }, []);
 
   return (
-    <section ref={root} className="overflow-hidden bg-paper pb-[16svh] pt-[2svh]">
+    <section ref={root} className="overflow-hidden bg-paper pb-[8svh] pt-[2svh]">
       <h2 className="sr-only">Alto padrão. Atendimento sem demora.</h2>
       <div aria-hidden className="flex flex-col gap-[3vw]">
         <div

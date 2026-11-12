@@ -141,7 +141,15 @@ export function RealNumbers() {
   }, []);
 
   return (
-    <div ref={root} className="relative overflow-hidden bg-background px-6 py-24 sm:py-36">
+    <div
+      ref={root}
+      className="relative overflow-hidden bg-background px-6 pb-24 pt-[30svh] sm:pb-36 sm:pt-[38svh]"
+    >
+      {/* degradê do papel claro das faixas para o grafite, sem corte seco */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[26svh] bg-gradient-to-b from-paper via-paper/45 to-transparent sm:h-[32svh]"
+      />
       <div className="mx-auto max-w-6xl">
         <RevealLines
           lines={["Isso não é só um corte."]}
