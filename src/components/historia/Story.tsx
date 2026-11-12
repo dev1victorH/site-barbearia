@@ -8,6 +8,7 @@ import { BOOKING_URL } from "@/data/services";
 import { openExternal } from "@/lib/open-external";
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 import { LineDrawing } from "./LineDrawing";
+import { DevSignature } from "../DevSignature";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -354,6 +355,9 @@ export function Story() {
         >
           <ArrowLeft className="h-4 w-4" /> Voltar para o site
         </Link>
+        <div className="mt-16 border-t border-border pt-6">
+          <DevSignature />
+        </div>
       </section>
     </div>
   );

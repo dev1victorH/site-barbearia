@@ -55,7 +55,11 @@ export function SiteHeader() {
                   href={l.href}
                   className="group relative text-sm text-[#f4f4f6]/75 transition-colors hover:text-brand-soft"
                 >
-                  {l.label}
+                  {l.href === "/historia" ? (
+                    <span className="gold-shimmer font-medium">{l.label}</span>
+                  ) : (
+                    l.label
+                  )}
                   <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100" />
                 </a>
               ))}
