@@ -3,6 +3,7 @@ import { ADDRESS, BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/servic
 import { OpeningHours } from "./OpeningHours";
 import { openExternal } from "@/lib/open-external";
 import { BrandLogo } from "./BrandLogo";
+import { YearsSeal } from "./YearsSeal";
 
 const links = [
   { label: "Serviços", href: "#servicos" },
@@ -39,7 +40,10 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <BrandLogo className="h-28" lazy />
+          <div className="flex items-center gap-6">
+            <BrandLogo className="h-28" lazy />
+            <YearsSeal className="w-24 text-[13px] sm:w-28 sm:text-[15px]" />
+          </div>
           <div className="text-center sm:text-right">
             <span className="label-caps text-muted-foreground">Contato</span>
             <a
