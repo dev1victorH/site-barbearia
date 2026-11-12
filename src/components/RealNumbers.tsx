@@ -10,25 +10,65 @@ const numbers = [
   {
     value: 26,
     label: "anos de profissão",
-    text: "Paulo e Sonely começaram na cozinha de casa e nunca mais pararam.",
+    text: "Duas décadas e meia de técnica apurada, corte a corte. Experiência que aparece no acabamento.",
   },
   {
     value: 13,
     label: "anos na Galeria Central",
-    text: "No mesmo endereço, no Centro, construindo histórias e amizades.",
+    text: "Mais de uma década no mesmo endereço, com clientes que chegaram no começo e confiam até hoje.",
   },
   {
     value: 4,
     label: "profissionais",
-    text: "Paulo, Sol, Malcon e Matheus, cada um com a sua especialidade.",
+    text: "Uma equipe dedicada a atender você com a mais alta qualidade, do primeiro contato ao acabamento.",
   },
 ];
 
+/** A frase que acende palavra por palavra; as três palavras-chave ficam douradas e sublinhadas. */
+const statement: { word: string; key?: boolean }[] = [
+  { word: "É" },
+  { word: "sobre" },
+  { word: "identidade,", key: true },
+  { word: "confiança", key: true },
+  { word: "e" },
+  { word: "cuidado.", key: true },
+];
+
+/** Cada coluna tem 0–9 duas vezes: o algarismo dá uma volta inteira antes de parar. */
+const CELLS = 20;
+const restY = (digit: number) => -((10 + digit) * 100) / CELLS;
+
+function Odometer({ value }: { value: number }) {
+  return (
+    <span aria-hidden className="flex">
+      {String(value)
+        .split("")
+        .map((d, i) => (
+          <span key={i} className="block h-[1em] overflow-hidden">
+            <span
+              data-odo-col
+              data-digit={d}
+              className="flex flex-col will-change-transform"
+              style={{ transform: `translateY(${restY(Number(d))}%)` }}
+            >
+              {Array.from({ length: CELLS }, (_, k) => (
+                <span key={k} className="block h-[1em] leading-[1]">
+                  {k % 10}
+                </span>
+              ))}
+            </span>
+          </span>
+        ))}
+    </span>
+  );
+}
+
 /**
- * Cena 6 · no lugar das imagens em lâmina: três números reais da barbearia, gigantes
- * em dourado, que contam do zero quando entram na tela. O HTML já sai com o valor final
- * (sem JS ou com prefers-reduced-motion o número aparece pronto). Só texto, opacity e
- * transform: leve no celular.
+ * Cena 6 · "os números não mentem": a frase acende palavra por palavra no scroll
+ * (identidade, confiança e cuidado em dourado, com sublinhado que se desenha) e os
+ * números reais giram como um contador mecânico até parar no valor certo.
+ * O HTML já sai no estado final (sem JS ou com movimento reduzido fica pronto).
+ * Só transform e opacity no celular; o brilho dourado contínuo só no computador.
  */
 export function RealNumbers() {
   const root = useRef<HTMLDivElement>(null);
@@ -39,33 +79,60 @@ export function RealNumbers() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      const items = gsap.utils.toArray<HTMLElement>("[data-number]");
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: "[data-numbers]", start: "top 78%", once: true },
+      // 1. a frase acende conforme a rolagem
+      const words = gsap.utils.toArray<HTMLElement>("[data-word]");
+      const lit = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: "[data-statement]",
+          start: "top 82%",
+          end: "bottom 50%",
+          scrub: 0.6,
+        },
       });
-      tl.from(items, { opacity: 0, y: 28, duration: 0.7, ease: "power3.out", stagger: 0.14 }, 0);
-      tl.from(
-        "[data-number-rule]",
-        { scaleX: 0, duration: 0.9, ease: "power3.inOut", stagger: 0.14 },
-        0,
-      );
-      items.forEach((item, i) => {
-        const out = item.querySelector<HTMLElement>("[data-count]");
-        if (!out) return;
-        const end = Number(out.dataset["count"]);
-        const counter = { n: 0 };
-        out.textContent = "0";
-        tl.to(
-          counter,
-          {
-            n: end,
-            duration: 1.4,
-            ease: "power2.out",
-            onUpdate: () => {
-              out.textContent = String(Math.round(counter.n));
-            },
-          },
-          i * 0.14,
+      words.forEach((w, i) => {
+        lit.fromTo(w, { opacity: 0.14 }, { opacity: 1, duration: 1 }, i * 0.7);
+        const line = w.querySelector("[data-underline]");
+        if (line) lit.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 1 }, i * 0.7 + 0.4);
+      });
+
+      // 2. "Os números não mentem." com o traço dourado correndo
+      gsap
+        .timeline({ scrollTrigger: { trigger: "[data-kicker]", start: "top 85%", once: true } })
+        .fromTo(
+          "[data-kicker-line]",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.9, ease: "power3.inOut" },
+        )
+        .from("[data-kicker-text]", { opacity: 0, x: -16, duration: 0.6, ease: "power3.out" }, 0.4);
+
+      // 3. os números giram e param, um depois do outro
+      const cards = gsap.utils.toArray<HTMLElement>("[data-number]");
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: "[data-numbers]", start: "top 75%", once: true },
+      });
+      cards.forEach((card, i) => {
+        const at = i * 0.22;
+        tl.from(card, { opacity: 0, y: 40, duration: 0.8, ease: "power3.out" }, at);
+        card.querySelectorAll<HTMLElement>("[data-odo-col]").forEach((col, c, all) => {
+          const end = restY(Number(col.dataset["digit"]));
+          tl.fromTo(
+            col,
+            { yPercent: 0, y: 0 },
+            { yPercent: end, y: 0, duration: 1.6 + (all.length - 1 - c) * 0.35, ease: "expo.out" },
+            at + 0.1,
+          );
+        });
+        tl.fromTo(
+          card.querySelector("[data-number-rule]"),
+          { scaleX: 0 },
+          { scaleX: 1, duration: 1.1, ease: "power3.inOut" },
+          at + 0.3,
+        );
+        tl.from(
+          card.querySelectorAll("[data-number-fade]"),
+          { opacity: 0, y: 14, duration: 0.6, ease: "power3.out", stagger: 0.08 },
+          at + 0.7,
         );
       });
     }, el);
@@ -74,44 +141,72 @@ export function RealNumbers() {
   }, []);
 
   return (
-    <div ref={root} className="bg-background px-6 py-24 sm:py-32">
+    <div ref={root} className="relative overflow-hidden bg-background px-6 py-24 sm:py-36">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <RevealLines
-            lines={["Isso não é só um corte."]}
-            className="font-display text-4xl leading-[1.05] text-foreground sm:text-5xl"
+        <RevealLines
+          lines={["Isso não é só um corte."]}
+          className="font-display text-2xl leading-[1.05] text-muted-foreground sm:text-3xl"
+        />
+
+        <p
+          data-statement
+          className="mt-6 max-w-5xl font-display text-[2.6rem] leading-[1.08] text-foreground sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+        >
+          {statement.map(({ word, key }, i) => (
+            <span key={i}>
+              <span data-word className={`relative inline-block ${key ? "text-brand" : ""}`}>
+                <span className={key ? "gold-shimmer-md" : undefined}>{word}</span>
+                {key && (
+                  <span
+                    data-underline
+                    aria-hidden
+                    className="absolute inset-x-0 -bottom-[0.06em] block h-[2px] origin-left bg-brand/70"
+                  />
+                )}
+              </span>{" "}
+            </span>
+          ))}
+        </p>
+
+        <div data-kicker className="mt-16 flex items-center gap-5 sm:mt-24">
+          <span
+            data-kicker-line
+            aria-hidden
+            className="block h-px w-16 origin-left bg-brand sm:w-24"
           />
-          <RevealLines
-            lines={["É sobre identidade, confiança", "e cuidado."]}
-            mutedFrom={1}
-            start="top 90%"
-            className="max-w-sm font-display text-xl text-muted-foreground sm:text-right sm:text-2xl"
-          />
+          <span data-kicker-text className="label-caps text-brand-soft">
+            Os números não mentem
+          </span>
         </div>
 
         <ul
           data-numbers
-          className="mt-14 grid grid-cols-1 gap-12 sm:mt-20 sm:grid-cols-3 sm:gap-10"
+          className="mt-10 grid grid-cols-1 gap-14 sm:mt-14 sm:grid-cols-3 sm:gap-10"
         >
-          {numbers.map((n) => (
-            <li key={n.label} data-number>
+          {numbers.map((n, i) => (
+            <li key={n.label} data-number className="group relative">
               <span
+                data-number-fade
                 aria-hidden
-                data-count={n.value}
-                className="block font-display [font-variant-numeric:lining-nums_tabular-nums] text-[30vw] leading-[0.85] text-brand sm:text-[13vw] lg:text-[10.5rem]"
+                className="label-caps block text-muted-foreground/70"
               >
-                {n.value}
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="mt-3 block font-display text-[34vw] text-brand [font-variant-numeric:lining-nums_tabular-nums] transition-transform duration-500 ease-out sm:text-[13vw] md:group-hover:-translate-y-1 lg:text-[11rem]">
+                <Odometer value={n.value} />
               </span>
               <span
                 data-number-rule
                 aria-hidden
-                className="mt-4 block h-px w-full origin-left bg-brand/50"
+                className="mt-5 block h-px w-full origin-left bg-gradient-to-r from-brand via-brand/50 to-transparent"
               />
-              <p className="label-caps mt-5 text-foreground">
+              <p data-number-fade className="label-caps mt-5 text-foreground">
                 <span className="sr-only">{n.value} </span>
                 {n.label}
               </p>
-              <p className="mt-3 max-w-xs leading-relaxed text-muted-foreground">{n.text}</p>
+              <p data-number-fade className="mt-3 max-w-xs leading-relaxed text-muted-foreground">
+                {n.text}
+              </p>
             </li>
           ))}
         </ul>
