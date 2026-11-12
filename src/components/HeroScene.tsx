@@ -223,7 +223,7 @@ export function HeroScene() {
         <img
           ref={photo}
           src="/images/hero-barbearia-noite.webp"
-          alt="Interior da barbearia Paulo e Soneli à noite, com luz quente"
+          alt="Interior da barbearia Paulo e Sonely à noite, com luz quente"
           fetchPriority="high"
           className="hero-photo absolute inset-0 h-full w-full object-cover will-change-transform"
           style={{ transformOrigin: "50% 62%", opacity: 0 }}
@@ -240,7 +240,7 @@ export function HeroScene() {
           </header>
 
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-            <span className="label-caps text-brand">Barbearia Paulo e Soneli</span>
+            <span className="label-caps text-brand">Barbearia Paulo e Sonely</span>
             <RevealLines
               as="h1"
               onMount
@@ -306,7 +306,7 @@ export function HeroScene() {
               ...WORDMARK_TYPE,
             }}
           >
-            {/* Nome em escada: "Barbearia" + tesoura em cima, PAULO à esquerda, "& SONELI" à direita */}
+            {/* Nome em escada: "Barbearia" + tesoura em cima, PAULO à esquerda, "& SONELY" à direita */}
             <div className="inline-flex flex-col">
               {/* só reserva o espaço: o rótulo de verdade fica na camada irmã, fora do recorte */}
               <WordmarkLabel className="invisible" />
@@ -322,7 +322,7 @@ export function HeroScene() {
                 >
                   &amp;
                 </span>
-                <span className="block">SONELI</span>
+                <span className="block">SONELY</span>
               </span>
             </div>
           </div>
@@ -341,7 +341,7 @@ export function HeroScene() {
                 <span style={{ fontSize: "0.9em", letterSpacing: 0 }} className="italic">
                   &amp;
                 </span>
-                <span className="block">SONELI</span>
+                <span className="block">SONELY</span>
               </span>
             </div>
           </div>

@@ -45,7 +45,7 @@ export function SiteHeader() {
                 height={497}
                 className="h-9 w-auto"
               />
-              <span className="font-display text-lg tracking-[0.14em]">PAULO &amp; SONELI</span>
+              <span className="font-display text-lg tracking-[0.14em]">PAULO &amp; SONELY</span>
             </a>
             <nav aria-label="Principal" className="flex items-center gap-8">
               {links.map((l) => (

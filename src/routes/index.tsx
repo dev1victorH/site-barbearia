@@ -26,7 +26,7 @@ const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frid
 const localBusiness = {
   "@context": "https://schema.org",
   "@type": "BarberShop",
-  name: "Barbearia Paulo e Soneli",
+  name: "Barbearia Paulo e Sonely",
   telephone: "+55-24-98821-4214",
   hasMap: MAPS_URL,
   address: {
@@ -47,13 +47,13 @@ const localBusiness = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Paulo e Soneli — Barbearia | Serviços e agendamento" },
+      { title: "Paulo e Sonely — Barbearia | Serviços e agendamento" },
       {
         name: "description",
         content:
-          "Barbearia Paulo e Soneli: cortes, barba, sobrancelhas e mais com Sol, Paulo, Matheus e Malcon. Veja os preços e agende seu horário.",
+          "Barbearia Paulo e Sonely: cortes, barba, sobrancelhas e mais com Sol, Paulo, Matheus e Malcon. Veja os preços e agende seu horário.",
       },
-      { property: "og:title", content: "Paulo e Soneli — Barbearia" },
+      { property: "og:title", content: "Paulo e Sonely — Barbearia" },
       {
         property: "og:description",
         content: "Tradição, estilo e cuidado em cada corte. Veja os serviços e agende online.",

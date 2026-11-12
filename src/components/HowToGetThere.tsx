@@ -95,7 +95,7 @@ export function HowToGetThere() {
               controls={reduce}
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
-              aria-label="Vídeo do caminho da entrada da Galeria Central até a porta da Barbearia Paulo e Soneli"
+              aria-label="Vídeo do caminho da entrada da Galeria Central até a porta da Barbearia Paulo e Sonely"
             >
               <source src="/videos/como-chegar.mp4" type="video/mp4" />
             </video>
