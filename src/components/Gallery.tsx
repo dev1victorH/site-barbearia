@@ -9,15 +9,75 @@ import { RevealLines } from "./RevealLines";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Colagem assimétrica: posição, proporção e velocidade de cada foto. */
-const photos = [
-  { src: "/images/galeria-01.webp", alt: "Degradê baixo finalizado, vista de trás e lateral", cls: "md:col-span-5 aspect-[4/5]", speed: 0.85 },
-  { src: "/images/galeria-02.webp", alt: "Barba cheia alinhada na navalha, de perfil", cls: "md:col-span-4 md:col-start-8 md:mt-32 aspect-[3/4]", speed: 1.15 },
-  { src: "/images/galeria-03.webp", alt: "Corte social feito na tesoura, de perfil", cls: "md:col-span-3 md:col-start-2 md:-mt-10 aspect-square", speed: 1.05 },
-  { src: "/images/galeria-04.webp", alt: "Cabelo crespo com degradê e risco desenhado na lateral", cls: "md:col-span-4 md:col-start-6 md:mt-16 aspect-[4/5]", speed: 0.9 },
-  { src: "/images/galeria-05.webp", alt: "Corte navalhado com topo texturizado, vista de trás", cls: "md:col-span-3 md:col-start-10 md:-mt-24 aspect-[3/4]", speed: 1.2 },
-  { src: "/images/galeria-06.webp", alt: "Cliente na cadeira vendo o corte e a barba finalizados no espelho", cls: "md:col-span-6 md:col-start-3 md:mt-10 aspect-[16/10]", speed: 0.8 },
+type Photo = { src: string; alt: string };
+/** Um bloco da colagem: uma foto ou uma pilha de fotos do mesmo cliente. */
+type Tile = { photos: Photo[]; cls: string; speed: number };
+
+const g = (n: string) => `/images/galeria-real/foto-${n}.webp`;
+
+/** Colagem assimétrica com fotos reais tratadas. Fotos do mesmo cliente ficam
+ *  empilhadas e a de trás vem para a frente conforme a página rola. */
+const tiles: Tile[] = [
+  {
+    photos: [
+      { src: g("06"), alt: "Corte texturizado com mechas e degradê baixo, de perfil na cadeira" },
+    ],
+    cls: "md:col-span-5 aspect-[4/5]",
+    speed: 0.94,
+  },
+  {
+    photos: [
+      { src: g("08"), alt: "Corte com degradê e barba cheia alinhada, vista lateral" },
+      { src: g("09"), alt: "O mesmo corte com degradê e barba cheia, de perfil" },
+    ],
+    cls: "md:col-span-4 md:col-start-8 md:mt-32 aspect-[4/5]",
+    speed: 1.06,
+  },
+  {
+    photos: [
+      { src: g("01"), alt: "Design de sobrancelha finalizado, em close" },
+      { src: g("04"), alt: "Sobrancelha desenhada e alinhada, em close" },
+    ],
+    cls: "md:col-span-3 md:col-start-2 md:mt-16 aspect-square",
+    speed: 1.02,
+  },
+  {
+    photos: [
+      { src: g("02"), alt: "Corte feminino curto com nuca batida, de perfil" },
+      { src: g("03"), alt: "O mesmo corte feminino curto, vista de trás" },
+    ],
+    cls: "md:col-span-3 md:col-start-6 md:mt-4 aspect-[4/5]",
+    speed: 0.96,
+  },
+  {
+    photos: [{ src: g("12"), alt: "Degradê na nuca com topo mais longo, vista de trás" }],
+    cls: "md:col-span-3 md:col-start-10 md:-mt-8 aspect-[4/5]",
+    speed: 1.06,
+  },
+  {
+    photos: [
+      { src: g("07"), alt: "Corte social e barba grisalha aparada, de perfil" },
+      { src: g("11"), alt: "O mesmo cliente de frente, com a barba grisalha finalizada" },
+    ],
+    cls: "md:col-span-4 md:col-start-1 md:mt-12 aspect-[4/5]",
+    speed: 0.97,
+  },
+  {
+    photos: [{ src: g("05"), alt: "Degradê alto com topo texturizado, de lado na cadeira" }],
+    cls: "md:col-span-3 md:col-start-6 md:mt-28 aspect-[4/5]",
+    speed: 1.04,
+  },
+  {
+    photos: [{ src: g("10"), alt: "Corte baixo e barba grisalha desenhada, de frente" }],
+    cls: "md:col-span-3 md:col-start-10 md:mt-6 aspect-[4/5]",
+    speed: 0.98,
+  },
 ];
+
+/** Lista plana usada pela foto ampliada (setas passam por todas, inclusive as de trás das pilhas). */
+const photos: Photo[] = tiles.flatMap((t) => t.photos);
+/** Índice, na lista plana, da primeira foto de cada bloco. */
+const firstIndex = tiles.map((_, i) => tiles.slice(0, i).reduce((n, t) => n + t.photos.length, 0));
 
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
@@ -78,7 +138,7 @@ export function Gallery() {
             },
           );
           gsap.fromTo(
-            batch.map((el) => el.querySelector("img")),
+            batch.flatMap((el) => Array.from(el.querySelectorAll("img"))),
             // sem a transição de hover do CSS durante a entrada, senão o zoom fica arrastado
             { scale: 1.22, transition: "none" },
             {
@@ -92,14 +152,67 @@ export function Gallery() {
         },
       });
 
+      // Pilhas: conforme a página rola, a foto da frente sobe como uma folha virada
+      // e a de trás (inclinada, espiando) se endireita e assume o lugar.
+      gsap.utils.toArray<HTMLElement>("[data-stack]").forEach((stack) => {
+        const front = stack.querySelector<HTMLElement>("[data-layer='0']");
+        const back = stack.querySelector<HTMLElement>("[data-layer='1']");
+        const count = stack.querySelector<HTMLElement>("[data-count]");
+        if (!front || !back) return;
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: stack,
+              start: "top 62%",
+              end: "bottom 38%",
+              scrub: 0.6,
+              onUpdate: (st) => {
+                const top = st.progress > 0.5 ? "1" : "0";
+                if (stack.dataset["top"] !== top) {
+                  stack.dataset["top"] = top;
+                  if (count) count.textContent = `${Number(top) + 1} / 2`;
+                }
+              },
+            },
+          })
+          .fromTo(
+            front,
+            { clipPath: "inset(0% 0% 0% 0% round 6px)", yPercent: 0, rotate: 0 },
+            {
+              clipPath: "inset(0% 0% 100% 0% round 6px)",
+              yPercent: -6,
+              rotate: -2,
+              ease: "power2.inOut",
+            },
+            0,
+          )
+          .fromTo(
+            back,
+            { rotate: 3, xPercent: 3, yPercent: -2, scale: 0.95, filter: "brightness(0.55)" },
+            {
+              rotate: 0,
+              xPercent: 0,
+              yPercent: 0,
+              scale: 1,
+              filter: "brightness(1)",
+              ease: "power2.inOut",
+            },
+            0,
+          );
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
         const s = Number(el.dataset["speed"] ?? 1);
         const dist = (s - 1) * -400;
-        gsap.fromTo(el, { y: -dist / 2 }, {
-          y: dist / 2,
-          ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
-        });
+        gsap.fromTo(
+          el,
+          { y: -dist / 2 },
+          {
+            y: dist / 2,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+          },
+        );
       });
     }, root);
     return () => ctx.revert();
@@ -114,28 +227,79 @@ export function Gallery() {
           className="mt-4 text-center font-display text-4xl sm:text-6xl"
         />
 
-        <div className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-12 md:gap-6">
-          {photos.map((p, i) => (
-            <div key={p.src} data-speed={p.speed} className={`${p.cls} ${i % 2 ? "mt-10 md:mt-0" : ""} will-change-transform`}>
-              <motion.button
-                data-reveal
-                layoutId={`photo-${i}`}
-                onClick={() => show(i)}
-                className="group block h-full w-full overflow-hidden rounded-md"
-                aria-label={`Ampliar foto: ${p.alt}`}
-                data-cursor="ver"
+        <div className="mt-16 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-12 md:gap-x-8 md:gap-y-10">
+          {tiles.map((t, i) => {
+            const stacked = t.photos.length > 1;
+            const first = firstIndex[i]!;
+            return (
+              <div
+                key={t.photos[0]!.src}
+                data-speed={t.speed}
+                className={`${t.cls} ${i % 2 ? "max-md:mt-10" : ""} will-change-transform`}
               >
-                <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </motion.button>
-            </div>
-          ))}
+                <motion.button
+                  data-reveal
+                  {...(stacked ? { "data-stack": "" } : {})}
+                  layoutId={`photo-${first}`}
+                  onClick={(e) => {
+                    // na pilha, abre a foto que está na frente naquele momento
+                    const top = Number(e.currentTarget.dataset["top"] ?? 0);
+                    show(first + (stacked ? top : 0));
+                  }}
+                  className={`group relative block h-full w-full rounded-md ${stacked ? "" : "overflow-hidden"}`}
+                  aria-label={
+                    stacked
+                      ? `Ampliar fotos (${t.photos.length}): ${t.photos[0]!.alt}`
+                      : `Ampliar foto: ${t.photos[0]!.alt}`
+                  }
+                  data-cursor="ver"
+                >
+                  {stacked ? (
+                    <>
+                      {/* de trás para a frente: a camada 1 fica atrás, inclinada, espiando */}
+                      {[...t.photos.keys()].reverse().map((k) => (
+                        <span
+                          key={k}
+                          data-layer={k}
+                          className="absolute inset-0 overflow-hidden rounded-md shadow-[0_18px_40px_-18px_rgb(0_0_0/0.8)] will-change-transform"
+                          style={
+                            k === 1
+                              ? {
+                                  transform: "rotate(3deg) translate(3%, -2%) scale(0.95)",
+                                  filter: "brightness(0.55)",
+                                }
+                              : undefined
+                          }
+                        >
+                          <img
+                            src={t.photos[k]!.src}
+                            alt={t.photos[k]!.alt}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                        </span>
+                      ))}
+                      <span
+                        data-count
+                        aria-hidden
+                        className="price-num pointer-events-none absolute bottom-3 right-3 z-10 rounded-full border border-brand/50 bg-black/55 px-2.5 py-1 text-[11px] text-brand-soft backdrop-blur-sm"
+                      >
+                        1 / 2
+                      </span>
+                    </>
+                  ) : (
+                    <img
+                      src={t.photos[0]!.src}
+                      alt={t.photos[0]!.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  )}
+                </motion.button>
+              </div>
+            );
+          })}
         </div>
-
       </div>
 
       <AnimatePresence>
