@@ -377,6 +377,25 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
   }
 }
 
+/* Mesmo brilho dourado, só no computador (no celular a palavra fica dourada lisa, sem repintura contínua). */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .gold-shimmer-md {
+    background: linear-gradient(
+      100deg,
+      var(--brand) 0%,
+      var(--brand) 40%,
+      #fbefcf 50%,
+      var(--brand) 60%,
+      var(--brand) 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gold-shimmer 4.5s ease-in-out infinite;
+  }
+}
+
 /* Assinatura do desenvolvedor (DevSignature): cursor piscando. */
 .dev-sign-caret {
   animation: dev-caret 1.1s steps(1) infinite;
