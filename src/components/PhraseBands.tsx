@@ -5,17 +5,14 @@ import { Scissors } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PHRASE = ["Alto padrão", "Atendimento sem demora"];
-
-function Row({ outline = false }: { outline?: boolean }) {
-  // a frase repetida 3x garante faixa cheia mesmo no meio do deslocamento
-  const items = [...PHRASE, ...PHRASE, ...PHRASE];
+/** Uma frase por faixa, para ler fácil: em cima "Alto padrão", embaixo "Atendimento sem demora". */
+function Row({ text, times, outline = false }: { text: string; times: number; outline?: boolean }) {
+  // repetida o bastante para a faixa ficar cheia durante todo o deslocamento
+  const items = Array.from({ length: times }, () => text);
   return (
     <div
       className={`flex w-max items-center gap-[0.35em] whitespace-nowrap font-display uppercase leading-[0.95] ${
-        outline
-          ? "text-transparent [-webkit-text-stroke:1.5px_var(--brand-deep)]"
-          : "text-paper-foreground"
+        outline ? "text-brand-deep" : "text-paper-foreground"
       }`}
     >
       {items.map((t, i) => (
@@ -33,7 +30,8 @@ function Row({ outline = false }: { outline?: boolean }) {
 
 /**
  * Cena 5 · no lugar da foto que expandia: a frase em duas faixas gigantes que correm
- * em sentidos opostos conforme a rolagem (uma cheia, outra só no contorno dourado).
+ * em sentidos opostos conforme a rolagem: "Alto padrão" grande em cima e
+ * "Atendimento sem demora" menor, em dourado, cabendo inteiro na tela para ler fácil.
  * Só transform: leve até em celular fraco.
  */
 export function PhraseBands() {
@@ -61,20 +59,20 @@ export function PhraseBands() {
   return (
     <section ref={root} className="overflow-hidden bg-paper pb-[16svh] pt-[2svh]">
       <h2 className="sr-only">Alto padrão. Atendimento sem demora.</h2>
-      <div aria-hidden className="flex flex-col gap-[2vw] text-[17vw] md:text-[10vw]">
+      <div aria-hidden className="flex flex-col gap-[3vw]">
         <div
           data-band-a
-          className="w-max will-change-transform"
+          className="w-max text-[17vw] md:text-[10vw] will-change-transform"
           style={{ transform: "translateX(-5%)" }}
         >
-          <Row />
+          <Row text="Alto padrão" times={8} />
         </div>
         <div
           data-band-b
-          className="w-max will-change-transform"
+          className="w-max text-[7.5vw] md:text-[5.2vw] will-change-transform"
           style={{ transform: "translateX(-25%)" }}
         >
-          <Row outline />
+          <Row text="Atendimento sem demora" times={4} outline />
         </div>
       </div>
     </section>
