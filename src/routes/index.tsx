@@ -5,7 +5,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { IntroCurtain } from "@/components/IntroCurtain";
 import { HeroScene } from "@/components/HeroScene";
 import { Manifesto } from "@/components/Manifesto";
-import { ExpandImage } from "@/components/ExpandImage";
+import { PhraseBands } from "@/components/PhraseBands";
 import { BladeImages } from "@/components/BladeImages";
 import { Barbers } from "@/components/Barbers";
 import { Categories } from "@/components/Categories";
@@ -90,7 +90,7 @@ function Index() {
         <main>
           <HeroScene />
           <Manifesto />
-          <ExpandImage />
+          <PhraseBands />
           <BladeImages />
         </main>
         <ToneZone>
