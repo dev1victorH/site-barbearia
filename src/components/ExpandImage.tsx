@@ -55,22 +55,22 @@ export function ExpandImage() {
         >
           <img
             ref={img}
-            src="/images/corte-01.webp"
-            alt="Corte em andamento na cadeira da barbearia"
+            src="/images/cena-alto-padrao.webp"
+            alt="Tesoura, navalha, pente e pincel arrumados sobre a bancada de madeira da barbearia"
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover will-change-transform"
+            className="absolute inset-0 h-full w-full object-cover object-[80%_65%] will-change-transform md:object-center"
           />
           <div className="absolute inset-0 bg-background/20" />
         </div>
 
         <div
           ref={caption}
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center will-change-[opacity,transform]"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center mix-blend-difference will-change-[opacity,transform]"
         >
           <RevealLines
             lines={["Alto padrão.", "Atendimento sem demora."]}
             mutedFrom={1}
-            className="font-display text-4xl leading-[1.05] text-paper-foreground sm:text-6xl"
+            className="font-display text-4xl leading-[1.05] text-white sm:text-6xl"
           />
         </div>
       </div>
