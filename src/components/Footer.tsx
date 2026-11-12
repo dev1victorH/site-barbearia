@@ -21,10 +21,10 @@ const links = [
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-16">
+      <div className="mx-auto max-w-[1600px] px-6 py-16 sm:px-10 lg:px-16 xl:px-20">
         <div className="grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
           <nav aria-label="Rodapé" className="sm:justify-self-start">
-            <ul className="flex flex-col items-center gap-3 sm:items-start">
+            <ul className="grid grid-cols-2 gap-x-12 gap-y-3 text-center sm:flex sm:flex-col sm:items-start sm:text-left">
               {links.map((l) => (
                 <li key={l.label}>
                   <a
@@ -45,7 +45,7 @@ export function Footer() {
             </ul>
           </nav>
           {/* só o selo no centro (a logo já está no topo do site): rodapé mais limpo */}
-          <div className="flex flex-col items-center">
+          <div className="order-first flex flex-col items-center sm:order-none">
             {/* o selo leva para a página da história; o aviso só aparece no hover/foco */}
             <Link
               to="/historia"
