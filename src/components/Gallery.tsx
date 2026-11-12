@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
-import { RevealLines } from "./RevealLines";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -154,6 +153,31 @@ export function Gallery() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !root.current) return;
     const ctx = gsap.context(() => {
+      // Título: contorno → preenchido da esquerda para a direita, letras se aproximando e linha crescendo.
+      gsap
+        .timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: "[data-gal-title]",
+            start: "top 88%",
+            end: "top 30%",
+            scrub: 0.6,
+          },
+        })
+        .fromTo(
+          "[data-gal-fill]",
+          { clipPath: "inset(0% 100% 0% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)" },
+          0,
+        )
+        .fromTo(
+          "[data-gal-title]",
+          { letterSpacing: "0.06em", y: 40 },
+          { letterSpacing: "-0.02em", y: 0 },
+          0,
+        )
+        .fromTo("[data-gal-line]", { scaleX: 0 }, { scaleX: 1 }, 0.4);
+
       // Entrada em "corte de navalha": uma diagonal varre cada foto e ela assenta com leve zoom.
       const hidden = "polygon(0% 0%, 0% 0%, -30% 100%, -30% 100%)";
       gsap.set("[data-reveal]", { clipPath: hidden });
@@ -258,10 +282,23 @@ export function Gallery() {
     <section id="galeria" ref={root} className="py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <span className="label-caps block text-center text-brand">Nosso trabalho fala</span>
-        <RevealLines
-          lines={["Galeria"]}
-          className="mt-4 text-center font-display text-4xl sm:text-6xl"
-        />
+        {/* Título gigante: o contorno dourado vai sendo preenchido conforme a página rola */}
+        <h2
+          data-gal-title
+          aria-label="Galeria"
+          className="relative mt-3 select-none text-center font-display text-[26vw] leading-[0.82] tracking-[-0.02em] md:text-[12rem] lg:text-[14rem]"
+        >
+          <span
+            aria-hidden
+            className="block text-transparent [-webkit-text-stroke:1px_rgb(201_164_92/0.6)]"
+          >
+            Galeria
+          </span>
+          <span aria-hidden data-gal-fill className="absolute inset-0 block text-foreground">
+            Galeria
+          </span>
+        </h2>
+        <span data-gal-line aria-hidden className="mx-auto mt-6 block h-px w-40 bg-brand" />
 
         <div className="mt-16 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-12 md:gap-x-8 md:gap-y-10">
           {tiles.map((t, i) => {
