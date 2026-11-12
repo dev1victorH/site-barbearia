@@ -13,6 +13,7 @@ import { Services } from "@/components/Services";
 import { Steps } from "@/components/Steps";
 import { Gallery } from "@/components/Gallery";
 import { FinalCta } from "@/components/FinalCta";
+import { StoryTeaser } from "@/components/StoryTeaser";
 import { Footer } from "@/components/Footer";
 import { HowToGetThere } from "@/components/HowToGetThere";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -93,7 +94,9 @@ function Index() {
           <BladeImages />
         </main>
         <ToneZone>
-          <div data-tone="graphite"><Barbers /></div>
+          <div data-tone="graphite">
+            <Barbers />
+          </div>
           <div data-tone="light">
             <Categories />
             <Services />
@@ -103,6 +106,7 @@ function Index() {
             <Gallery />
           </div>
           <div data-tone="graphite">
+            <StoryTeaser />
             <FinalCta />
             <HowToGetThere />
             <Footer />

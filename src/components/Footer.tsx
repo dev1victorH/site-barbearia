@@ -1,5 +1,8 @@
 import type { MouseEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import { Instagram } from "lucide-react";
 import { ADDRESS, BOOKING_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/services";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/historia";
 import { OpeningHours } from "./OpeningHours";
 import { openExternal } from "@/lib/open-external";
 import { BrandLogo } from "./BrandLogo";
@@ -44,7 +47,17 @@ export function Footer() {
           {/* logo e selo centralizados, um acima do outro, do mesmo tamanho */}
           <div className="flex flex-col items-center gap-12">
             <BrandLogo className="h-32" lazy />
-            <YearsSeal className="w-32 text-[16px]" />
+            {/* o selo leva para a página da história; o aviso só aparece no hover/foco */}
+            <Link
+              to="/historia"
+              aria-label="Mais de 25 anos no mercado: conheça a nossa história"
+              className="group relative block rounded-full outline-offset-4"
+            >
+              <YearsSeal className="w-32 text-[16px] transition-transform duration-500 group-hover:scale-105" />
+              <span className="label-caps pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap text-brand-soft opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                Nossa história →
+              </span>
+            </Link>
           </div>
           <div className="text-center sm:justify-self-end sm:text-right">
             <span className="label-caps text-muted-foreground">Contato</span>
@@ -57,6 +70,16 @@ export function Footer() {
               aria-label={`Falar no WhatsApp: ${PHONE_DISPLAY}`}
             >
               {PHONE_DISPLAY}
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => openExternal(e, INSTAGRAM_URL)}
+              aria-label={`Instagram: @${INSTAGRAM_HANDLE}`}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-brand/50 px-4 py-2 text-sm text-brand-soft transition-colors hover:border-brand-soft hover:bg-brand/10"
+            >
+              <Instagram className="h-4 w-4" /> @{INSTAGRAM_HANDLE}
             </a>
             <span className="label-caps mt-6 block text-muted-foreground">Horário</span>
             <OpeningHours compact className="mx-auto mt-2 w-max sm:ml-auto sm:mr-0" />
