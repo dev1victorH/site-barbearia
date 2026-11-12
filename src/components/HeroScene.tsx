@@ -156,6 +156,8 @@ export function HeroScene() {
     ro.observe(stageEl);
     photoEl.addEventListener("load", align);
 
+    // O desfoque animado é o efeito mais caro no Safari do celular: lá o texto só sobe e some.
+    const blurOut = window.matchMedia("(min-width: 768px)").matches;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -168,7 +170,11 @@ export function HeroScene() {
         },
       });
 
-      tl.to(copy.current, { yPercent: -14, opacity: 0, filter: "blur(10px)", duration: 0.3 }, 0)
+      tl.to(
+        copy.current,
+        { yPercent: -14, opacity: 0, ...(blurOut ? { filter: "blur(10px)" } : {}), duration: 0.3 },
+        0,
+      )
         .to(photoEl, { scale: ZOOM, duration: 0.55 }, 0)
         .fromTo(
           steamA.current,
@@ -227,7 +233,7 @@ export function HeroScene() {
 
         <div
           ref={copy}
-          className="relative z-10 flex h-full flex-col will-change-[filter,opacity,transform]"
+          className="relative z-10 flex h-full flex-col will-change-[opacity,transform] md:will-change-[filter,opacity,transform]"
         >
           <header className="flex items-center justify-center px-6 pt-5">
             <BrandLogo className="h-24 sm:h-28" />
