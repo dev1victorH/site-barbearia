@@ -31,6 +31,7 @@ export function Barbers() {
   /** Barbeiro sob o cursor (ou foco/toque): a foto dele aparece levemente ampliada. */
   const [hovered, setHovered] = useState<number | null>(null);
   const [reduce, setReduce] = useState(false);
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
   const n = professionals.length;
 
   useEffect(() => {
@@ -55,6 +56,18 @@ export function Barbers() {
     }, root);
     return () => ctx.revert();
   }, [n]);
+
+  // Ao rolar, a lista anda por baixo do cursor parado: o destaque volta para quem
+  // está no centro, senão a foto e o texto ficavam presos no barbeiro errado.
+  useEffect(() => setHovered(null), [active]);
+
+  // Baixa os 4 retratos de uma vez para a troca não esperar a rede.
+  useEffect(() => {
+    professionals.forEach((p) => {
+      const img = new Image();
+      img.src = `/images/barbeiro-${p.id}.webp`;
+    });
+  }, []);
 
   const current = professionals[hovered ?? active]!;
 
@@ -102,7 +115,7 @@ export function Barbers() {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.18 }}
                 className="flex items-center gap-4 md:block"
               >
                 <img
@@ -123,7 +136,14 @@ export function Barbers() {
             <li key={p.id}>
               <button
                 onClick={() => openPro(p.id)}
-                onPointerEnter={() => setHovered(i)}
+                onPointerMove={(e) => {
+                  // Ao rolar, o Chrome dispara eventos de ponteiro com o cursor parado
+                  // (a lista é que andou). Só conta como hover se o mouse se mexeu de verdade.
+                  const last = lastPointer.current;
+                  if (last && last.x === e.clientX && last.y === e.clientY) return;
+                  lastPointer.current = { x: e.clientX, y: e.clientY };
+                  if (hovered !== i) setHovered(i);
+                }}
                 onPointerLeave={() => setHovered(null)}
                 onFocus={() => setHovered(i)}
                 onBlur={() => setHovered(null)}
