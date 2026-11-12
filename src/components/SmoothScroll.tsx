@@ -5,6 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { registerSmoothScroll } from "@/lib/scroll-lock";
 
 gsap.registerPlugin(ScrollTrigger);
+// No celular a barra de endereço some/aparece ao rolar e muda a altura da janela;
+// sem isto, todas as animações recalculam as posições e a rolagem dá trancos.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /** Rolagem suave com Lenis, sincronizada com o ScrollTrigger do GSAP. */
 export function SmoothScroll() {
