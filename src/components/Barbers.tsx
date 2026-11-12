@@ -107,7 +107,7 @@ export function Barbers() {
               >
                 <img
                   src={`/images/barbeiro-${current.id}.webp`}
-                  alt={`${current.name}, da equipe da Barbearia Paulo e Soneli`}
+                  alt={`${current.name}, da equipe da Barbearia Paulo e Sonely`}
                   className="blade-clip duotone h-20 w-16 shrink-0 origin-left object-cover object-top transition-transform duration-300 ease-out md:h-40 md:w-32 md:origin-top-left"
                   style={{ transform: hovered !== null ? "scale(1.1)" : undefined }}
                 />
