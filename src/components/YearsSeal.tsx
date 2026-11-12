@@ -24,7 +24,9 @@ export function YearsSeal({ className }: { className?: string }) {
           fontSize="13.5"
           style={{ fontFamily: "var(--font-sans)", fontWeight: 500 }}
         >
-          <textPath href={`#${ring}`} textLength="462" lengthAdjust="spacing">MAIS DE 20 ANOS NO MERCADO · TRADIÇÃO EM FAMÍLIA ·</textPath>
+          <textPath href={`#${ring}`} textLength="462" lengthAdjust="spacing">
+            MAIS DE 20 ANOS NO MERCADO · TRADIÇÃO EM FAMÍLIA ·
+          </textPath>
         </text>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center" aria-hidden>

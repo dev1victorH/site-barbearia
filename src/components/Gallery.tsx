@@ -19,7 +19,9 @@ const g = (n: string) => `/images/galeria-real/foto-${n}.webp`;
  *  empilhadas e a de trás vem para a frente conforme a página rola. */
 const tiles: Tile[] = [
   {
-    photos: [{ src: g("06"), alt: "Corte texturizado com mechas e degradê baixo, de perfil na cadeira" }],
+    photos: [
+      { src: g("06"), alt: "Corte texturizado com mechas e degradê baixo, de perfil na cadeira" },
+    ],
     cls: "md:col-span-5 aspect-[4/5]",
     speed: 0.94,
   },
@@ -176,13 +178,25 @@ export function Gallery() {
           .fromTo(
             front,
             { clipPath: "inset(0% 0% 0% 0% round 6px)", yPercent: 0, rotate: 0 },
-            { clipPath: "inset(0% 0% 100% 0% round 6px)", yPercent: -6, rotate: -2, ease: "power2.inOut" },
+            {
+              clipPath: "inset(0% 0% 100% 0% round 6px)",
+              yPercent: -6,
+              rotate: -2,
+              ease: "power2.inOut",
+            },
             0,
           )
           .fromTo(
             back,
             { rotate: 3, xPercent: 3, yPercent: -2, scale: 0.95, filter: "brightness(0.55)" },
-            { rotate: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "brightness(1)", ease: "power2.inOut" },
+            {
+              rotate: 0,
+              xPercent: 0,
+              yPercent: 0,
+              scale: 1,
+              filter: "brightness(1)",
+              ease: "power2.inOut",
+            },
             0,
           );
       });
@@ -190,11 +204,15 @@ export function Gallery() {
       gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
         const s = Number(el.dataset["speed"] ?? 1);
         const dist = (s - 1) * -400;
-        gsap.fromTo(el, { y: -dist / 2 }, {
-          y: dist / 2,
-          ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
-        });
+        gsap.fromTo(
+          el,
+          { y: -dist / 2 },
+          {
+            y: dist / 2,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
+          },
+        );
       });
     }, root);
     return () => ctx.revert();
@@ -244,7 +262,14 @@ export function Gallery() {
                           key={k}
                           data-layer={k}
                           className="absolute inset-0 overflow-hidden rounded-md shadow-[0_18px_40px_-18px_rgb(0_0_0/0.8)] will-change-transform"
-                          style={k === 1 ? { transform: "rotate(3deg) translate(3%, -2%) scale(0.95)", filter: "brightness(0.55)" } : undefined}
+                          style={
+                            k === 1
+                              ? {
+                                  transform: "rotate(3deg) translate(3%, -2%) scale(0.95)",
+                                  filter: "brightness(0.55)",
+                                }
+                              : undefined
+                          }
                         >
                           <img
                             src={t.photos[k]!.src}
@@ -275,7 +300,6 @@ export function Gallery() {
             );
           })}
         </div>
-
       </div>
 
       <AnimatePresence>
