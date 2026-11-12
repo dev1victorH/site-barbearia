@@ -9,7 +9,8 @@ import { RevealLines } from "./RevealLines";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Photo = { src: string; alt: string };
+/** `ai`: cliente criado por IA para mostrar um corte que a casa faz (nota discreta "ilustração do corte" só na foto ampliada). */
+type Photo = { src: string; alt: string; ai?: boolean };
 /** Um bloco da colagem: uma foto ou uma pilha de fotos do mesmo cliente. */
 type Tile = { photos: Photo[]; cls: string; speed: number };
 
@@ -50,7 +51,13 @@ const tiles: Tile[] = [
     speed: 0.96,
   },
   {
-    photos: [{ src: g("12"), alt: "Degradê na nuca com topo mais longo, vista de trás" }],
+    photos: [
+      {
+        src: g("16"),
+        alt: "Topo crespo com cachos definidos, degradê e barba alinhada, de perfil",
+        ai: true,
+      },
+    ],
     cls: "md:col-span-3 md:col-start-10 md:-mt-8 aspect-[4/5]",
     speed: 1.06,
   },
@@ -71,6 +78,35 @@ const tiles: Tile[] = [
     photos: [{ src: g("10"), alt: "Corte baixo e barba grisalha desenhada, de frente" }],
     cls: "md:col-span-3 md:col-start-10 md:mt-6 aspect-[4/5]",
     speed: 0.98,
+  },
+  {
+    photos: [
+      { src: g("13"), alt: "Degradê infantil com desenho de risco na lateral, vista de trás" },
+    ],
+    cls: "md:col-span-3 md:col-start-1 md:mt-16 aspect-[4/5]",
+    speed: 1.04,
+  },
+  {
+    photos: [
+      { src: g("17"), alt: "Crespo curto arredondado com degradê na lateral, de perfil", ai: true },
+    ],
+    cls: "md:col-span-4 md:col-start-5 md:mt-28 aspect-[4/5]",
+    speed: 0.95,
+  },
+  {
+    photos: [{ src: g("15"), alt: "Corte feminino curto com mechas e nuca batida, de lado" }],
+    cls: "md:col-span-3 md:col-start-10 md:mt-4 aspect-[4/5]",
+    speed: 1.05,
+  },
+  {
+    photos: [{ src: g("12"), alt: "Degradê na nuca com topo mais longo, vista de trás" }],
+    cls: "md:col-span-4 md:col-start-2 md:mt-6 aspect-[4/5]",
+    speed: 0.97,
+  },
+  {
+    photos: [{ src: g("14"), alt: "Degradê baixo com franja reta, de perfil" }],
+    cls: "md:col-span-3 md:col-start-8 md:mt-24 aspect-[4/5]",
+    speed: 1.03,
   },
 ];
 
@@ -357,6 +393,9 @@ export function Gallery() {
                 {open + 1} / {photos.length}
               </span>
               <span className="mt-1 hidden md:block">{photos[open]!.alt}</span>
+              {photos[open]!.ai && (
+                <span className="mt-1 block text-[10px] text-paper/35">ilustração do corte</span>
+              )}
             </p>
 
             {(
