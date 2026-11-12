@@ -15,6 +15,15 @@ type Tile = { photos: Photo[]; cls: string; speed: number };
 
 const g = (n: string) => `/images/galeria-real/foto-${n}.webp`;
 
+/** Versões menores (500 e 800 px) geradas a partir da original de 1200 px, para o
+ *  celular não baixar a foto inteira numa miniatura. A ampliada continua na original. */
+const srcSetOf = (src: string) =>
+  `${src.replace(".webp", "-500.webp")} 500w, ${src.replace(".webp", "-800.webp")} 800w, ${src} 1200w`;
+/** Largura real da miniatura: 2 colunas no celular (px-6 + gap-x-5), até ~5/12 de 1152 px no computador. */
+/** Fotos quadradas (as demais são 4:5). */
+const SQUARE = new Set([g("01"), g("04")]);
+const TILE_SIZES = "(min-width: 1152px) 460px, (min-width: 768px) 40vw, calc(50vw - 34px)";
+
 /** Colagem assimétrica com fotos reais tratadas. Fotos do mesmo cliente ficam
  *  empilhadas e a de trás vem para a frente conforme a página rola. */
 const tiles: Tile[] = [
@@ -346,6 +355,8 @@ export function Gallery() {
                         >
                           <img
                             src={t.photos[k]!.src}
+                            srcSet={srcSetOf(t.photos[k]!.src)}
+                            sizes={TILE_SIZES}
                             alt={t.photos[k]!.alt}
                             loading="lazy"
                             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -363,6 +374,8 @@ export function Gallery() {
                   ) : (
                     <img
                       src={t.photos[0]!.src}
+                      srcSet={srcSetOf(t.photos[0]!.src)}
+                      sizes={TILE_SIZES}
                       alt={t.photos[0]!.alt}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -415,10 +428,18 @@ export function Gallery() {
               }
               onClick={(e) => e.stopPropagation()}
             >
+              {/* A miniatura (já baixada) fica de fundo enquanto a original carrega,
+                  e width/height reservam o tamanho para a animação não pular. */}
               <img
                 src={photos[open]!.src}
                 alt={photos[open]!.alt}
+                width={1200}
+                height={SQUARE.has(photos[open]!.src) ? 1200 : 1500}
                 className="max-h-[78vh] max-w-full object-contain"
+                style={{
+                  backgroundImage: `url(${photos[open]!.src.replace(".webp", "-500.webp")})`,
+                  backgroundSize: "cover",
+                }}
               />
             </motion.div>
 
