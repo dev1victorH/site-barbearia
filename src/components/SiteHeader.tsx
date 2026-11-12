@@ -8,6 +8,7 @@ const links = [
   { label: "Barbeiros", href: "#barbeiros" },
   { label: "Serviços", href: "#servicos" },
   { label: "Galeria", href: "#galeria" },
+  { label: "Nossa história", href: "/historia" },
   { label: "Como chegar", href: "#como-chegar" },
 ];
 

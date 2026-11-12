@@ -338,3 +338,10 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .seal-spin { animation: none; }
 }
+
+/* Página "Nossa história": folhas da cortina de entrada (grafite com veio sutil). */
+.curtain-panel {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.018) 0 2px, transparent 2px 14px),
+    linear-gradient(90deg, #0d0d0f, #17181c 50%, #0d0d0f);
+}
