@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
  * Assinatura do desenvolvedor (Victor), feita para ser reaproveitada em qualquer site:
  * um arquivo só, sem dependências além do React.
  *
- * "</> devvictor" em fonte mono: na primeira vez que aparece na tela (e a cada hover/foco)
+ * "</> Victor Almeida" em fonte mono: na primeira vez que aparece na tela (e a cada hover/foco)
  * as letras embaralham em caracteres de código até formar o nome, com um cursor que pisca.
  * Com prefers-reduced-motion, o nome aparece pronto.
  */
 const GLYPHS = "01<>/{}[]#$%&*+=;:";
 
 export function DevSignature({
-  name = "devvictor",
+  name = "Victor Almeida",
   href = SIGNATURE_URL,
   label = "Site por",
   className = "",
@@ -37,7 +37,9 @@ export function DevSignature({
       setText(
         name
           .split("")
-          .map((ch, i) => (i < fixed ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+          .map((ch, i) =>
+            i < fixed || ch === " " ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+          )
           .join(""),
       );
       if (t < 1) raf.current = requestAnimationFrame(tick);
