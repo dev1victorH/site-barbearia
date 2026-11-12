@@ -18,8 +18,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-start sm:justify-between">
-          <nav aria-label="Rodapé">
+        <div className="grid grid-cols-1 justify-items-center gap-12 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
+          <nav aria-label="Rodapé" className="sm:justify-self-start">
             <ul className="flex flex-col items-center gap-3 sm:items-start">
               {links.map((l) => (
                 <li key={l.label}>
@@ -40,11 +40,12 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-6">
-            <BrandLogo className="h-28" lazy />
-            <YearsSeal className="w-24 text-[13px] sm:w-28 sm:text-[15px]" />
+          {/* logo e selo centralizados, um acima do outro, do mesmo tamanho */}
+          <div className="flex flex-col items-center gap-12">
+            <BrandLogo className="h-32" lazy />
+            <YearsSeal className="w-32 text-[16px]" />
           </div>
-          <div className="text-center sm:text-right">
+          <div className="text-center sm:justify-self-end sm:text-right">
             <span className="label-caps text-muted-foreground">Contato</span>
             <a
               href={WHATSAPP_URL}
