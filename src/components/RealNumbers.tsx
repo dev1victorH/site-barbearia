@@ -5,22 +5,41 @@ import { RevealLines } from "./RevealLines";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Só fatos confirmados pela barbearia. Não acrescentar número sem confirmação. */
-const numbers = [
+/**
+ * Só fatos confirmados pela barbearia. Não acrescentar número sem confirmação.
+ * `value` é o que gira no contador (só os algarismos giram; ponto fica parado);
+ * `prefix`/`suffix` saem menores, em dourado; `spoken` é o que o leitor de tela lê.
+ */
+type RealNumber = {
+  value: string;
+  prefix?: string;
+  suffix?: string;
+  spoken: string;
+  label: string;
+  text: string;
+};
+
+const numbers: RealNumber[] = [
   {
-    value: 26,
+    value: "26",
+    spoken: "26",
     label: "anos de profissão",
     text: "Duas décadas e meia de técnica apurada, corte a corte. Experiência que aparece no acabamento.",
   },
   {
-    value: 13,
-    label: "anos na Galeria Central",
-    text: "Mais de uma década no mesmo endereço, com clientes que chegaram no começo e confiam até hoje.",
+    value: "1.200",
+    prefix: "+",
+    spoken: "Mais de 1.200",
+    label: "clientes por mês",
+    text: "Mais de mil e duzentas pessoas na cadeira todo mês, muitas voltando porque sabem o que vão encontrar.",
   },
   {
-    value: 4,
-    label: "profissionais",
-    text: "Uma equipe dedicada a atender você com a mais alta qualidade, do primeiro contato ao acabamento.",
+    value: "100",
+    prefix: "+",
+    suffix: "mil",
+    spoken: "Mais de 100 mil",
+    label: "atendimentos",
+    text: "Mais de cem mil cortes e barbas ao longo de 26 anos. Cada um com seu estilo, todos com o mesmo cuidado.",
   },
 ];
 
@@ -38,12 +57,15 @@ const statement: { word: string; key?: boolean }[] = [
 const CELLS = 20;
 const restY = (digit: number) => -((10 + digit) * 100) / CELLS;
 
-function Odometer({ value }: { value: number }) {
+function Odometer({ value }: { value: string }) {
   return (
-    <span aria-hidden className="flex">
-      {String(value)
-        .split("")
-        .map((d, i) => (
+    <span className="flex">
+      {value.split("").map((d, i) =>
+        !/\d/.test(d) ? (
+          <span key={i} className="block h-[1em] leading-[1]">
+            {d}
+          </span>
+        ) : (
           <span key={i} className="block h-[1em] overflow-hidden">
             <span
               data-odo-col
@@ -58,7 +80,8 @@ function Odometer({ value }: { value: number }) {
               ))}
             </span>
           </span>
-        ))}
+        ),
+      )}
     </span>
   );
 }
@@ -200,8 +223,28 @@ export function RealNumbers() {
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="mt-3 block font-display text-[34vw] text-brand [font-variant-numeric:lining-nums_tabular-nums] transition-transform duration-500 ease-out sm:text-[13vw] md:group-hover:-translate-y-1 lg:text-[11rem]">
+              {/* tamanho pensado para "+1.200" caber na coluna; os três números usam o mesmo */}
+              <span
+                aria-hidden
+                className="mt-3 flex items-start whitespace-nowrap font-display text-[26vw] leading-[1] text-brand [font-variant-numeric:lining-nums_tabular-nums] transition-transform duration-500 ease-out sm:text-[8.5vw] md:group-hover:-translate-y-1 lg:text-[7.5rem]"
+              >
+                {n.prefix && (
+                  <span
+                    data-number-fade
+                    className="mr-[0.04em] mt-[0.12em] text-[0.42em] leading-[1]"
+                  >
+                    {n.prefix}
+                  </span>
+                )}
                 <Odometer value={n.value} />
+                {n.suffix && (
+                  <span
+                    data-number-fade
+                    className="ml-[0.12em] self-end text-[0.36em] leading-[1.4]"
+                  >
+                    {n.suffix}
+                  </span>
+                )}
               </span>
               <span
                 data-number-rule
@@ -209,7 +252,7 @@ export function RealNumbers() {
                 className="mt-5 block h-px w-full origin-left bg-gradient-to-r from-brand via-brand/50 to-transparent"
               />
               <p data-number-fade className="label-caps mt-5 text-foreground">
-                <span className="sr-only">{n.value} </span>
+                <span className="sr-only">{n.spoken} </span>
                 {n.label}
               </p>
               <p data-number-fade className="mt-3 max-w-xs leading-relaxed text-muted-foreground">
