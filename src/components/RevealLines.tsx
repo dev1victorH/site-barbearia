@@ -50,8 +50,22 @@ export function RevealLines({
         return;
       }
 
-      gsap.set(items, { yPercent: 112, opacity: 0, filter: "blur(8px)" });
-      gsap.set(ghosts, { yPercent: 112, y: 12, opacity: 0.25, filter: "blur(8px)" });
+      // Camada própria (will-change) só durante a animação: assim o desfoque é aplicado
+      // pela placa de vídeo em vez de repintar o texto a cada quadro, e depois a
+      // camada é liberada (dezenas de títulos com camada fixa pesavam na memória).
+      gsap.set(items, {
+        yPercent: 112,
+        opacity: 0,
+        filter: "blur(8px)",
+        willChange: "transform, opacity, filter",
+      });
+      gsap.set(ghosts, {
+        yPercent: 112,
+        y: 12,
+        opacity: 0.25,
+        filter: "blur(8px)",
+        willChange: "transform, opacity, filter",
+      });
 
       const config = {
         yPercent: 0,
@@ -61,6 +75,7 @@ export function RevealLines({
         ease: "power3.out",
         stagger: 0.08,
         delay,
+        clearProps: "filter,willChange",
       };
       const ghostConfig = {
         yPercent: 0,
@@ -71,6 +86,7 @@ export function RevealLines({
         ease: "power3.out",
         stagger: 0.08,
         delay,
+        clearProps: "filter,willChange",
       };
 
       if (onMount) {
@@ -100,17 +116,13 @@ export function RevealLines({
           <span
             data-line
             className={cn(
-              "block will-change-transform",
+              "block",
               mutedFrom !== undefined && i >= mutedFrom && "text-muted-foreground",
             )}
           >
             {text}
           </span>
-          <span
-            data-ghost
-            aria-hidden="true"
-            className="absolute inset-0 block py-[0.12em] will-change-transform"
-          >
+          <span data-ghost aria-hidden="true" className="absolute inset-0 block py-[0.12em]">
             {text}
           </span>
         </span>

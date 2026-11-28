@@ -181,6 +181,7 @@ export function RealNumbers() {
 
         <p
           data-statement
+          data-pause-offscreen
           className="mt-6 max-w-5xl font-display text-[2.6rem] leading-[1.08] text-foreground sm:text-6xl md:text-7xl lg:text-[5.5rem]"
         >
           {statement.map(({ word, key }, i) => (
