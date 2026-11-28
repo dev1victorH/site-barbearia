@@ -14,9 +14,11 @@ export const Route = createFileRoute("/historia")({
           "26 anos de profissão: da cozinha de casa à Galeria Central. Conheça a história de Paulo e Sonely e da barbearia da família em Três Rios.",
       },
       { property: "og:title", content: "Nossa história — Paulo e Sonely" },
+      { property: "og:url", content: "https://pauloesonely.com/historia" },
       { property: "og:type", content: "article" },
     ],
     links: [
+      { rel: "canonical", href: "https://pauloesonely.com/historia" },
       {
         rel: "preload",
         as: "image",

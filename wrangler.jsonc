@@ -1,0 +1,15 @@
+// Configuração do Cloudflare Workers. O build (nitro) junta isto ao que ele gera em
+// .output/server/wrangler.json; o deploy é automático (Workers Builds) a cada push na main.
+{
+  "name": "site-paulo-e-sonely",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Só os endereços oficiais; o *.workers.dev e as prévias ficam desligados.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "pauloesonely.com", "custom_domain": true },
+    { "pattern": "www.pauloesonely.com", "custom_domain": true }
+  ]
+}

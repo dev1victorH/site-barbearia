@@ -85,6 +85,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+/** Endereço oficial do site (domínio comprado em 28/11/2026). */
+const SITE_URL = "https://pauloesonely.com";
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -94,7 +97,13 @@ export const Route = createRootRoute({
       { title: "Paulo e Sonely — Barbearia" },
       { name: "description", content: "Barbearia Paulo e Sonely — serviços e agendamento online." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Barbearia Paulo e Sonely" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: `${SITE_URL}/og-image.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
