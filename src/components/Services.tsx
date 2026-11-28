@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { AnimatedButton } from "./AnimatedButton";
 import { BOOKING_URL, categories, professionals } from "@/data/services";
 import { useServices } from "./services-context";
@@ -36,7 +36,7 @@ export function Services() {
                 className="relative rounded-lg px-3 py-4 text-center"
               >
                 {selected && (
-                  <motion.span
+                  <m.span
                     layoutId="tab-indicator"
                     className="absolute inset-0 rounded-lg bg-primary/15 ring-1 ring-primary/50"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
@@ -87,7 +87,7 @@ export function Services() {
             </p>
           )}
           <AnimatePresence mode="wait">
-            <motion.ul
+            <m.ul
               key={`${active.id}-${category}`}
               initial="hidden"
               animate="show"
@@ -95,7 +95,7 @@ export function Services() {
               variants={{ show: { transition: { staggerChildren: 0.03 } } }}
             >
               {filtered.map((s) => (
-                <motion.li
+                <m.li
                   key={s.name}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
                   className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-paper-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-paper-foreground/5 sm:flex"
@@ -128,7 +128,7 @@ export function Services() {
                       Agendar →
                     </AnimatedButton>
                   </span>
-                </motion.li>
+                </m.li>
               ))}
               {filtered.length === 0 && (
                 <li className="py-8 text-center text-sm text-paper-foreground/60">
@@ -137,7 +137,7 @@ export function Services() {
                     : `Nenhum serviço nesta categoria para ${active.name}.`}
                 </li>
               )}
-            </motion.ul>
+            </m.ul>
           </AnimatePresence>
         </div>
       </div>

@@ -127,14 +127,6 @@ export function HeroScene() {
       return;
     }
 
-    // A foto chega invisível da servidor (tela carvão antes da hidratação):
-    // se a cortina vai tocar, ela já acende por baixo; senão, ela surge suave.
-    if (shouldPlayIntro()) {
-      gsap.set(photoEl, { opacity: 1 });
-    } else {
-      gsap.to(photoEl, { opacity: 1, duration: 0.9, ease: "power2.out" });
-    }
-
     // Recorte da foto dentro das letras = recorte do fundo já ampliado (sem salto).
     const align = () => {
       const nw = photoEl.naturalWidth || 1920;
@@ -226,7 +218,7 @@ export function HeroScene() {
           alt="Interior da barbearia Paulo e Sonely à noite, com luz quente"
           fetchPriority="high"
           className="hero-photo absolute inset-0 h-full w-full object-cover will-change-transform"
-          style={{ transformOrigin: "50% 62%", opacity: 0 }}
+          style={{ transformOrigin: "50% 62%" }}
         />
         <div className="absolute inset-0 bg-background/60" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40" />

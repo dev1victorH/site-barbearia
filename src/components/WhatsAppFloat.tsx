@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Calendar } from "lucide-react";
 import { BOOKING_URL, WHATSAPP_URL } from "@/data/services";
 import { openExternal } from "@/lib/open-external";
@@ -51,7 +51,7 @@ export function WhatsAppFloat() {
     <>
       <AnimatePresence>
         {visible && !nearEnd && !covered && (
-          <motion.div
+          <m.div
             key="barra-celular"
             className="fixed inset-x-0 bottom-0 z-50 border-t border-brand/25 bg-[#131417] px-4 pt-3 md:hidden"
             style={{ paddingBottom: "calc(0.75rem + env(safe-area-inset-bottom))" }}
@@ -81,13 +81,13 @@ export function WhatsAppFloat() {
                 <WhatsAppIcon className="h-5.5 w-5.5" />
               </a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
         {visible && (
-          <motion.a
+          <m.a
             key="whatsapp-computador"
             href={WHATSAPP_URL}
             target="_blank"
@@ -101,7 +101,7 @@ export function WhatsAppFloat() {
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
           >
             <WhatsAppIcon className="h-6 w-6" />
-          </motion.a>
+          </m.a>
         )}
       </AnimatePresence>
     </>
