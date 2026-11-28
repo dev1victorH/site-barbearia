@@ -28,6 +28,9 @@ const localBusiness = {
   "@context": "https://schema.org",
   "@type": "BarberShop",
   name: "Barbearia Paulo e Sonely",
+  url: "https://pauloesonely.com/",
+  image: "https://pauloesonely.com/og-image.jpg",
+  sameAs: ["https://www.instagram.com/barbearia_paulo_e_sonely/"],
   telephone: "+55-24-98821-4214",
   hasMap: MAPS_URL,
   address: {
@@ -55,6 +58,7 @@ export const Route = createFileRoute("/")({
           "Barbearia Paulo e Sonely: cortes, barba, sobrancelhas e mais com Sol, Paulo, Matheus e Malcon. Veja os preços e agende seu horário.",
       },
       { property: "og:title", content: "Paulo e Sonely — Barbearia" },
+      { property: "og:url", content: "https://pauloesonely.com/" },
       {
         property: "og:description",
         content: "Tradição, estilo e cuidado em cada corte. Veja os serviços e agende online.",
@@ -66,6 +70,7 @@ export const Route = createFileRoute("/")({
     scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusiness) }],
     // A foto do topo é o maior elemento da primeira tela: começa a baixar antes do JavaScript.
     links: [
+      { rel: "canonical", href: "https://pauloesonely.com/" },
       {
         rel: "preload",
         as: "image",
