@@ -31,15 +31,15 @@ const numbers: RealNumber[] = [
     prefix: "+",
     spoken: "Mais de 1.200",
     label: "clientes por mês",
-    text: "Mais de mil e duzentos atendimentos todo mês, de gente que volta porque sabe o que vai encontrar.",
+    text: "Mais de mil e duzentas pessoas na cadeira todo mês, muitas voltando porque sabem o que vão encontrar.",
   },
   {
-    value: "10",
+    value: "100",
     prefix: "+",
     suffix: "mil",
-    spoken: "Mais de 10 mil",
-    label: "clientes atendidos",
-    text: "Mais de dez mil pessoas já sentaram na nossa cadeira. Cada uma com seu estilo, todas com o mesmo cuidado.",
+    spoken: "Mais de 100 mil",
+    label: "atendimentos",
+    text: "Mais de cem mil cortes e barbas ao longo de 26 anos. Cada um com seu estilo, todos com o mesmo cuidado.",
   },
 ];
 
