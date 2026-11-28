@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { professionals } from "@/data/services";
@@ -62,12 +62,24 @@ export function Barbers() {
   useEffect(() => setHovered(null), [active]);
 
   // Baixa os 4 retratos de uma vez para a troca não esperar a rede.
+  // Só quando a seção se aproxima, para não disputar a conexão com a primeira tela.
   useEffect(() => {
-    professionals.forEach((p) => {
-      const img = new Image();
-      img.src = `/images/barbeiro-${p.id}.webp`;
-    });
-  }, []);
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        professionals.forEach((p) => {
+          const img = new Image();
+          img.src = `/images/barbeiro-${p.id}.webp`;
+        });
+      },
+      { rootMargin: "1500px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [reduce]);
 
   const current = professionals[hovered ?? active]!;
 
@@ -111,7 +123,7 @@ export function Barbers() {
           <span className="label-caps block text-brand">Quem cuida de você</span>
           <div className="mt-4 flex items-center gap-4 md:block">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={current.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -121,12 +133,13 @@ export function Barbers() {
               >
                 <img
                   src={`/images/barbeiro-${current.id}.webp`}
+                  loading="lazy"
                   alt={`${current.name}, da equipe da Barbearia Paulo e Sonely`}
                   className="blade-clip duotone h-20 w-16 shrink-0 origin-left object-cover object-top transition-transform duration-300 ease-out md:h-40 md:w-32 md:origin-top-left"
                   style={{ transform: hovered !== null ? "scale(1.1)" : undefined }}
                 />
                 <p className="max-w-xs text-sm text-muted-foreground md:mt-5 md:text-base">{current.specialties}</p>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>

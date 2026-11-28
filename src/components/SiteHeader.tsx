@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Calendar } from "lucide-react";
 import { BOOKING_URL } from "@/data/services";
 import { openExternal } from "@/lib/open-external";
@@ -30,7 +30,7 @@ export function SiteHeader() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.header
+        <m.header
           className="fixed inset-x-0 top-0 z-[60] hidden border-b border-brand/20 bg-[#131417]/88 text-[#f4f4f6] backdrop-blur-md md:block"
           initial={{ y: "-100%" }}
           animate={{ y: 0 }}
@@ -74,7 +74,7 @@ export function SiteHeader() {
               </a>
             </nav>
           </div>
-        </motion.header>
+        </m.header>
       )}
     </AnimatePresence>
   );

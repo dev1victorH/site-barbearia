@@ -11,6 +11,8 @@ import { ADDRESS, MAPS_URL } from "@/data/services";
  * O vídeo (≈1 MB) só começa a baixar quando a seção se aproxima da tela, toca mudo
  * em loop enquanto está visível e pausa fora dela. Com movimento reduzido não toca sozinho.
  */
+const POSTER = "/videos/como-chegar-poster.webp";
+
 export function HowToGetThere() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -40,7 +42,22 @@ export function HowToGetThere() {
       { rootMargin: "200px 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    // A capa do vídeo só baixa quando a seção se aproxima: no topo da página ela
+    // disputava a conexão do celular com a foto principal.
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        el.poster = POSTER;
+        near.disconnect();
+      },
+      { rootMargin: "1500px 0px" },
+    );
+    near.observe(el);
+    return () => {
+      io.disconnect();
+      near.disconnect();
+    };
   }, []);
 
   const toggle = () => {
@@ -87,7 +104,6 @@ export function HowToGetThere() {
             <video
               ref={video}
               className="h-full w-full object-cover"
-              poster="/videos/como-chegar-poster.webp"
               muted
               loop
               playsInline

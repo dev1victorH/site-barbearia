@@ -2,9 +2,9 @@ const KEY = "ps-intro-v1";
 
 /**
  * A cortina de entrada toca uma única vez por sessão.
- * A decisão é tomada no cliente, dentro do efeito: antes da hidratação a tela já é
- * carvão puro (a foto do hero e os textos começam invisíveis), então não há flash
- * do hero nem divergência de hidratação.
+ * Um script no <head> (INTRO_SCRIPT em routes/__root.tsx, mesma chave) põe a classe
+ * intro-on no <html> antes da primeira pintura, para a cortina já nascer na tela;
+ * aqui o efeito da cortina confirma a decisão e marca a sessão.
  */
 export function shouldPlayIntro(): boolean {
   try {

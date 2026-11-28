@@ -1,3 +1,4 @@
+import { LazyMotion } from "framer-motion";
 import {
   Outlet,
   Link,
@@ -106,11 +107,20 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: `${SITE_URL}/og-image.jpg` },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // as duas fontes da primeira tela começam a baixar junto com o HTML
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap",
+        rel: "preload",
+        href: "/fonts/cormorant-garamond-normal-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/inter-normal-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
       {
         rel: "stylesheet",
@@ -127,10 +137,18 @@ export const Route = createRootRoute({
   errorComponent: ErrorComponent,
 });
 
+/** Mesma chave de src/lib/intro.ts (a cortina toca uma vez por sessão). */
+const INTRO_SCRIPT = `try{if(sessionStorage.getItem("ps-intro-v1")!=="done")document.documentElement.classList.add("intro-on")}catch(e){document.documentElement.classList.add("intro-on")}`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    // a classe intro-on é posta pelo script abaixo antes da hidratação
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        {/* Decide a cortina de entrada antes da primeira pintura: assim a cortina já
+            nasce na tela e a foto do topo pode vir visível do servidor por baixo dela
+            (antes a foto só aparecia depois do JavaScript, o que atrasava o LCP). */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <HeadContent />
       </head>
       <body>
@@ -144,7 +162,13 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const loadMotionFeatures = () => import("@/lib/motion-features").then((mod) => mod.default);
+
 function RootComponent() {
   // Required: nested routes render here. Removing <Outlet /> breaks all child routes.
-  return <Outlet />;
+  return (
+    <LazyMotion features={loadMotionFeatures}>
+      <Outlet />
+    </LazyMotion>
+  );
 }

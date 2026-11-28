@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -319,7 +319,7 @@ export function Gallery() {
                 data-speed={t.speed}
                 className={`${t.cls} ${i % 2 ? "max-md:mt-10" : ""} will-change-transform`}
               >
-                <motion.button
+                <m.button
                   data-reveal
                   {...(stacked ? { "data-stack": "" } : {})}
                   layoutId={`photo-${first}`}
@@ -381,7 +381,7 @@ export function Gallery() {
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   )}
-                </motion.button>
+                </m.button>
               </div>
             );
           })}
@@ -390,7 +390,7 @@ export function Gallery() {
 
       <AnimatePresence>
         {open !== null && (
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label={photos[open]!.alt}
@@ -409,13 +409,13 @@ export function Gallery() {
             }}
             exit={{ opacity: 0, transition: { duration: 0.2 } }}
           >
-            <motion.div
+            <m.div
               className="absolute inset-0 bg-black/95"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             />
             {/* Ao abrir, a foto cresce a partir da miniatura; ao trocar, a nova entra deslizando */}
-            <motion.div
+            <m.div
               key={open}
               {...(dir === 0 ? { layoutId: `photo-${open}` } : {})}
               initial={dir === 0 ? false : { opacity: 0, x: dir * 48 }}
@@ -441,7 +441,7 @@ export function Gallery() {
                   backgroundSize: "cover",
                 }}
               />
-            </motion.div>
+            </m.div>
 
             <p
               aria-live="polite"
@@ -482,7 +482,7 @@ export function Gallery() {
             >
               <X className="h-5 w-5" />
             </button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

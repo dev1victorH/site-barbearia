@@ -1,5 +1,5 @@
 import { useState, type MouseEvent, type ReactNode } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { openExternal } from "@/lib/open-external";
 
@@ -58,7 +58,7 @@ export function AnimatedButton({
           className="cta-pulse pointer-events-none absolute inset-0 rounded-lg border-2 border-brand"
         />
       )}
-      <motion.a
+      <m.a
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         onClick={onClick}
@@ -82,7 +82,7 @@ export function AnimatedButton({
       >
         {children}
         {ripples.map((r) => (
-          <motion.span
+          <m.span
             key={r.id}
             className="pointer-events-none absolute h-4 w-4 rounded-full bg-foreground/40"
             style={{ left: r.x - 8, top: r.y - 8 }}
@@ -91,7 +91,7 @@ export function AnimatedButton({
             transition={{ duration: 0.6, ease: "easeOut" }}
           />
         ))}
-      </motion.a>
+      </m.a>
     </span>
   );
 }
