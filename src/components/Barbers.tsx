@@ -100,7 +100,8 @@ export function Barbers() {
               className="absolute inset-0 overflow-hidden transition-[clip-path] duration-700 ease-[cubic-bezier(.7,0,.2,1)]"
               style={{ clipPath: i === active ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
             >
-              <img src={workPhoto[p.id]} alt="" loading="lazy" className="h-full w-full object-cover" style={{ filter: "brightness(0.62) saturate(0.85)" }} />
+              {/* escurecida no próprio arquivo: um filter aqui era repintado a cada quadro da revelação */}
+              <img src={workPhoto[p.id]} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
           ))}
         </div>
