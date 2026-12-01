@@ -16,9 +16,11 @@ export interface Professional {
   name: string;
   role: string;
   specialties: string;
-  notice?: string;
   services: Service[];
 }
+
+/** Taxa da maquininha: vale para todos os profissionais. */
+export const CARD_FEE_NOTICE = "Valores sujeitos a taxa adicional no crédito ou débito.";
 
 export const BOOKING_URL = "https://topsalao.com/app/index.html?id=30506";
 export const WHATSAPP_URL =
@@ -91,7 +93,6 @@ export const professionals: Professional[] = [
     name: "Paulo",
     role: "Barbeiro",
     specialties: "Degradê, navalhado e barba",
-    notice: "Valores sujeitos a taxa adicional no crédito ou débito.",
     services: [
       { name: "Corte social na tesoura", price: "R$ 40,00", categoria: "cortes" },
       { name: "Corte disfarçado (degradê)", price: "R$ 40,00", categoria: "cortes" },

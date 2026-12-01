@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from "framer-motion";
 import { AnimatedButton } from "./AnimatedButton";
-import { BOOKING_URL, categories, professionals } from "@/data/services";
+import { BOOKING_URL, CARD_FEE_NOTICE, categories, professionals } from "@/data/services";
 import { useServices } from "./services-context";
 import { cn } from "@/lib/utils";
 import { RevealLines } from "./RevealLines";
@@ -114,11 +114,9 @@ export function Services() {
 
         {/* Lista de serviços */}
         <div id="lista-servicos" role="tabpanel" className="mt-8">
-          {active.notice && (
-            <p className="mb-5 rounded-lg border border-brand-deep/40 bg-brand-deep/10 px-4 py-2.5 text-sm text-brand-deep">
-              {active.notice}
-            </p>
-          )}
+          <p className="mb-5 rounded-lg border border-brand-deep/40 bg-brand-deep/10 px-4 py-2.5 text-sm text-brand-deep">
+            {CARD_FEE_NOTICE}
+          </p>
           <AnimatePresence mode="wait">
             <m.ul
               key={`${active.id}-${category}`}
