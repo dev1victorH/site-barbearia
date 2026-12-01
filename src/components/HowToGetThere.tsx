@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { MapPin, Pause, Play } from "lucide-react";
+import { Calendar, MapPin, Pause, Play } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
 import { RevealLines } from "./RevealLines";
-import { ADDRESS, MAPS_URL } from "@/data/services";
+import { WhatsAppIcon } from "./WhatsAppIcon";
+import { ADDRESS, BOOKING_URL, MAPS_URL, WHATSAPP_URL } from "@/data/services";
 
 /**
- * Como chegar: vídeo vertical gravado do portão da Galeria Central até a porta da
+ * Fim da página: o convite para agendar (agenda online e WhatsApp) junto com o como chegar.
+ * Vídeo vertical gravado do portão da Galeria Central até a porta da
  * barbearia, endereço em uma linha e botão para abrir no Google Maps.
  * Horário e contato ficam só no rodapé, para não repetir.
  * O vídeo (≈1 MB) só começa a baixar quando a seção se aproxima da tela, toca mudo
@@ -73,16 +75,35 @@ export function HowToGetThere() {
   };
 
   return (
-    <section id="como-chegar" className="py-24 sm:py-32">
+    <section
+      id="como-chegar"
+      data-hide-mobile-bar
+      className="border-t border-border py-24 sm:py-32"
+    >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-20">
         <div className="md:order-2">
-          <span className="label-caps block text-brand">Como chegar</span>
+          <span className="label-caps block text-brand">Agenda online</span>
           <RevealLines
-            lines={["Do portão da galeria", "até a nossa cadeira"]}
-            mutedFrom={1}
-            className="mt-4 font-display text-4xl leading-[1.05] sm:text-6xl"
+            lines={["Reserve seu horário."]}
+            className="mt-4 font-display text-5xl leading-[1.02] sm:text-6xl"
           />
-          <address className="mt-8 flex items-start gap-3 not-italic text-muted-foreground">
+          <p className="mt-6 max-w-md text-muted-foreground">
+            Escolha o profissional e o horário direto na nossa agenda, ou fale com a gente pelo
+            WhatsApp.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <AnimatedButton href={BOOKING_URL} size="lg" pulse>
+              <Calendar className="h-5 w-5" /> Agendar horário
+            </AnimatedButton>
+            <AnimatedButton href={WHATSAPP_URL} size="lg" variant="outline">
+              <WhatsAppIcon className="h-5 w-5" /> WhatsApp
+            </AnimatedButton>
+          </div>
+
+          <div aria-hidden="true" className="mt-12 h-px w-24 bg-brand/60" />
+
+          <span className="label-caps mt-10 block text-brand">Como chegar</span>
+          <address className="mt-5 flex items-start gap-3 not-italic text-muted-foreground">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
             <span>
               <span className="text-foreground">{ADDRESS.street}</span>
@@ -92,9 +113,9 @@ export function HowToGetThere() {
               {ADDRESS.district} · {ADDRESS.city} ({ADDRESS.state})
             </span>
           </address>
-          <div className="mt-10">
-            <AnimatedButton href={MAPS_URL} size="lg">
-              <MapPin className="h-5 w-5" /> Abrir no Google Maps
+          <div className="mt-6">
+            <AnimatedButton href={MAPS_URL} size="md" variant="outline">
+              <MapPin className="h-4 w-4" /> Abrir no Google Maps
             </AnimatedButton>
           </div>
         </div>
