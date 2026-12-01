@@ -90,4 +90,4 @@ export function DevSignature({
 }
 
 /** Para onde a assinatura leva. Trocar pelo portfólio quando ele estiver no ar. */
-export const SIGNATURE_URL = "https://github.com/dev1victorH";
+const SIGNATURE_URL = "https://github.com/dev1victorH";
