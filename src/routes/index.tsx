@@ -94,6 +94,8 @@ function Index() {
 
         <main>
           <HeroScene />
+          {/* os donos aparecem logo na primeira rolagem */}
+          <StoryTeaser />
           <Manifesto />
           <PhraseBands />
           <RealNumbers />
@@ -111,7 +113,6 @@ function Index() {
             <Gallery />
           </div>
           <div data-tone="graphite">
-            <StoryTeaser />
             <FinalCta />
             <HowToGetThere />
             <Footer />
