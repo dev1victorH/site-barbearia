@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { AnimatedButton } from "./AnimatedButton";
 import { BOOKING_URL, CARD_FEE_NOTICE, categories, professionals } from "@/data/services";
 import { useServices } from "./services-context";
 import { cn } from "@/lib/utils";
 import { RevealLines } from "./RevealLines";
+
+/** Quantos serviços aparecem antes do "Ver todos". */
+const SHORT_LIST = 6;
 
 export function Services() {
   const { proId, category, selectPro, setCategory } = useServices();
@@ -12,6 +16,11 @@ export function Services() {
     category === "todos"
       ? active.services
       : active.services.filter((s) => s.categoria === category);
+  // Lista curta por padrão (a da Sol tem 16 itens); "Ver todos" vale só para o barbeiro e filtro atuais.
+  const listKey = `${active.id}-${category}`;
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  const expanded = expandedKey === listKey;
+  const visible = expanded ? filtered : filtered.slice(0, SHORT_LIST);
 
   return (
     <section id="servicos" className="bg-paper py-20 text-paper-foreground sm:py-28">
@@ -119,13 +128,13 @@ export function Services() {
           </p>
           <AnimatePresence mode="wait">
             <m.ul
-              key={`${active.id}-${category}`}
+              key={listKey}
               initial="hidden"
               animate="show"
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               variants={{ show: { transition: { staggerChildren: 0.03 } } }}
             >
-              {filtered.map((s) => (
+              {visible.map((s) => (
                 <m.li
                   key={s.name}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
@@ -170,6 +179,19 @@ export function Services() {
               )}
             </m.ul>
           </AnimatePresence>
+          {filtered.length > SHORT_LIST && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls="lista-servicos"
+                onClick={() => setExpandedKey(expanded ? null : listKey)}
+                className="rounded-full border border-brand-deep/50 px-5 py-2 text-sm font-medium text-brand-deep transition-colors hover:border-brand-deep hover:bg-brand-deep/10"
+              >
+                {expanded ? "Ver menos" : `Ver todos os serviços (${filtered.length})`}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

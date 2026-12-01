@@ -8,7 +8,7 @@ import { YearsSeal } from "./YearsSeal";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Mesmo tom claro do manifesto: o início termina dissolvendo no creme e esta seção continua nele. */
+/** Tom claro (papel): o início termina dissolvendo no creme e esta seção continua nele. */
 const LIGHT_TONE = {
   "--background": "#efeff2",
   "--foreground": "#1b1c20",
@@ -60,7 +60,7 @@ export function StoryTeaser() {
           clipPath: "inset(0% 0 0 0)",
           duration: 1.2,
           ease: "power3.inOut",
-          scrollTrigger: { trigger: el, start: "top 70%", once: true },
+          scrollTrigger: { trigger: el, start: "top 92%", once: true },
         },
       );
       gsap.fromTo(
@@ -79,7 +79,7 @@ export function StoryTeaser() {
         ease: "power3.out",
         stagger: 0.1,
         delay: 0.3,
-        scrollTrigger: { trigger: el, start: "top 65%", once: true },
+        scrollTrigger: { trigger: el, start: "top 85%", once: true },
       });
     }, el);
     return () => ctx.revert();
@@ -92,7 +92,7 @@ export function StoryTeaser() {
       style={LIGHT_TONE}
       className="relative overflow-hidden bg-background text-foreground"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-12 pb-16 md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:pt-20 md:pb-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-10 pb-16 md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:pt-12 md:pb-24">
         <div className="relative mx-auto w-[min(70vw,400px)]">
           <Link
             to="/historia"

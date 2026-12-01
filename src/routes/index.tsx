@@ -4,11 +4,8 @@ import { ServicesProvider } from "@/components/services-context";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { IntroCurtain } from "@/components/IntroCurtain";
 import { HeroScene } from "@/components/HeroScene";
-import { Manifesto } from "@/components/Manifesto";
-import { PhraseBands } from "@/components/PhraseBands";
 import { RealNumbers } from "@/components/RealNumbers";
 import { Services } from "@/components/Services";
-import { Steps } from "@/components/Steps";
 import { Gallery } from "@/components/Gallery";
 import { StoryTeaser } from "@/components/StoryTeaser";
 import { Footer } from "@/components/Footer";
@@ -93,8 +90,6 @@ function Index() {
           <HeroScene />
           {/* os donos aparecem logo na primeira rolagem */}
           <StoryTeaser />
-          <Manifesto />
-          <PhraseBands />
           <RealNumbers />
         </main>
         <ToneZone>
@@ -102,7 +97,6 @@ function Index() {
             <Services />
           </div>
           <div data-tone="deep">
-            <Steps />
             <Gallery />
           </div>
           <div data-tone="graphite">

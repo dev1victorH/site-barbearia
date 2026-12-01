@@ -195,7 +195,7 @@ export function HeroScene() {
           { opacity: 0.6, yPercent: -25, duration: 0.26 },
           0.76,
         )
-        .to(paper.current, { opacity: 1, duration: 0.24 }, 0.8);
+        .to(paper.current, { opacity: 1, duration: 0.18 }, 0.86);
     }, rootEl);
 
     return () => {
