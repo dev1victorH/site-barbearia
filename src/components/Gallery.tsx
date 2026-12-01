@@ -223,6 +223,10 @@ export function Gallery() {
 
       // Pilhas: conforme a página rola, a foto da frente sobe como uma folha virada
       // e a de trás (inclinada, espiando) se endireita e assume o lugar.
+      // A primeira foto fica parada a maior parte do trajeto (HOLD) para dar tempo de ver.
+      const HOLD = 0.8;
+      const FLIP = 0.5;
+      const swapAt = (HOLD + FLIP / 2) / (HOLD + FLIP);
       gsap.utils.toArray<HTMLElement>("[data-stack]").forEach((stack) => {
         const front = stack.querySelector<HTMLElement>("[data-layer='0']");
         const back = stack.querySelector<HTMLElement>("[data-layer='1']");
@@ -232,11 +236,11 @@ export function Gallery() {
           .timeline({
             scrollTrigger: {
               trigger: stack,
-              start: "top 62%",
-              end: "bottom 38%",
+              start: "top 85%",
+              end: "bottom 35%",
               scrub: 0.6,
               onUpdate: (st) => {
-                const top = st.progress > 0.5 ? "1" : "0";
+                const top = st.progress > swapAt ? "1" : "0";
                 if (stack.dataset["top"] !== top) {
                   stack.dataset["top"] = top;
                   if (count) count.textContent = `${Number(top) + 1} / 2`;
@@ -244,6 +248,7 @@ export function Gallery() {
               },
             },
           })
+          .to({}, { duration: HOLD }, 0)
           .fromTo(
             front,
             { clipPath: "inset(0% 0% 0% 0% round 6px)", yPercent: 0, rotate: 0 },
@@ -252,8 +257,9 @@ export function Gallery() {
               yPercent: -6,
               rotate: -2,
               ease: "power2.inOut",
+              duration: FLIP,
             },
-            0,
+            HOLD,
           )
           .fromTo(
             back,
@@ -265,8 +271,9 @@ export function Gallery() {
               scale: 1,
               filter: "brightness(1)",
               ease: "power2.inOut",
+              duration: FLIP,
             },
-            0,
+            HOLD,
           );
       });
 
