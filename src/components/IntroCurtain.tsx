@@ -15,7 +15,14 @@ export function IntroCurtain() {
 
   useEffect(() => {
     const node = curtain.current;
-    if (!node || !shouldPlayIntro()) return;
+    if (!node) return;
+    if (!shouldPlayIntro()) {
+      // A classe intro-on (posta no <head> na primeira carga) continua no <html> durante a
+      // navegação sem recarregar. Sem tirá-la, ao voltar da história para o início a
+      // cortina remontava visível e travava a tela até o failsafe de 8s.
+      document.documentElement.classList.remove("intro-on");
+      return;
+    }
 
     let finished = false;
     node.style.display = "flex";
