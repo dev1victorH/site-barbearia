@@ -157,7 +157,8 @@ export function Story() {
       {/* ——— Abertura ——— */}
       <section className="relative min-h-[100svh] overflow-hidden">
         <div className="mx-auto grid min-h-[100svh] max-w-6xl grid-cols-1 items-center gap-10 px-6 pb-16 pt-24 md:grid-cols-[1.05fr_1fr] md:gap-16 md:py-24">
-          <div className="order-2 md:order-1">
+          {/* no celular o título vem antes da foto, para aparecer já na primeira tela */}
+          <div>
             <p data-hero-fade className="label-caps text-brand">
               {STORY_INTRO.kicker}
             </p>
@@ -187,7 +188,7 @@ export function Story() {
             </p>
           </div>
 
-          <div className="order-1 md:order-2">
+          <div>
             <div className="relative mx-auto aspect-[1132/1600] w-[min(78vw,420px)] overflow-hidden rounded-[2px] shadow-[0_40px_90px_-40px_rgb(0_0_0/0.9)]">
               <img
                 data-hero-photo
