@@ -62,16 +62,9 @@ export const Route = createFileRoute("/")({
     ],
     // Dados estruturados (BarberShop) para o Google mostrar endereço e horário nas buscas.
     scripts: [{ type: "application/ld+json", children: JSON.stringify(localBusiness) }],
-    // A foto do topo é o maior elemento da primeira tela: começa a baixar antes do JavaScript.
-    links: [
-      { rel: "canonical", href: "https://pauloesonely.com/" },
-      {
-        rel: "preload",
-        as: "image",
-        href: "/images/hero-barbearia-noite.webp",
-        fetchPriority: "high",
-      },
-    ],
+    // A foto do topo não precisa de preload aqui: o React já gera um a partir do <img> com
+    // fetchPriority="high", com o mesmo srcSet (o celular baixa a versão de 768px).
+    links: [{ rel: "canonical", href: "https://pauloesonely.com/" }],
   }),
   component: Index,
 });

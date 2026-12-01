@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Calendar } from "lucide-react";
@@ -206,6 +206,18 @@ export function HeroScene() {
     };
   }, []);
 
+  // O letreiro (texto vazado com a foto) reaproveita a mesma versão da foto que o navegador
+  // escolheu no srcSet, em vez de baixar a de 1920px também no celular.
+  const [wordmarkSrc, setWordmarkSrc] = useState<string | null>(null);
+  useEffect(() => {
+    const img = photo.current;
+    if (!img) return;
+    const pick = () => setWordmarkSrc(img.currentSrc || img.src);
+    if (img.complete && img.naturalWidth > 0) pick();
+    else img.addEventListener("load", pick, { once: true });
+    return () => img.removeEventListener("load", pick);
+  }, []);
+
   return (
     <div ref={root} id="inicio" className="relative h-[150svh] md:h-[200svh]">
       <div
@@ -216,6 +228,10 @@ export function HeroScene() {
         <img
           ref={photo}
           src="/images/hero-barbearia-noite.webp"
+          srcSet="/images/hero-barbearia-noite-768.webp 768w, /images/hero-barbearia-noite-1280.webp 1280w, /images/hero-barbearia-noite.webp 1920w"
+          sizes="100vw"
+          width={1920}
+          height={1088}
           alt="Interior da barbearia Paulo e Sonely à noite, com luz quente"
           fetchPriority="high"
           className="hero-photo absolute inset-0 h-full w-full object-cover will-change-transform"
@@ -237,7 +253,8 @@ export function HeroScene() {
             <RevealLines
               as="h1"
               onMount
-              delay={shouldPlayIntro() ? 1.6 : 0.2}
+              keepVisible
+              delay={shouldPlayIntro() ? 1.0 : 0.2}
               lines={["Tradição,", "estilo e cuidado", "em cada corte"]}
               className="mt-5 font-display text-5xl font-medium leading-[1.02] sm:text-7xl"
             />
@@ -292,8 +309,7 @@ export function HeroScene() {
             ref={logoText}
             className="wordmark-photo wordmark-reveal absolute inset-0 flex items-center justify-center"
             style={{
-              backgroundImage:
-                "url(/images/hero-barbearia-noite.webp), linear-gradient(180deg, #f4f4f6, #c9a45c)",
+              backgroundImage: `${wordmarkSrc ? `url(${wordmarkSrc}), ` : ""}linear-gradient(180deg, #f4f4f6, #c9a45c)`,
               backgroundBlendMode: "screen",
               filter: "drop-shadow(0 6px 26px rgb(5 6 8 / 0.9))",
               ...WORDMARK_TYPE,

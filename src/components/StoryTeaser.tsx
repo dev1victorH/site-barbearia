@@ -106,6 +106,8 @@ export function StoryTeaser() {
           >
             <img
               src="/images/historia/fundadores-3.webp"
+              srcSet="/images/historia/fundadores-3-400.webp 400w, /images/historia/fundadores-3-800.webp 800w, /images/historia/fundadores-3.webp 1132w"
+              sizes="min(70vw, 400px)"
               alt="Paulo e Sonely, fundadores da barbearia"
               width={1132}
               height={1600}
