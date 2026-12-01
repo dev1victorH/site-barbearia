@@ -1,9 +1,4 @@
-export type CategoryId =
-  | "cortes"
-  | "barba"
-  | "combos"
-  | "sobrancelha"
-  | "tratamentos";
+export type CategoryId = "cortes" | "barba" | "combos" | "sobrancelha" | "tratamentos";
 
 export interface Service {
   name: string;
@@ -25,7 +20,6 @@ export const CARD_FEE_NOTICE = "Valores sujeitos a taxa adicional no crédito ou
 export const BOOKING_URL = "https://topsalao.com/app/index.html?id=30506";
 export const WHATSAPP_URL =
   "https://wa.me/5524988214214?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20barbearia%20Paulo%20e%20Sonely.";
-export const PHONE_DISPLAY = "+55 (24) 98821-4214";
 export interface OpeningRow {
   label: string;
   hours: string;
@@ -102,12 +96,20 @@ export const professionals: Professional[] = [
       { name: "Acabamento", price: "R$ 20,00", categoria: "tratamentos" },
       { name: "Sobrancelha masculina na gilete", price: "R$ 20,00", categoria: "sobrancelha" },
       { name: "Corte navalhado + barba", price: "R$ 85,00", categoria: "combos" },
-      { name: "Corte degradê + barba + pigmentação em ambos", price: "R$ 100,00", categoria: "combos" },
+      {
+        name: "Corte degradê + barba + pigmentação em ambos",
+        price: "R$ 100,00",
+        categoria: "combos",
+      },
       { name: "Barba", price: "R$ 40,00", categoria: "barba" },
       { name: "Corte + sobrancelha na gilete", price: "R$ 60,00", categoria: "combos" },
       { name: "Corte simples na máquina (1 pente)", price: "R$ 30,00", categoria: "cortes" },
       { name: "Corte pai e filho", price: "R$ 80,00", categoria: "combos" },
-      { name: "Corte simples na máquina (1 cm) + pigmentação", price: "R$ 45,00", categoria: "combos" },
+      {
+        name: "Corte simples na máquina (1 cm) + pigmentação",
+        price: "R$ 45,00",
+        categoria: "combos",
+      },
       { name: "Acabamento + sobrancelha", price: "R$ 30,00", categoria: "combos" },
       { name: "Depilação nasal e orelha", price: "R$ 20,00", categoria: "tratamentos" },
     ],
@@ -137,7 +139,11 @@ export const professionals: Professional[] = [
       { name: "Corte navalhado + barba + pigmentação", price: "R$ 95,00", categoria: "combos" },
       { name: "Corte simples (1 pente)", price: "R$ 30,00", categoria: "cortes" },
       { name: "Depilação nasal e orelha", price: "R$ 20,00", categoria: "tratamentos" },
-      { name: "Corte + barbearia terapêutica + limpeza de pele", price: "R$ 100,00", categoria: "combos" },
+      {
+        name: "Corte + barbearia terapêutica + limpeza de pele",
+        price: "R$ 100,00",
+        categoria: "combos",
+      },
       { name: "Corte + limpeza de pele", price: "R$ 70,00", categoria: "combos" },
       { name: "Selagem", price: "R$ 100,00", categoria: "tratamentos" },
       { name: "Corte + selagem", price: "R$ 140,00", categoria: "combos" },

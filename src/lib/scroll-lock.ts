@@ -25,14 +25,3 @@ export function unlockScroll() {
   smooth?.start();
   document.documentElement.style.overflow = "";
 }
-
-/** Rolagem suave até uma seção por id, usando o Lenis quando existir. */
-export function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (smooth) {
-    smooth.scrollTo(el, { offset: -16, duration: 1.2 });
-    return;
-  }
-  el.scrollIntoView({ behavior: "smooth" });
-}

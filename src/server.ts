@@ -44,18 +44,53 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+/**
+ * Cabeçalhos de segurança em toda resposta gerada pelo servidor (páginas HTML).
+ * Os arquivos estáticos (imagens, JS, CSS) recebem os mesmos em public/_headers.
+ * A CSP não restringe scripts: o TanStack Start injeta scripts inline de hidratação,
+ * e o site não tem formulário nem conteúdo enviado por visitantes para proteger.
+ */
+const SECURITY_HEADERS: Record<string, string> = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "Content-Security-Policy":
+    "base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests",
+};
+
+function withSecurityHeaders(response: Response): Response {
+  const secured = new Response(response.body, response);
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+    if (!secured.headers.has(name)) secured.headers.set(name, value);
+  }
+  return secured;
+}
+
+/** O site só serve páginas: outros métodos não têm por que chegar ao renderizador. */
+const ALLOWED_METHODS = new Set(["GET", "HEAD"]);
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const isServerFn = new URL(request.url).pathname.startsWith("/_serverFn");
+    if (!ALLOWED_METHODS.has(request.method) && !isServerFn) {
+      return withSecurityHeaders(
+        new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } }),
+      );
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withSecurityHeaders(await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return withSecurityHeaders(
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };

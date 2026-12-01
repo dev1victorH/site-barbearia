@@ -49,7 +49,10 @@ export function CustomCursor() {
     <div ref={ref} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[200]">
       <div
         className="-ml-3 -mt-3 flex h-6 w-6 items-center justify-center rounded-full border border-brand transition-[transform,background-color] duration-300"
-        style={{ transform: `scale(${scale})`, backgroundColor: mode === "ver" ? "var(--brand)" : "transparent" }}
+        style={{
+          transform: `scale(${scale})`,
+          backgroundColor: mode === "ver" ? "var(--brand)" : "transparent",
+        }}
       >
         <span
           className="text-[5px] font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-opacity duration-200"

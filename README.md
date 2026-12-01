@@ -47,6 +47,13 @@ public/
 └─ brand/             # logo vetorial
 ```
 
+## Segurança
+
+- O site só exibe conteúdo: não tem formulário, login, banco de dados nem chaves de API. Agendamento e WhatsApp abrem serviços externos.
+- `src/server.ts` responde só a `GET` e `HEAD` (outros métodos recebem 405) e coloca cabeçalhos de segurança em toda página: HSTS, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` e uma CSP que bloqueia `<object>`, troca de `<base>` e o site dentro de iframes.
+- `public/_headers` aplica HSTS, `nosniff` e `Referrer-Policy` aos arquivos estáticos.
+- `bunfig.toml` ignora versões de pacotes publicadas há menos de 24h.
+
 ## Rodando localmente
 
 Requisitos: **Node.js 22+** e npm.

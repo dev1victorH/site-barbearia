@@ -44,10 +44,23 @@ export function IntroCurtain() {
       );
       gsap
         .timeline({ delay: 0.52 })
-        .to("[data-blade-a]", { rotate: -18, svgOrigin: "20 20", duration: 0.18, ease: "power2.in" })
-        .to("[data-blade-b]", { rotate: 18, svgOrigin: "20 20", duration: 0.18, ease: "power2.in" }, 0)
+        .to("[data-blade-a]", {
+          rotate: -18,
+          svgOrigin: "20 20",
+          duration: 0.18,
+          ease: "power2.in",
+        })
+        .to(
+          "[data-blade-b]",
+          { rotate: 18, svgOrigin: "20 20", duration: 0.18, ease: "power2.in" },
+          0,
+        )
         .to("[data-blade-a]", { rotate: 0, svgOrigin: "20 20", duration: 0.17, ease: "power2.out" })
-        .to("[data-blade-b]", { rotate: 0, svgOrigin: "20 20", duration: 0.17, ease: "power2.out" }, "<");
+        .to(
+          "[data-blade-b]",
+          { rotate: 0, svgOrigin: "20 20", duration: 0.17, ease: "power2.out" },
+          "<",
+        );
       gsap.to(node, {
         clipPath: "inset(0 0 100% 0)",
         duration: 0.45,
