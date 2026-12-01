@@ -10,7 +10,6 @@ import { RealNumbers } from "@/components/RealNumbers";
 import { Services } from "@/components/Services";
 import { Steps } from "@/components/Steps";
 import { Gallery } from "@/components/Gallery";
-import { FinalCta } from "@/components/FinalCta";
 import { StoryTeaser } from "@/components/StoryTeaser";
 import { Footer } from "@/components/Footer";
 import { HowToGetThere } from "@/components/HowToGetThere";
@@ -107,7 +106,6 @@ function Index() {
             <Gallery />
           </div>
           <div data-tone="graphite">
-            <FinalCta />
             <HowToGetThere />
             <Footer />
           </div>
