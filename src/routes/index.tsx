@@ -7,8 +7,6 @@ import { HeroScene } from "@/components/HeroScene";
 import { Manifesto } from "@/components/Manifesto";
 import { PhraseBands } from "@/components/PhraseBands";
 import { RealNumbers } from "@/components/RealNumbers";
-import { Barbers } from "@/components/Barbers";
-import { Categories } from "@/components/Categories";
 import { Services } from "@/components/Services";
 import { Steps } from "@/components/Steps";
 import { Gallery } from "@/components/Gallery";
@@ -94,16 +92,14 @@ function Index() {
 
         <main>
           <HeroScene />
+          {/* os donos aparecem logo na primeira rolagem */}
+          <StoryTeaser />
           <Manifesto />
           <PhraseBands />
           <RealNumbers />
         </main>
         <ToneZone>
-          <div data-tone="graphite">
-            <Barbers />
-          </div>
           <div data-tone="light">
-            <Categories />
             <Services />
           </div>
           <div data-tone="deep">
@@ -111,7 +107,6 @@ function Index() {
             <Gallery />
           </div>
           <div data-tone="graphite">
-            <StoryTeaser />
             <FinalCta />
             <HowToGetThere />
             <Footer />

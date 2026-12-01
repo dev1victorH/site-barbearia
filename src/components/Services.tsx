@@ -6,24 +6,30 @@ import { cn } from "@/lib/utils";
 import { RevealLines } from "./RevealLines";
 
 export function Services() {
-  const { proId, category, openPro, setCategory } = useServices();
+  const { proId, category, selectPro, setCategory } = useServices();
   const active = professionals.find((p) => p.id === proId)!;
   const filtered =
-    category === "todos" ? active.services : active.services.filter((s) => s.categoria === category);
+    category === "todos"
+      ? active.services
+      : active.services.filter((s) => s.categoria === category);
 
   return (
-    <section id="servicos" className="bg-paper py-24 text-paper-foreground sm:py-32">
+    <section id="servicos" className="bg-paper py-20 text-paper-foreground sm:py-28">
       <div className="mx-auto max-w-4xl px-6">
-        <span className="label-caps block text-center text-brand-deep">Serviços e preços</span>
+        <span className="label-caps block text-center text-brand-deep">
+          Barbeiros, serviços e preços
+        </span>
         <RevealLines
-          lines={["Escolha seu serviço"]}
+          lines={["Escolha seu barbeiro"]}
           className="mt-4 text-center font-display text-4xl sm:text-5xl"
         />
 
-        {/* Abas por profissional */}
+        {/* Retratos reais da equipe: tocar no rosto mostra os serviços e preços de quem foi escolhido */}
         <div
+          id="barbeiros"
           role="tablist"
-          className="mt-12 grid grid-cols-2 gap-2 rounded-xl border border-paper-foreground/15 p-1.5 sm:grid-cols-4"
+          aria-label="Barbeiros"
+          className="mt-10 grid scroll-mt-28 grid-cols-4 gap-2.5 sm:mt-12 sm:gap-5"
         >
           {professionals.map((p) => {
             const selected = p.id === proId;
@@ -32,31 +38,58 @@ export function Services() {
                 key={p.id}
                 role="tab"
                 aria-selected={selected}
-                onClick={() => openPro(p.id)}
-                className="relative rounded-lg px-3 py-4 text-center"
+                aria-controls="lista-servicos"
+                onClick={() => selectPro(p.id)}
+                className="group text-center"
               >
-                {selected && (
-                  <m.span
-                    layoutId="tab-indicator"
-                    className="absolute inset-0 rounded-lg bg-primary/15 ring-1 ring-primary/50"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
                 <span
                   className={cn(
-                    "relative block font-display text-xl sm:text-2xl",
+                    "relative block aspect-[3/4] overflow-hidden rounded-lg ring-offset-2 ring-offset-paper transition-[box-shadow,opacity,filter] duration-300",
+                    selected
+                      ? "ring-2 ring-brand-deep"
+                      : "opacity-85 grayscale-[45%] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
+                  )}
+                >
+                  <img
+                    src={`/images/barbeiro-${p.id}-480.webp`}
+                    alt=""
+                    width={480}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </span>
+                <span
+                  className={cn(
+                    "mt-2 block font-display text-lg leading-tight sm:mt-3 sm:text-2xl",
                     selected ? "text-brand-deep" : "text-paper-foreground",
                   )}
                 >
                   {p.name}
                 </span>
-                <span className="relative mt-0.5 hidden text-xs text-paper-foreground/60 sm:block">
+                <span className="mt-0.5 hidden text-xs text-paper-foreground/60 sm:block">
                   {p.role}
                 </span>
               </button>
             );
           })}
         </div>
+
+        {/* Especialidade de quem está escolhido */}
+        <AnimatePresence mode="wait">
+          <m.p
+            key={active.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.2 }}
+            className="mt-6 text-center text-paper-foreground/75"
+          >
+            <span className="font-medium text-paper-foreground">{active.name}</span> ·{" "}
+            {active.specialties}
+          </m.p>
+        </AnimatePresence>
 
         {/* Filtro por categoria */}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -80,7 +113,7 @@ export function Services() {
         </div>
 
         {/* Lista de serviços */}
-        <div className="mt-8">
+        <div id="lista-servicos" role="tabpanel" className="mt-8">
           {active.notice && (
             <p className="mb-5 rounded-lg border border-brand-deep/40 bg-brand-deep/10 px-4 py-2.5 text-sm text-brand-deep">
               {active.notice}
@@ -122,7 +155,7 @@ export function Services() {
                       href={BOOKING_URL}
                       size="sm"
                       variant="outline"
-                      className="border-brand-deep/50 text-brand-deep hover:border-brand-deep hover:text-brand-deep"
+                      className="border-brand-deep/50 bg-paper/60 text-brand-deep hover:border-brand-deep hover:text-brand-deep"
                       ariaLabel={`Agendar ${s.name} com ${active.name}`}
                     >
                       Agendar →

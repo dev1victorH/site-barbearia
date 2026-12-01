@@ -9,8 +9,7 @@ import { YearsSeal } from "./YearsSeal";
 import { DevSignature } from "./DevSignature";
 
 const links = [
-  { label: "Serviços", href: "#servicos" },
-  { label: "Barbeiros", href: "#barbeiros" },
+  { label: "Barbeiros e preços", href: "#servicos" },
   { label: "Galeria", href: "#galeria" },
   { label: "Nossa história", href: "/historia" },
   { label: "Como chegar", href: "#como-chegar" },

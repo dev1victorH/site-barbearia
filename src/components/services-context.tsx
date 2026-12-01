@@ -1,39 +1,23 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { CategoryId } from "@/data/services";
 import { professionals } from "@/data/services";
-import { scrollToId } from "@/lib/scroll-lock";
 
 interface ServicesState {
   proId: string;
   category: CategoryId | "todos";
-  openPro: (id: string) => void;
+  selectPro: (id: string) => void;
   setCategory: (c: CategoryId | "todos") => void;
 }
 
 const ServicesContext = createContext<ServicesState | null>(null);
 
+/** Barbeiro e categoria escolhidos na seção de serviços (a troca não rola a página). */
 export function ServicesProvider({ children }: { children: ReactNode }) {
   const [proId, setProId] = useState(professionals[0]!.id);
   const [category, setCategory] = useState<CategoryId | "todos">("todos");
 
-  const scrollToServices = () => {
-    scrollToId("servicos");
-  };
-
-  const openPro = (id: string) => {
-    setProId(id);
-    scrollToServices();
-  };
-
-  const setCategoryAndScroll = (c: CategoryId | "todos") => {
-    setCategory(c);
-    scrollToServices();
-  };
-
   return (
-    <ServicesContext.Provider
-      value={{ proId, category, openPro, setCategory: setCategoryAndScroll }}
-    >
+    <ServicesContext.Provider value={{ proId, category, selectPro: setProId, setCategory }}>
       {children}
     </ServicesContext.Provider>
   );
