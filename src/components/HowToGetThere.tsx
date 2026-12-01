@@ -9,7 +9,7 @@ import { ADDRESS, BOOKING_URL, MAPS_URL, WHATSAPP_URL } from "@/data/services";
  * Fim da página: o convite para agendar (agenda online e WhatsApp) junto com o como chegar.
  * Vídeo vertical gravado do portão da Galeria Central até a porta da
  * barbearia, endereço em uma linha e botão para abrir no Google Maps.
- * Horário e contato ficam só no rodapé, para não repetir.
+ * O horário fica só no rodapé; endereço e contato ficam só aqui, para não repetir.
  * O vídeo (≈1 MB) só começa a baixar quando a seção se aproxima da tela, toca mudo
  * em loop enquanto está visível e pausa fora dela. Com movimento reduzido não toca sozinho.
  */
@@ -75,11 +75,7 @@ export function HowToGetThere() {
   };
 
   return (
-    <section
-      id="como-chegar"
-      data-hide-mobile-bar
-      className="border-t border-border py-24 sm:py-32"
-    >
+    <section id="como-chegar" data-hide-mobile-bar className="pb-24 pt-10 sm:pb-32 sm:pt-14">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-20">
         <div className="md:order-2">
           <span className="label-caps block text-brand">Agenda online</span>

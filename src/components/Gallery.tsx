@@ -35,10 +35,7 @@ const tiles: Tile[] = [
     speed: 0.94,
   },
   {
-    photos: [
-      { src: g("08"), alt: "Corte com degradê e barba cheia alinhada, vista lateral" },
-      { src: g("09"), alt: "O mesmo corte com degradê e barba cheia, de perfil" },
-    ],
+    photos: [{ src: g("14"), alt: "Degradê baixo com franja reta, de perfil" }],
     cls: "md:col-span-4 md:col-start-8 md:mt-32 aspect-[4/5]",
     speed: 1.06,
   },
@@ -106,22 +103,17 @@ const tiles: Tile[] = [
     cls: "md:col-span-3 md:col-start-10 md:mt-4 aspect-[4/5]",
     speed: 1.05,
   },
-  {
-    photos: [{ src: g("12"), alt: "Degradê na nuca com topo mais longo, vista de trás" }],
-    cls: "md:col-span-4 md:col-start-2 md:mt-6 aspect-[4/5]",
-    speed: 0.97,
-  },
-  {
-    photos: [{ src: g("14"), alt: "Degradê baixo com franja reta, de perfil" }],
-    cls: "md:col-span-3 md:col-start-8 md:mt-24 aspect-[4/5]",
-    speed: 1.03,
-  },
 ];
 
 /** Lista plana usada pela foto ampliada (setas passam por todas, inclusive as de trás das pilhas). */
 const photos: Photo[] = tiles.flatMap((t) => t.photos);
 /** Índice, na lista plana, da primeira foto de cada bloco. */
 const firstIndex = tiles.map((_, i) => tiles.slice(0, i).reduce((n, t) => n + t.photos.length, 0));
+/** No celular as fotos de IA ficam de fora para a galeria ficar mais curta. */
+const isAiTile = (t: Tile) => t.photos.every((p) => p.ai);
+/** Posição de cada bloco entre os que aparecem no celular (para o desencontro das 2 colunas). */
+const mobileIndex = tiles.map((_, i) => tiles.slice(0, i).filter((t) => !isAiTile(t)).length);
+const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
 
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
@@ -137,7 +129,15 @@ export function Gallery() {
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback((d: 1 | -1) => {
     setDir(d);
-    setOpen((i) => (i === null ? i : (i + d + photos.length) % photos.length));
+    setOpen((i) => {
+      if (i === null) return i;
+      // no celular as setas pulam as fotos de IA, que não aparecem na colagem
+      const skipAi = isMobile();
+      let next = i;
+      do next = (next + d + photos.length) % photos.length;
+      while (skipAi && photos[next]!.ai && next !== i);
+      return next;
+    });
   }, []);
 
   // Com a foto aberta: Esc fecha, setas trocam e a página de trás não rola.
@@ -295,7 +295,7 @@ export function Gallery() {
   }, []);
 
   return (
-    <section id="galeria" ref={root} className="py-24 sm:py-32">
+    <section id="galeria" ref={root} className="pb-20 pt-4 sm:pb-24 sm:pt-6">
       <div className="mx-auto max-w-6xl px-6">
         <span className="label-caps block text-center text-brand">Nosso trabalho fala</span>
         {/* Título gigante: o contorno dourado vai sendo preenchido conforme a página rola */}
@@ -324,7 +324,7 @@ export function Gallery() {
               <div
                 key={t.photos[0]!.src}
                 data-speed={t.speed}
-                className={`${t.cls} ${i % 2 ? "max-md:mt-10" : ""} will-change-transform`}
+                className={`${t.cls} ${isAiTile(t) ? "max-md:hidden" : mobileIndex[i]! % 2 ? "max-md:mt-10" : ""} will-change-transform`}
               >
                 <m.button
                   data-reveal

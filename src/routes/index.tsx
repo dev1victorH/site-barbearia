@@ -13,7 +13,7 @@ import { HowToGetThere } from "@/components/HowToGetThere";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SiteHeader } from "@/components/SiteHeader";
 import { OffscreenPauser } from "@/components/OffscreenPauser";
-import { ToneZone } from "@/components/ToneZone";
+import { ToneFade } from "@/components/ToneFade";
 import { CustomCursor } from "@/components/CustomCursor";
 
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -91,22 +91,24 @@ function Index() {
           {/* os donos aparecem logo na primeira rolagem */}
           <StoryTeaser />
         </main>
-        {/* números, serviços e galeria: o fundo muda de cor junto com a rolagem, sem corte seco */}
-        <ToneZone>
-          <div data-tone="graphite">
-            <RealNumbers />
-          </div>
-          <div data-tone="light">
-            <Services />
-          </div>
-          <div data-tone="deep">
-            <Gallery />
-          </div>
-          <div data-tone="graphite">
-            <HowToGetThere />
-            <Footer />
-          </div>
-        </ToneZone>
+        {/* números, serviços e galeria: cada faixa tem a sua cor e entre elas entra um
+            degradê num espaço vazio, sem corte seco e sem texto sobre os tons do meio */}
+        <div data-tone="graphite">
+          <RealNumbers />
+        </div>
+        <ToneFade from="graphite" to="light" />
+        <div data-tone="light">
+          <Services />
+        </div>
+        <ToneFade from="light" to="deep" />
+        <div data-tone="deep">
+          <Gallery />
+        </div>
+        <ToneFade from="deep" to="graphite" className="h-[10svh]" />
+        <div data-tone="graphite">
+          <HowToGetThere />
+          <Footer />
+        </div>
         <WhatsAppFloat />
         <CustomCursor />
         <OffscreenPauser />
