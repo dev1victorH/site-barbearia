@@ -23,7 +23,7 @@ export function Services() {
   const visible = expanded ? filtered : filtered.slice(0, SHORT_LIST);
 
   return (
-    <section id="servicos" className="bg-paper py-20 text-paper-foreground sm:py-28">
+    <section id="servicos" className="py-20 text-foreground sm:py-28">
       <div className="mx-auto max-w-4xl px-6">
         <span className="label-caps block text-center text-brand-deep">
           Barbeiros, serviços e preços
@@ -53,7 +53,7 @@ export function Services() {
               >
                 <span
                   className={cn(
-                    "relative block aspect-[3/4] overflow-hidden rounded-lg ring-offset-2 ring-offset-paper transition-[box-shadow,opacity,filter] duration-300",
+                    "relative block aspect-[3/4] overflow-hidden rounded-lg ring-offset-2 ring-offset-background transition-[box-shadow,opacity,filter] duration-300",
                     selected
                       ? "ring-2 ring-brand-deep"
                       : "opacity-85 grayscale-[45%] group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0",
@@ -72,14 +72,12 @@ export function Services() {
                 <span
                   className={cn(
                     "mt-2 block font-display text-lg leading-tight sm:mt-3 sm:text-2xl",
-                    selected ? "text-brand-deep" : "text-paper-foreground",
+                    selected ? "text-brand-deep" : "text-foreground",
                   )}
                 >
                   {p.name}
                 </span>
-                <span className="mt-0.5 hidden text-xs text-paper-foreground/60 sm:block">
-                  {p.role}
-                </span>
+                <span className="mt-0.5 hidden text-xs text-foreground/60 sm:block">{p.role}</span>
               </button>
             );
           })}
@@ -93,9 +91,9 @@ export function Services() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6, transition: { duration: 0.12 } }}
             transition={{ duration: 0.2 }}
-            className="mt-6 text-center text-paper-foreground/75"
+            className="mt-6 text-center text-foreground/75"
           >
-            <span className="font-medium text-paper-foreground">{active.name}</span> ·{" "}
+            <span className="font-medium text-foreground">{active.name}</span> ·{" "}
             {active.specialties}
           </m.p>
         </AnimatePresence>
@@ -112,7 +110,7 @@ export function Services() {
                   "rounded-full border px-4 py-1.5 text-xs transition-colors",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-paper-foreground/20 text-paper-foreground/70 hover:border-brand-deep hover:text-brand-deep",
+                    : "border-foreground/20 text-foreground/70 hover:border-brand-deep hover:text-brand-deep",
                 )}
               >
                 {c.label}
@@ -138,7 +136,7 @@ export function Services() {
                 <m.li
                   key={s.name}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-paper-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-paper-foreground/5 sm:flex"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-foreground/5 sm:flex"
                 >
                   <span className="min-w-0">
                     {s.name}
@@ -150,7 +148,7 @@ export function Services() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden flex-1 border-b border-dotted border-paper-foreground/25 sm:block"
+                    className="hidden flex-1 border-b border-dotted border-foreground/25 sm:block"
                   />
                   {/* No celular o preço fica logo abaixo do nome e o botão sempre à direita */}
                   <span className="price-num col-start-1 row-start-2 shrink-0 whitespace-nowrap font-medium text-brand-deep">
@@ -162,7 +160,7 @@ export function Services() {
                       href={BOOKING_URL}
                       size="sm"
                       variant="outline"
-                      className="border-brand-deep/50 bg-paper/60 text-brand-deep hover:border-brand-deep hover:text-brand-deep"
+                      className="border-brand-deep/50 bg-background/60 text-brand-deep hover:border-brand-deep hover:text-brand-deep"
                       ariaLabel={`Agendar ${s.name} com ${active.name}`}
                     >
                       Agendar →
@@ -171,7 +169,7 @@ export function Services() {
                 </m.li>
               ))}
               {filtered.length === 0 && (
-                <li className="py-8 text-center text-sm text-paper-foreground/60">
+                <li className="py-8 text-center text-sm text-foreground/60">
                   {active.services.length === 0
                     ? `A lista de serviços de ${active.name} chega em breve. Enquanto isso, fale com a gente pelo WhatsApp.`
                     : `Nenhum serviço nesta categoria para ${active.name}.`}

@@ -166,7 +166,7 @@ export function RealNumbers() {
   return (
     <div
       ref={root}
-      className="relative overflow-hidden bg-background px-6 pb-24 pt-[22svh] sm:pb-36 sm:pt-[28svh]"
+      className="relative overflow-hidden px-6 pb-24 pt-[22svh] sm:pb-36 sm:pt-[28svh]"
     >
       {/* degradê do papel claro das faixas para o grafite, sem corte seco */}
       <div
