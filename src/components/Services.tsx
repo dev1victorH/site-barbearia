@@ -23,7 +23,7 @@ export function Services() {
   const visible = expanded ? filtered : filtered.slice(0, SHORT_LIST);
 
   return (
-    <section id="servicos" className="py-20 text-foreground sm:py-28">
+    <section id="servicos" className="pb-10 pt-4 text-foreground sm:pb-14 sm:pt-6">
       <div className="mx-auto max-w-4xl px-6">
         <span className="label-caps block text-center text-brand-deep">
           Barbeiros, serviços e preços

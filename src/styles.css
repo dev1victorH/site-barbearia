@@ -372,21 +372,21 @@
 @property --card { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
 @property --section { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
 
-.tone-zone {
+/* Faixas de cor da página (números, serviços, galeria, como chegar). Cada bloco
+   [data-tone] tem as próprias cores; entre dois tons diferentes entra um <ToneFade>. */
+[data-tone] {
   background-color: var(--background);
   color: var(--foreground);
-  transition: --background 0.6s ease, --foreground 0.6s ease, --muted-foreground 0.6s ease,
-    --border 0.6s ease, --card 0.6s ease, --section 0.6s ease;
 }
-.tone-zone[data-zone-tone="graphite"] {
+[data-tone="graphite"] {
   --background: #131417; --foreground: #f4f4f6; --muted-foreground: #9a9ca6;
   --border: rgb(201 164 92 / 0.22); --card: #1c1d21; --section: #1c1d21;
 }
-.tone-zone[data-zone-tone="light"] {
+[data-tone="light"] {
   --background: #efeff2; --foreground: #1b1c20; --muted-foreground: #5e606a;
   --border: rgb(122 92 34 / 0.26); --card: #e3e3e9; --section: #e3e3e9;
 }
-.tone-zone[data-zone-tone="deep"] {
+[data-tone="deep"] {
   --background: #0d0d0f; --foreground: #f4f4f6; --muted-foreground: #a3a5ad;
   --border: rgb(201 164 92 / 0.24); --card: #18181b; --section: #18181b;
 }
@@ -417,7 +417,7 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 
 /* Sobre fundo claro o contorno de foco usa o dourado escuro (contraste) */
 .bg-paper :focus-visible,
-.tone-zone[data-zone-tone="light"] :focus-visible {
+[data-tone="light"] :focus-visible {
   outline-color: var(--color-brand-deep);
 }
 

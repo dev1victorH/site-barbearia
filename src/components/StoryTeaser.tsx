@@ -60,7 +60,7 @@ export function StoryTeaser() {
           clipPath: "inset(0% 0 0 0)",
           duration: 1.2,
           ease: "power3.inOut",
-          scrollTrigger: { trigger: el, start: "top 92%", once: true },
+          scrollTrigger: { trigger: el, start: "top bottom", once: true },
         },
       );
       gsap.fromTo(
@@ -78,8 +78,8 @@ export function StoryTeaser() {
         duration: 0.8,
         ease: "power3.out",
         stagger: 0.1,
-        delay: 0.3,
-        scrollTrigger: { trigger: el, start: "top 85%", once: true },
+        delay: 0.15,
+        scrollTrigger: { trigger: el, start: "top 90%", once: true },
       });
     }, el);
     return () => ctx.revert();
@@ -90,9 +90,13 @@ export function StoryTeaser() {
       ref={root}
       id="quem-somos"
       style={LIGHT_TONE}
-      className="relative overflow-hidden bg-background text-foreground"
+      // A seção sobe por cima do fim do início (os últimos 12svh no celular e 24svh no
+      // computador, exatamente o trecho em que a tela vira creme, ver HeroScene): o topo
+      // dela é transparente e a foto já vai entrando enquanto o creme termina, em vez de
+      // passar uma tela inteira vazia.
+      className="relative z-[45] -mt-[12svh] overflow-hidden bg-[linear-gradient(to_bottom,transparent,var(--background)_12svh)] text-foreground md:-mt-[24svh] md:bg-[linear-gradient(to_bottom,transparent,var(--background)_24svh)]"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-10 pb-16 md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:pt-12 md:pb-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-10 md:items-start pb-16 md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:pt-12 md:pb-24">
         <div className="relative mx-auto w-[min(70vw,400px)]">
           <Link
             to="/historia"

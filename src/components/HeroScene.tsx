@@ -195,7 +195,8 @@ export function HeroScene() {
           { opacity: 0.6, yPercent: -25, duration: 0.26 },
           0.76,
         )
-        .to(paper.current, { opacity: 1, duration: 0.18 }, 0.86);
+        // creme no último ~23% da rolagem; a seção dos donos sobe por cima desse trecho
+        .to(paper.current, { opacity: 1, duration: 0.24 }, 0.8);
     }, rootEl);
 
     return () => {
