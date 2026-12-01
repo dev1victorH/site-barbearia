@@ -18,6 +18,12 @@ interface RevealLinesProps {
   onMount?: boolean;
   start?: string;
   delay?: number;
+  /**
+   * Não esconde o texto com opacidade (só máscara + desfoque). Use no título principal:
+   * o navegador conta o maior conteúdo da tela (LCP) assim que ele é pintado, e texto com
+   * opacidade 0 não conta, o que atrasava a nota de desempenho.
+   */
+  keepVisible?: boolean;
 }
 
 /**
@@ -32,6 +38,7 @@ export function RevealLines({
   onMount = false,
   start = "top 85%",
   delay = 0,
+  keepVisible = false,
 }: RevealLinesProps) {
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -55,7 +62,7 @@ export function RevealLines({
       // camada é liberada (dezenas de títulos com camada fixa pesavam na memória).
       gsap.set(items, {
         yPercent: 112,
-        opacity: 0,
+        opacity: keepVisible ? 1 : 0,
         filter: "blur(8px)",
         willChange: "transform, opacity, filter",
       });
@@ -102,7 +109,7 @@ export function RevealLines({
     }, el);
 
     return () => ctx.revert();
-  }, [lines.join("|"), onMount, start, delay]);
+  }, [lines.join("|"), onMount, start, delay, keepVisible]);
 
   const Tag = as;
 
