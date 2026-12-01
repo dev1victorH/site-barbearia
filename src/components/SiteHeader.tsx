@@ -5,8 +5,7 @@ import { BOOKING_URL } from "@/data/services";
 import { openExternal } from "@/lib/open-external";
 
 const links = [
-  { label: "Barbeiros", href: "#barbeiros" },
-  { label: "Serviços", href: "#servicos" },
+  { label: "Barbeiros e preços", href: "#servicos" },
   { label: "Galeria", href: "#galeria" },
   { label: "Nossa história", href: "/historia" },
   { label: "Como chegar", href: "#como-chegar" },
