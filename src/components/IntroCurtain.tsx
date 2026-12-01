@@ -9,6 +9,9 @@ import { markIntroPlayed, shouldPlayIntro } from "@/lib/intro";
  * girando presas ao pivô e a cortina sobe, deixando o hero aparecer.
  * O scroll fica travado só durante esse tempo, e existe um botão "Pular".
  */
+/** Mesmo tempo do failsafe em styles.css (.intro-on .intro-curtain). */
+const INTRO_DEADLINE_MS = 2500;
+
 export function IntroCurtain() {
   const curtain = useRef<HTMLDivElement>(null);
   const skip = useRef<HTMLButtonElement>(null);
@@ -16,10 +19,14 @@ export function IntroCurtain() {
   useEffect(() => {
     const node = curtain.current;
     if (!node) return;
-    if (!shouldPlayIntro()) {
+    // Se o JavaScript chegou tarde (celular lento, internet ruim), o failsafe do CSS já
+    // escondeu a cortina; tocar a abertura agora cobriria uma página que a pessoa já vê.
+    const late = performance.now() > INTRO_DEADLINE_MS;
+    if (!shouldPlayIntro() || late) {
+      if (late) markIntroPlayed();
       // A classe intro-on (posta no <head> na primeira carga) continua no <html> durante a
       // navegação sem recarregar. Sem tirá-la, ao voltar da história para o início a
-      // cortina remontava visível e travava a tela até o failsafe de 8s.
+      // cortina remontava visível e travava a tela até o failsafe.
       document.documentElement.classList.remove("intro-on");
       return;
     }

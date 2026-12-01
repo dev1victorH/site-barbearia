@@ -297,10 +297,11 @@
 }
 
 /* Cortina de entrada: com a classe intro-on (script no <head>) ela já aparece na
-   primeira pintura. Se o JavaScript falhar, some sozinha depois de 8s. */
+   primeira pintura. A abertura dura no máximo 1,45s; se o JavaScript falhar ou
+   demorar, a cortina some sozinha em 2,5s (INTRO_DEADLINE_MS em IntroCurtain.tsx). */
 .intro-on .intro-curtain {
   display: flex;
-  animation: intro-failsafe 0s linear 8s forwards;
+  animation: intro-failsafe 0s linear 2.5s forwards;
 }
 @keyframes intro-failsafe {
   to { visibility: hidden; }
