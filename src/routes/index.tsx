@@ -90,9 +90,12 @@ function Index() {
           <HeroScene />
           {/* os donos aparecem logo na primeira rolagem */}
           <StoryTeaser />
-          <RealNumbers />
         </main>
+        {/* números, serviços e galeria: o fundo muda de cor junto com a rolagem, sem corte seco */}
         <ToneZone>
+          <div data-tone="graphite">
+            <RealNumbers />
+          </div>
           <div data-tone="light">
             <Services />
           </div>
