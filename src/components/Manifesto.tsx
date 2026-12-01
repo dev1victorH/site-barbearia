@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const TEXT =
-  "Há 26 anos, Paulo e Sonely recebem cada cliente como se fosse da família. Aqui, cada corte é feito com precisão, cuidado e respeito pelo seu estilo, no seu horário, sem pressa e sem espera. Não é só aparência. É como você se sente quando sai pela porta.";
+  "Aqui, cada cliente é recebido como se fosse da família. Cada corte é feito com precisão, cuidado e respeito pelo seu estilo, no seu horário, sem pressa e sem espera. Não é só aparência. É como você se sente quando sai pela porta.";
 
 /** Cena 4 · o manifesto acende palavra por palavra conforme a rolagem. */
 export function Manifesto() {
