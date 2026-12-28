@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Só fatos confirmados pela barbearia. Não acrescentar número sem confirmação.
- * `value` é o que gira no contador (só os algarismos giram; ponto fica parado);
+ * `value` é o que gira no contador (só os algarismos giram; um ponto ficaria parado);
  * `prefix`/`suffix` saem menores, em dourado; `spoken` é o que o leitor de tela lê.
  */
 type RealNumber = {
@@ -27,11 +27,11 @@ const numbers: RealNumber[] = [
     text: "Duas décadas e meia de técnica apurada, corte a corte. Experiência que aparece no acabamento.",
   },
   {
-    value: "1.200",
+    value: "700",
     prefix: "+",
-    spoken: "Mais de 1.200",
+    spoken: "Mais de 700",
     label: "clientes por mês",
-    text: "Mais de mil e duzentas pessoas na cadeira todo mês, muitas voltando porque sabem o que vão encontrar.",
+    text: "Mais de setecentas pessoas na cadeira todo mês, muitas voltando porque sabem o que vão encontrar.",
   },
   {
     value: "100",
@@ -224,7 +224,7 @@ export function RealNumbers() {
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              {/* tamanho pensado para "+1.200" caber na coluna; os três números usam o mesmo */}
+              {/* tamanho pensado para "+100 mil" caber na coluna; os três números usam o mesmo */}
               <span
                 aria-hidden
                 className="mt-3 flex items-start whitespace-nowrap font-display text-[26vw] leading-[1] text-brand [font-variant-numeric:lining-nums_tabular-nums] transition-transform duration-500 ease-out sm:text-[8.5vw] md:group-hover:-translate-y-1 lg:text-[7.5rem]"
