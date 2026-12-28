@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ADDRESS, MAPS_URL, OPENING_HOURS } from "@/data/services";
-import { ServicesProvider } from "@/components/services-context";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { IntroCurtain } from "@/components/IntroCurtain";
 import { HeroScene } from "@/components/HeroScene";
@@ -72,42 +71,40 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <ServicesProvider>
-      <div className="relative min-h-screen overflow-x-clip">
-        <SmoothScroll />
-        <IntroCurtain />
-        <SiteHeader />
-        <MobileMenu />
-        {/* Grão de filme sutil sobre o site inteiro */}
-        <div aria-hidden="true" className="film-grain" />
+    <div className="relative min-h-screen overflow-x-clip">
+      <SmoothScroll />
+      <IntroCurtain />
+      <SiteHeader />
+      <MobileMenu />
+      {/* Grão de filme sutil sobre o site inteiro */}
+      <div aria-hidden="true" className="film-grain" />
 
-        <main>
-          <HeroScene />
-          {/* os donos aparecem logo na primeira rolagem */}
-          <StoryTeaser />
-        </main>
-        {/* números, serviços e galeria: cada faixa tem a sua cor e entre elas entra um
+      <main>
+        <HeroScene />
+        {/* os donos aparecem logo na primeira rolagem */}
+        <StoryTeaser />
+      </main>
+      {/* números, serviços e galeria: cada faixa tem a sua cor e entre elas entra um
             degradê num espaço vazio, sem corte seco e sem texto sobre os tons do meio */}
-        <div data-tone="graphite">
-          <RealNumbers />
-        </div>
-        <ToneFade from="graphite" to="light" />
-        <div data-tone="light">
-          <Services />
-        </div>
-        <ToneFade from="light" to="deep" />
-        <div data-tone="deep">
-          <Gallery />
-        </div>
-        <ToneFade from="deep" to="graphite" className="h-[10svh]" />
-        <div data-tone="graphite">
-          <HowToGetThere />
-          <Footer />
-        </div>
-        <WhatsAppFloat />
-        <CustomCursor />
-        <OffscreenPauser />
+      <div data-tone="graphite">
+        <RealNumbers />
       </div>
-    </ServicesProvider>
+      <ToneFade from="graphite" to="light" />
+      <div data-tone="light">
+        <Services />
+      </div>
+      <ToneFade from="light" to="deep" />
+      <div data-tone="deep">
+        <Gallery />
+      </div>
+      <ToneFade from="deep" to="graphite" className="h-[10svh]" />
+      <div data-tone="graphite">
+        <HowToGetThere />
+        <Footer />
+      </div>
+      <WhatsAppFloat />
+      <CustomCursor />
+      <OffscreenPauser />
+    </div>
   );
 }

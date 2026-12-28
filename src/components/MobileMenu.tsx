@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Calendar, Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/data/nav";
 import { BOOKING_URL } from "@/data/services";
-import { openExternal } from "@/lib/open-external";
+import { ExternalLink } from "@/components/ExternalLink";
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 
 /**
@@ -75,15 +75,12 @@ export function MobileMenu() {
               ))}
             </ul>
           </nav>
-          <a
+          <ExternalLink
             href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => openExternal(e, BOOKING_URL)}
             className="flex h-14 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary font-medium tracking-wide text-primary-foreground active:scale-[0.98]"
           >
             <Calendar className="h-5 w-5" /> Agendar horário
-          </a>
+          </ExternalLink>
         </div>
       </dialog>
     </div>

@@ -1,11 +1,9 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 interface RevealLinesProps {
   /** Cada item é uma linha do título. */
@@ -16,7 +14,6 @@ interface RevealLinesProps {
   mutedFrom?: number;
   /** Revela na montagem (hero/entrada) em vez de esperar a rolagem. */
   onMount?: boolean;
-  start?: string;
   delay?: number;
   /**
    * Não esconde o texto com opacidade (só máscara + desfoque). Use no título principal:
@@ -36,13 +33,12 @@ export function RevealLines({
   className,
   mutedFrom,
   onMount = false,
-  start = "top 85%",
   delay = 0,
   keepVisible = false,
 }: RevealLinesProps) {
   const ref = useRef<HTMLHeadingElement>(null);
 
-  useIsoLayoutEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
 
@@ -74,9 +70,8 @@ export function RevealLines({
         willChange: "transform, opacity, filter",
       });
 
-      const config = {
+      const enter = {
         yPercent: 0,
-        opacity: 1,
         filter: "blur(0px)",
         duration: 0.9,
         ease: "power3.out",
@@ -84,32 +79,14 @@ export function RevealLines({
         delay,
         clearProps: "filter,willChange",
       };
-      const ghostConfig = {
-        yPercent: 0,
-        y: 12,
-        opacity: 0,
-        filter: "blur(0px)",
-        duration: 0.9,
-        ease: "power3.out",
-        stagger: 0.08,
-        delay,
-        clearProps: "filter,willChange",
-      };
-
-      if (onMount) {
-        gsap.to(items, config);
-        gsap.to(ghosts, ghostConfig);
-      } else {
-        gsap.to(items, { ...config, scrollTrigger: { trigger: el, start, once: true } });
-        gsap.to(ghosts, {
-          ...ghostConfig,
-          scrollTrigger: { trigger: el, start, once: true },
-        });
-      }
+      const trigger = () =>
+        onMount ? {} : { scrollTrigger: { trigger: el, start: "top 85%", once: true } };
+      gsap.to(items, { ...enter, opacity: 1, ...trigger() });
+      gsap.to(ghosts, { ...enter, opacity: 0, ...trigger() });
     }, el);
 
     return () => ctx.revert();
-  }, [lines.join("|"), onMount, start, delay, keepVisible]);
+  }, [lines.join("|"), onMount, delay, keepVisible]);
 
   const Tag = as;
 

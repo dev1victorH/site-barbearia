@@ -3,7 +3,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { Calendar } from "lucide-react";
 import { NAV_LINKS } from "@/data/nav";
 import { BOOKING_URL } from "@/data/services";
-import { openExternal } from "@/lib/open-external";
+import { ExternalLink } from "@/components/ExternalLink";
 
 /**
  * Menu do computador: aparece depois que o hero sai da tela e fica no topo,
@@ -56,15 +56,12 @@ export function SiteHeader() {
                   <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100" />
                 </a>
               ))}
-              <a
+              <ExternalLink
                 href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => openExternal(e, BOOKING_URL)}
                 className="btn-shine inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium tracking-wide text-primary-foreground hover:bg-brand-soft"
               >
                 <Calendar className="h-4 w-4" /> Agendar horário
-              </a>
+              </ExternalLink>
             </nav>
           </div>
         </m.header>

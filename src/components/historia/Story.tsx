@@ -1,18 +1,16 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, Instagram } from "lucide-react";
 import { FOUNDERS, INSTAGRAM_HANDLE, INSTAGRAM_URL, STORY_INTRO, chapters } from "@/data/historia";
 import { BOOKING_URL } from "@/data/services";
-import { openExternal } from "@/lib/open-external";
+import { ExternalLink } from "@/components/ExternalLink";
 import { lockScroll, unlockScroll } from "@/lib/scroll-lock";
 import { LineDrawing } from "./LineDrawing";
 import { DevSignature } from "../DevSignature";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /**
  * Página "Nossa história".
@@ -25,7 +23,7 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 export function Story() {
   const root = useRef<HTMLDivElement>(null);
 
-  useIsoLayoutEffect(() => {
+  useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -319,36 +317,27 @@ export function Story() {
         <p data-up className="label-caps text-brand">
           Acompanhe o dia a dia
         </p>
-        <a
+        <ExternalLink
           data-up
           href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => openExternal(e, INSTAGRAM_URL)}
           className="group mt-6 inline-block font-display text-[8.5vw] leading-tight transition-colors hover:text-brand-soft md:text-6xl"
         >
           @{INSTAGRAM_HANDLE}
           <span className="mx-auto mt-2 block h-px w-0 bg-brand transition-all duration-500 group-hover:w-full" />
-        </a>
+        </ExternalLink>
         <div data-up className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
+          <ExternalLink
             href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => openExternal(e, INSTAGRAM_URL)}
             className="btn-shine inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground hover:bg-brand-soft"
           >
             <Instagram className="h-5 w-5" /> Seguir no Instagram
-          </a>
-          <a
+          </ExternalLink>
+          <ExternalLink
             href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => openExternal(e, BOOKING_URL)}
             className="inline-flex items-center gap-2 rounded-lg border border-brand/60 px-6 py-3 font-medium text-brand-soft hover:border-brand-soft"
           >
             <Calendar className="h-5 w-5" /> Agendar horário
-          </a>
+          </ExternalLink>
         </div>
         <Link
           to="/"

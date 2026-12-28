@@ -3,6 +3,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { Calendar } from "lucide-react";
 import { BOOKING_URL, WHATSAPP_URL } from "@/data/services";
 import { openExternal } from "@/lib/open-external";
+import { ExternalLink } from "./ExternalLink";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 /**
@@ -61,25 +62,19 @@ export function WhatsAppFloat() {
             transition={{ type: "spring", stiffness: 380, damping: 36 }}
           >
             <div className="flex items-center gap-3">
-              <a
+              <ExternalLink
                 href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => openExternal(e, BOOKING_URL)}
                 className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium tracking-wide text-primary-foreground active:scale-[0.98]"
               >
                 <Calendar className="h-4.5 w-4.5" /> Agendar horário
-              </a>
-              <a
+              </ExternalLink>
+              <ExternalLink
                 href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => openExternal(e, WHATSAPP_URL)}
                 aria-label="Falar no WhatsApp"
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-brand/60 text-brand-soft active:scale-[0.96]"
               >
                 <WhatsAppIcon className="h-5.5 w-5.5" />
-              </a>
+              </ExternalLink>
             </div>
           </m.div>
         )}

@@ -1,13 +1,12 @@
 type SmoothInstance = {
   stop: () => void;
   start: () => void;
-  scrollTo: (target: string | HTMLElement, options?: Record<string, unknown>) => void;
 } | null;
 
 let smooth: SmoothInstance = null;
 let locked = false;
 
-/** Registra o Lenis para que a cortina de entrada trave a rolagem e os links internos rolem suave. */
+/** Registra o Lenis para que cortina, menu e foto ampliada travem a rolagem. */
 export function registerSmoothScroll(instance: SmoothInstance) {
   smooth = instance;
 }

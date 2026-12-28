@@ -1,19 +1,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
-@import "tw-animate-css";
 
 /* Fontes servidas pelo próprio site (antes vinham do Google Fonts, que bloqueava a
-   primeira pintura com duas conexões extras). Só latin e latin-ext: português. */
-/* Cormorant Garamond latin-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/cormorant-garamond-italic-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Cormorant Garamond latin */
+   primeira pintura com duas conexões extras). Só latin, que cobre o português; as
+   normais são variáveis, então um arquivo atende todos os pesos. */
 @font-face {
   font-family: 'Cormorant Garamond';
   font-style: italic;
@@ -22,98 +12,22 @@
   src: url(/fonts/cormorant-garamond-italic-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Cormorant Garamond latin-ext */
 @font-face {
   font-family: 'Cormorant Garamond';
   font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/cormorant-garamond-normal-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Cormorant Garamond latin */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 500;
+  font-weight: 500 600;
   font-display: swap;
   src: url(/fonts/cormorant-garamond-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Cormorant Garamond latin-ext */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/cormorant-garamond-normal-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Cormorant Garamond latin */
-@font-face {
-  font-family: 'Cormorant Garamond';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/cormorant-garamond-normal-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Inter latin-ext */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/inter-normal-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Inter latin */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
+  font-weight: 400 600;
   font-display: swap;
   src: url(/fonts/inter-normal-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Inter latin-ext */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/inter-normal-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Inter latin */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/inter-normal-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Inter latin-ext */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/inter-normal-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Inter latin */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/inter-normal-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -123,30 +37,14 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
   --color-brand: var(--brand);
   --color-brand-soft: var(--brand-soft);
   --color-brand-deep: var(--brand-deep);
-  --color-sky: var(--sky);
   --color-paper: var(--paper);
-  --color-paper-foreground: var(--paper-foreground);
-  --color-cool-gray: var(--cool-gray);
   --color-section: var(--section);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -158,30 +56,14 @@
   --background: #131417; /* grafite */
   --section: #1c1d21; /* grafite claro */
   --foreground: #f4f4f6; /* branco suave */
-  --card: #1c1d21;
-  --card-foreground: #f4f4f6;
-  --popover: #1c1d21;
-  --popover-foreground: #f4f4f6;
   --primary: #c9a45c; /* dourado champanhe, contraste alto sobre o grafite */
   --primary-foreground: #131417;
-  --secondary: #26282d;
-  --secondary-foreground: #f4f4f6;
-  --muted: #26282d;
   --muted-foreground: #9a9ca6; /* cinza frio */
-  --accent: #c9a45c;
-  --accent-foreground: #131417;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: #f4f4f6;
   --border: rgb(201 164 92 / 0.22);
-  --input: rgb(201 164 92 / 0.3);
-  --ring: #c9a45c;
   --brand: #c9a45c;
   --brand-soft: #e3c98f;
   --brand-deep: #7a5c22; /* dourado escuro, para texto sobre fundo claro (contraste 5,4:1) */
-  --sky: #a7abb2; /* prata da logo (substitui o azul) */
   --paper: #efeff2; /* cinza muito claro */
-  --paper-foreground: #1b1c20;
-  --cool-gray: #9a9ca6;
 }
 
 @layer base {
@@ -229,11 +111,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Forma de marca: paralelogramo inclinado (corte de navalha) */
-@utility blade-clip {
-  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
-}
-
 @keyframes shine-sweep {
   0% { transform: translateX(-260%) skewX(-20deg); }
   100% { transform: translateX(360%) skewX(-20deg); }
@@ -242,10 +119,6 @@
 @keyframes fade-slide-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@utility animate-fade-slide-up {
-  animation: fade-slide-up 0.5s ease-out both;
 }
 
 /* Botão com brilho deslizante no hover */
@@ -349,28 +222,11 @@
 @keyframes scissor-cut { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(-1deg); } }
 .scissor-half { animation: scissor-cut 2.8s ease-in-out infinite; }
 
-/* Duotone grafite → bronze suave para unificar as fotos reais da equipe */
-.duotone {
-  background-image: linear-gradient(to top, #131417, #b89a6a);
-}
-.duotone > img {
-  mix-blend-mode: luminosity;
-  opacity: 0.94;
-  filter: brightness(0.72) contrast(1.08);
-}
-
-/* Retratos: as bordas do recorte se dissolvem no fundo da seção */
-.portrait-fade {
-  -webkit-mask-image: radial-gradient(74% 70% at 50% 46%, #000 18%, transparent 82%);
-  mask-image: radial-gradient(74% 70% at 50% 46%, #000 18%, transparent 82%);
-}
-
 /* ===== Fundo que muda de cor por seção ===== */
 @property --background { syntax: "<color>"; inherits: true; initial-value: #131417; }
 @property --foreground { syntax: "<color>"; inherits: true; initial-value: #f4f4f6; }
 @property --muted-foreground { syntax: "<color>"; inherits: true; initial-value: #9a9ca6; }
 @property --border { syntax: "<color>"; inherits: true; initial-value: rgb(201 164 92 / 0.22); }
-@property --card { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
 @property --section { syntax: "<color>"; inherits: true; initial-value: #1c1d21; }
 
 /* Faixas de cor da página (números, serviços, galeria, como chegar). Cada bloco
@@ -381,15 +237,15 @@
 }
 [data-tone="graphite"] {
   --background: #131417; --foreground: #f4f4f6; --muted-foreground: #9a9ca6;
-  --border: rgb(201 164 92 / 0.22); --card: #1c1d21; --section: #1c1d21;
+  --border: rgb(201 164 92 / 0.22); --section: #1c1d21;
 }
 [data-tone="light"] {
   --background: #efeff2; --foreground: #1b1c20; --muted-foreground: #5e606a;
-  --border: rgb(122 92 34 / 0.26); --card: #e3e3e9; --section: #e3e3e9;
+  --border: rgb(122 92 34 / 0.26); --section: #e3e3e9;
 }
 [data-tone="deep"] {
   --background: #0d0d0f; --foreground: #f4f4f6; --muted-foreground: #a3a5ad;
-  --border: rgb(201 164 92 / 0.24); --card: #18181b; --section: #18181b;
+  --border: rgb(201 164 92 / 0.24); --section: #18181b;
 }
 
 /* Logo em 3D girando devagar de lado (eixo vertical), como uma moeda */
@@ -469,9 +325,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 .seal-spin {
   animation: seal-spin 24s linear infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .seal-spin { animation: none; }
-}
 
 /* Página "Nossa história": folhas da cortina de entrada (grafite com veio sutil). */
 .curtain-panel {
@@ -480,8 +333,9 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     linear-gradient(90deg, #0d0d0f, #17181c 50%, #0d0d0f);
 }
 
-/* "Nossa história" no menu do topo: texto dourado com um brilho que passa de tempos em tempos. */
-.gold-shimmer {
+/* "Nossa história" no menu do topo: texto dourado com um brilho que passa de tempos em tempos.
+   Na frase dos números só do tablet para cima (md:), para o celular não repintar sem parar. */
+@utility gold-shimmer {
   background: linear-gradient(
     100deg,
     var(--brand) 0%,
@@ -505,30 +359,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     background-position: 0% 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .gold-shimmer {
-    animation: none;
-  }
-}
-
-/* Mesmo brilho dourado, só no computador (no celular a palavra fica dourada lisa, sem repintura contínua). */
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .gold-shimmer-md {
-    background: linear-gradient(
-      100deg,
-      var(--brand) 0%,
-      var(--brand) 40%,
-      #fbefcf 50%,
-      var(--brand) 60%,
-      var(--brand) 100%
-    );
-    background-size: 250% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: gold-shimmer 4.5s ease-in-out infinite;
-  }
-}
 
 /* Assinatura do desenvolvedor (DevSignature): cursor piscando. */
 .dev-sign-caret {
@@ -537,11 +367,6 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 @keyframes dev-caret {
   50% {
     opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .dev-sign-caret {
-    animation: none;
   }
 }
 
