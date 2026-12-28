@@ -17,7 +17,7 @@ type Tone = keyof typeof BG;
 export function ToneFade({
   from,
   to,
-  className = "h-[18svh] sm:h-[24svh]",
+  className = "h-[11svh] sm:h-[24svh]",
 }: {
   from: Tone;
   to: Tone;

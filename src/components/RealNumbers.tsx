@@ -166,12 +166,12 @@ export function RealNumbers() {
   return (
     <div
       ref={root}
-      className="relative overflow-hidden px-6 pb-10 pt-[22svh] sm:pb-14 sm:pt-[28svh]"
+      className="relative overflow-hidden px-6 pb-4 pt-[15svh] sm:pb-14 sm:pt-[28svh]"
     >
       {/* degradê do papel claro das faixas para o grafite, sem corte seco */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[26svh] bg-gradient-to-b from-paper via-paper/45 to-transparent sm:h-[32svh]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[14svh] bg-gradient-to-b from-paper via-paper/45 to-transparent sm:h-[32svh]"
       />
       <div className="mx-auto max-w-6xl">
         <RevealLines
@@ -182,7 +182,7 @@ export function RealNumbers() {
         <p
           data-statement
           data-pause-offscreen
-          className="mt-6 max-w-5xl font-display text-[2.6rem] leading-[1.08] text-foreground sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+          className="mt-6 max-w-5xl font-display text-[2.1rem] leading-[1.08] text-foreground sm:text-6xl md:text-7xl lg:text-[5.5rem]"
         >
           {statement.map(({ word, key }, i) => (
             <span key={i}>
@@ -200,11 +200,11 @@ export function RealNumbers() {
           ))}
         </p>
 
-        <div data-kicker className="mt-16 flex items-center gap-5 sm:mt-24">
+        <div data-kicker className="mt-9 flex items-center gap-5 sm:mt-24">
           <span
             data-kicker-line
             aria-hidden
-            className="block h-px w-16 origin-left bg-brand sm:w-24"
+            className="block h-px w-8 origin-left bg-brand sm:w-24"
           />
           <span data-kicker-text className="label-caps text-brand-soft">
             Os números não mentem
@@ -213,21 +213,23 @@ export function RealNumbers() {
 
         <ul
           data-numbers
-          className="mt-10 grid grid-cols-1 gap-14 sm:mt-14 sm:grid-cols-3 sm:gap-10"
+          // celular: os três lado a lado (colunas proporcionais ao tamanho de cada número), só com
+          // o rótulo; o texto de apoio entra do tablet para cima
+          className="mt-6 grid grid-cols-[0.75fr_1.05fr_1.3fr] gap-3.5 sm:mt-14 sm:grid-cols-3 sm:gap-10"
         >
           {numbers.map((n, i) => (
             <li key={n.label} data-number className="group relative">
               <span
                 data-number-fade
                 aria-hidden
-                className="label-caps block text-muted-foreground/70"
+                className="label-caps hidden text-muted-foreground/70 sm:block"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               {/* tamanho pensado para "+100 mil" caber na coluna; os três números usam o mesmo */}
               <span
                 aria-hidden
-                className="mt-3 flex items-start whitespace-nowrap font-display text-[26vw] leading-[1] text-brand [font-variant-numeric:lining-nums_tabular-nums] transition-transform duration-500 ease-out sm:text-[8.5vw] md:group-hover:-translate-y-1 lg:text-[7.5rem]"
+                className="flex items-start whitespace-nowrap font-display text-[min(12.5vw,3.4rem)] leading-[1] text-brand [font-variant-numeric:lining-nums_tabular-nums] transition-transform duration-500 ease-out sm:mt-3 sm:text-[8.5vw] md:group-hover:-translate-y-1 lg:text-[7.5rem]"
               >
                 {n.prefix && (
                   <span
@@ -250,13 +252,19 @@ export function RealNumbers() {
               <span
                 data-number-rule
                 aria-hidden
-                className="mt-5 block h-px w-full origin-left bg-gradient-to-r from-brand via-brand/50 to-transparent"
+                className="mt-2 block h-px w-full origin-left bg-gradient-to-r from-brand via-brand/50 to-transparent sm:mt-5"
               />
-              <p data-number-fade className="label-caps mt-5 text-foreground">
+              <p
+                data-number-fade
+                className="mt-2 text-xs leading-[1.3] text-foreground sm:label-caps sm:leading-normal sm:mt-5"
+              >
                 <span className="sr-only">{n.spoken} </span>
                 {n.label}
               </p>
-              <p data-number-fade className="mt-3 max-w-xs leading-relaxed text-muted-foreground">
+              <p
+                data-number-fade
+                className="mt-3 hidden max-w-xs leading-relaxed text-muted-foreground sm:block"
+              >
                 {n.text}
               </p>
             </li>

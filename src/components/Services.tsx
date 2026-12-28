@@ -13,8 +13,9 @@ import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { RevealLines } from "./RevealLines";
 
-/** Quantos serviços aparecem antes do "Ver todos". */
+/** Quantos serviços aparecem antes do "Ver todos" (no celular a lista é mais curta). */
 const SHORT_LIST = 6;
+const SHORT_LIST_MOBILE = 4;
 
 export function Services() {
   const { proId, category, selectPro, setCategory } = useServices();
@@ -109,8 +110,8 @@ export function Services() {
           </m.p>
         </AnimatePresence>
 
-        {/* Filtro por categoria */}
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        {/* Filtro por categoria: no celular, uma linha só que desliza para o lado */}
+        <div className="-mx-6 mt-5 flex gap-2 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
           {filters.map((c) => {
             const selected = c.id === category;
             return (
@@ -118,7 +119,7 @@ export function Services() {
                 key={c.id}
                 onClick={() => setCategory(c.id)}
                 className={cn(
-                  "rounded-full border px-4 py-1.5 text-xs transition-colors",
+                  "shrink-0 rounded-full border px-4 py-2.5 text-xs sm:py-1.5 transition-colors",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-foreground/20 text-foreground/70 hover:border-brand-deep hover:text-brand-deep",
@@ -131,7 +132,7 @@ export function Services() {
         </div>
 
         {/* Lista de serviços */}
-        <div id="lista-servicos" role="tabpanel" className="mt-8">
+        <div id="lista-servicos" role="tabpanel" className="mt-5 sm:mt-8">
           <p className="mb-5 rounded-lg border border-brand-deep/40 bg-brand-deep/10 px-4 py-2.5 text-sm text-brand-deep">
             {CARD_FEE_NOTICE}
           </p>
@@ -143,11 +144,14 @@ export function Services() {
               exit={{ opacity: 0, transition: { duration: 0.15 } }}
               variants={{ show: { transition: { staggerChildren: 0.03 } } }}
             >
-              {visible.map((s) => (
+              {visible.map((s, i) => (
                 <m.li
                   key={s.name}
                   variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-foreground/5 sm:flex"
+                  className={cn(
+                    "group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-lg border-b border-foreground/10 px-2 py-3 transition-colors last:border-0 hover:bg-foreground/5 sm:flex",
+                    !expanded && i >= SHORT_LIST_MOBILE && "max-sm:hidden",
+                  )}
                 >
                   <span className="min-w-0">
                     {s.name}
@@ -161,8 +165,9 @@ export function Services() {
                     aria-hidden="true"
                     className="hidden flex-1 border-b border-dotted border-foreground/25 sm:block"
                   />
-                  {/* No celular o preço fica logo abaixo do nome e o botão sempre à direita */}
-                  <span className="price-num col-start-1 row-start-2 shrink-0 whitespace-nowrap font-medium text-brand-deep">
+                  {/* No celular o preço fica logo abaixo do nome e só o WhatsApp à direita: a barra fixa
+                      já tem o "Agendar", e os dois juntos cobriam o preço em telas de 320px */}
+                  <span className="price-num col-start-1 row-start-2 font-medium sm:shrink-0 sm:whitespace-nowrap text-brand-deep">
                     {s.price}
                   </span>
                   {/* Com mouse o botão aparece no hover ou no foco do teclado; no toque fica sempre visível */}
@@ -171,7 +176,7 @@ export function Services() {
                       href={BOOKING_URL}
                       size="sm"
                       variant="outline"
-                      className="border-brand-deep/50 bg-background/60 text-brand-deep hover:border-brand-deep hover:text-brand-deep"
+                      className="border-brand-deep/50 bg-background/60 text-brand-deep max-sm:hidden hover:border-brand-deep hover:text-brand-deep"
                       ariaLabel={`Agendar ${s.name} com ${active.name}`}
                     >
                       Agendar →
@@ -180,7 +185,7 @@ export function Services() {
                       href={whatsappServiceUrl(s.name, active.name)}
                       size="sm"
                       variant="outline"
-                      className="h-10 w-10 border-brand-deep/50 bg-background/60 px-0 text-brand-deep hover:border-brand-deep hover:text-brand-deep sm:h-[30px] sm:w-[30px]"
+                      className="h-11 w-11 border-brand-deep/50 bg-background/60 px-0 text-brand-deep hover:border-brand-deep hover:text-brand-deep sm:h-[30px] sm:w-[30px]"
                       ariaLabel={`Pedir ${s.name} com ${active.name} pelo WhatsApp`}
                     >
                       <WhatsAppIcon className="h-4 w-4" />
@@ -195,14 +200,19 @@ export function Services() {
               )}
             </m.ul>
           </AnimatePresence>
-          {filtered.length > SHORT_LIST && (
-            <div className="mt-6 text-center">
+          {filtered.length > SHORT_LIST_MOBILE && (
+            <div
+              className={cn(
+                "mt-5 text-center sm:mt-6",
+                filtered.length <= SHORT_LIST && "sm:hidden",
+              )}
+            >
               <button
                 type="button"
                 aria-expanded={expanded}
                 aria-controls="lista-servicos"
                 onClick={() => setExpandedKey(expanded ? null : listKey)}
-                className="rounded-full border border-brand-deep/50 px-5 py-2 text-sm font-medium text-brand-deep transition-colors hover:border-brand-deep hover:bg-brand-deep/10"
+                className="rounded-full border border-brand-deep/50 px-5 py-2.5 text-sm font-medium sm:py-2 text-brand-deep transition-colors hover:border-brand-deep hover:bg-brand-deep/10"
               >
                 {expanded ? "Ver menos" : `Ver todos os serviços (${filtered.length})`}
               </button>
