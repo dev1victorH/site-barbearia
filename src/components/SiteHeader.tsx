@@ -1,20 +1,14 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Calendar } from "lucide-react";
+import { NAV_LINKS } from "@/data/nav";
 import { BOOKING_URL } from "@/data/services";
 import { openExternal } from "@/lib/open-external";
-
-const links = [
-  { label: "Barbeiros e preços", href: "#servicos" },
-  { label: "Galeria", href: "#galeria" },
-  { label: "Nossa história", href: "/historia" },
-  { label: "Como chegar", href: "#como-chegar" },
-];
 
 /**
  * Menu do computador: aparece depois que o hero sai da tela e fica no topo,
  * para chegar a qualquer seção ou agendar sem rolar a página inteira.
- * No celular esse papel é da barra de agendamento no rodapé.
+ * No celular a navegação fica no MobileMenu.
  */
 export function SiteHeader() {
   const [visible, setVisible] = useState(false);
@@ -48,7 +42,7 @@ export function SiteHeader() {
               <span className="font-display text-lg tracking-[0.14em]">PAULO &amp; SONELY</span>
             </a>
             <nav aria-label="Principal" className="flex items-center gap-8">
-              {links.map((l) => (
+              {NAV_LINKS.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}

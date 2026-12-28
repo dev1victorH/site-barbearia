@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Calendar, MapPin, Pause, Play } from "lucide-react";
+import { Calendar, MapPin, Pause, Play, Star } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
 import { RevealLines } from "./RevealLines";
 import { WhatsAppIcon } from "./WhatsAppIcon";
-import { ADDRESS, BOOKING_URL, MAPS_URL, WHATSAPP_URL } from "@/data/services";
+import { ADDRESS, BOOKING_URL, GOOGLE_REVIEW_URL, MAPS_URL, WHATSAPP_URL } from "@/data/services";
 
 /**
  * Fim da página: o convite para agendar (agenda online e WhatsApp) junto com o como chegar.
@@ -109,9 +109,12 @@ export function HowToGetThere() {
               {ADDRESS.district} · {ADDRESS.city} ({ADDRESS.state})
             </span>
           </address>
-          <div className="mt-6">
+          <div className="mt-6 flex flex-wrap gap-3">
             <AnimatedButton href={MAPS_URL} size="md" variant="outline">
               <MapPin className="h-4 w-4" /> Abrir no Google Maps
+            </AnimatedButton>
+            <AnimatedButton href={GOOGLE_REVIEW_URL} size="md" variant="outline">
+              <Star className="h-4 w-4" /> Avalie no Google
             </AnimatedButton>
           </div>
         </div>

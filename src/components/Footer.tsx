@@ -1,6 +1,7 @@
 import type { MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Instagram } from "lucide-react";
+import { NAV_LINKS } from "@/data/nav";
 import { BOOKING_URL, WHATSAPP_URL } from "@/data/services";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/historia";
 import { OpeningHours } from "./OpeningHours";
@@ -9,10 +10,7 @@ import { YearsSeal } from "./YearsSeal";
 import { DevSignature } from "./DevSignature";
 
 const links = [
-  { label: "Barbeiros e preços", href: "#servicos" },
-  { label: "Galeria", href: "#galeria" },
-  { label: "Nossa história", href: "/historia" },
-  { label: "Como chegar", href: "#como-chegar" },
+  ...NAV_LINKS.map((l) => ({ ...l, external: false })),
   { label: "Agendar", href: BOOKING_URL, external: true },
   { label: "WhatsApp", href: WHATSAPP_URL, external: true },
 ];

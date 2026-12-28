@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Calendar } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
 import { BrandLogo } from "./BrandLogo";
+import { OpenStatusBadge } from "./OpenStatusBadge";
 import { RevealLines } from "./RevealLines";
 import { BOOKING_URL } from "@/data/services";
 import { shouldPlayIntro } from "@/lib/intro";
@@ -162,9 +163,16 @@ export function HeroScene() {
         },
       });
 
+      // autoAlpha: ao sumir, o texto também fica visibility:hidden, e os botões invisíveis
+      // não recebem clique nem foco por baixo do letreiro
       tl.to(
         copy.current,
-        { yPercent: -14, opacity: 0, ...(blurOut ? { filter: "blur(10px)" } : {}), duration: 0.3 },
+        {
+          yPercent: -14,
+          autoAlpha: 0,
+          ...(blurOut ? { filter: "blur(10px)" } : {}),
+          duration: 0.3,
+        },
         0,
       )
         .to(photoEl, { scale: ZOOM, duration: 0.55 }, 0)
@@ -267,6 +275,7 @@ export function HeroScene() {
                 Ver serviços
               </AnimatedButton>
             </div>
+            <OpenStatusBadge className="mt-6" />
           </div>
 
           {/* Convite discreto para rolar: some junto com o texto na primeira rolagem */}
@@ -297,7 +306,13 @@ export function HeroScene() {
           }}
         />
 
-        <div ref={logoBox} aria-hidden="true" className="absolute inset-0 z-20 opacity-0">
+        {/* Esta camada e a "paper" cobrem a tela inteira mesmo transparentes: sem
+            pointer-events-none elas engolem o clique nos botões do hero. */}
+        <div
+          ref={logoBox}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 opacity-0"
+        >
           <div
             className="absolute inset-0"
             style={{
@@ -366,7 +381,11 @@ export function HeroScene() {
           }}
         />
 
-        <div ref={paper} aria-hidden="true" className="absolute inset-0 z-40 bg-paper opacity-0" />
+        <div
+          ref={paper}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-40 bg-paper opacity-0"
+        />
       </div>
     </div>
   );
