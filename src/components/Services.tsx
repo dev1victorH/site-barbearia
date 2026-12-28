@@ -7,8 +7,8 @@ import {
   categories,
   professionals,
   whatsappServiceUrl,
+  type CategoryId,
 } from "@/data/services";
-import { useServices } from "./services-context";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { RevealLines } from "./RevealLines";
@@ -18,7 +18,8 @@ const SHORT_LIST = 6;
 const SHORT_LIST_MOBILE = 4;
 
 export function Services() {
-  const { proId, category, selectPro, setCategory } = useServices();
+  const [proId, setProId] = useState(professionals[0]!.id);
+  const [category, setCategory] = useState<CategoryId | "todos">("todos");
   const active = professionals.find((p) => p.id === proId)!;
   const filtered =
     category === "todos"
@@ -32,6 +33,12 @@ export function Services() {
   const listKey = `${active.id}-${category}`;
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
   const expanded = expandedKey === listKey;
+  const selectPro = (id: string) => {
+    setProId(id);
+    // O filtro escolhido pode não existir para o novo barbeiro: volta para "Todos".
+    const services = professionals.find((p) => p.id === id)?.services ?? [];
+    setCategory((c) => (services.some((s) => s.categoria === c) ? c : "todos"));
+  };
   const visible = expanded ? filtered : filtered.slice(0, SHORT_LIST);
 
   return (

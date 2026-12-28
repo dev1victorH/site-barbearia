@@ -1,11 +1,10 @@
-import type { MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Instagram } from "lucide-react";
 import { NAV_LINKS } from "@/data/nav";
 import { BOOKING_URL, WHATSAPP_URL } from "@/data/services";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/historia";
 import { OpeningHours } from "./OpeningHours";
-import { openExternal } from "@/lib/open-external";
+import { ExternalLink } from "@/components/ExternalLink";
 import { YearsSeal } from "./YearsSeal";
 import { DevSignature } from "./DevSignature";
 
@@ -14,6 +13,8 @@ const links = [
   { label: "Agendar", href: BOOKING_URL, external: true },
   { label: "WhatsApp", href: WHATSAPP_URL, external: true },
 ];
+
+const linkClass = "text-sm text-muted-foreground transition-colors hover:text-brand";
 
 /**
  * Rodapé enxuto: endereço, telefone e botões de agendar/WhatsApp já estão em
@@ -29,19 +30,15 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-12 gap-y-3 text-center sm:flex sm:flex-col sm:items-start sm:text-left">
               {links.map((l) => (
                 <li key={l.label}>
-                  <a
-                    href={l.href}
-                    {...(l.external
-                      ? {
-                          target: "_blank",
-                          rel: "noopener noreferrer",
-                          onClick: (e: MouseEvent<HTMLAnchorElement>) => openExternal(e, l.href),
-                        }
-                      : {})}
-                    className="text-sm text-muted-foreground transition-colors hover:text-brand"
-                  >
-                    {l.label}
-                  </a>
+                  {l.external ? (
+                    <ExternalLink href={l.href} className={linkClass}>
+                      {l.label}
+                    </ExternalLink>
+                  ) : (
+                    <a href={l.href} className={linkClass}>
+                      {l.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
@@ -62,18 +59,15 @@ export function Footer() {
             </Link>
           </div>
           <div className="text-center sm:justify-self-end sm:text-right">
-            <a
+            <ExternalLink
               href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => openExternal(e, INSTAGRAM_URL)}
               aria-label={`Instagram: @${INSTAGRAM_HANDLE}`}
               className="inline-flex items-center gap-2 rounded-full border border-brand/50 px-4 py-2 text-sm text-brand-soft transition-colors hover:border-brand-soft hover:bg-brand/10"
             >
               <Instagram className="h-4 w-4" /> @{INSTAGRAM_HANDLE}
-            </a>
+            </ExternalLink>
             <span className="label-caps mt-6 block text-muted-foreground">Horário</span>
-            <OpeningHours compact className="mx-auto mt-2 w-max sm:ml-auto sm:mr-0" />
+            <OpeningHours className="mx-auto mt-2 w-max sm:ml-auto sm:mr-0" />
           </div>
         </div>
         <div className="mt-6 flex flex-col sm:mt-14 items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">

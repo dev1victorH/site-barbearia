@@ -187,7 +187,7 @@ export function RealNumbers() {
           {statement.map(({ word, key }, i) => (
             <span key={i}>
               <span data-word className={`relative inline-block ${key ? "text-brand" : ""}`}>
-                <span className={key ? "gold-shimmer-md" : undefined}>{word}</span>
+                <span className={key ? "md:gold-shimmer" : undefined}>{word}</span>
                 {key && (
                   <span
                     data-underline

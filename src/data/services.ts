@@ -1,6 +1,6 @@
 export type CategoryId = "cortes" | "barba" | "combos" | "sobrancelha" | "tratamentos";
 
-export interface Service {
+interface Service {
   name: string;
   price: string;
   categoria: CategoryId;

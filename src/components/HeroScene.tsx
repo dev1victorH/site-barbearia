@@ -235,17 +235,17 @@ export function HeroScene() {
       >
         <img
           ref={photo}
-          src="/images/hero-barbearia-noite.webp"
-          srcSet="/images/hero-barbearia-noite-768.webp 768w, /images/hero-barbearia-noite-1280.webp 1280w, /images/hero-barbearia-noite.webp 1920w"
+          src="/images/hero-barbearia-clara.webp"
+          srcSet="/images/hero-barbearia-clara-768.webp 768w, /images/hero-barbearia-clara-1280.webp 1280w, /images/hero-barbearia-clara.webp 1920w"
           sizes="100vw"
           width={1920}
           height={1088}
-          alt="Interior da barbearia Paulo e Sonely à noite, com luz quente"
+          alt="Interior da barbearia Paulo e Sonely com as luzes acesas"
           fetchPriority="high"
           className="hero-photo absolute inset-0 h-full w-full object-cover will-change-transform"
           style={{ transformOrigin: "50% 62%" }}
         />
-        <div className="absolute inset-0 bg-background/60" />
+        <div className="absolute inset-0 bg-background/70" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/40" />
 
         <div

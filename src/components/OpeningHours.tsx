@@ -15,31 +15,21 @@ function todayInBrazil(): number {
  * Tabela de horários. A linha de hoje é destacada só no navegador (depois da
  * hidratação), para o HTML do servidor não depender da data.
  */
-export function OpeningHours({ className, compact }: { className?: string; compact?: boolean }) {
+export function OpeningHours({ className }: { className?: string }) {
   const [today, setToday] = useState<number | null>(null);
   useEffect(() => setToday(todayInBrazil()), []);
 
   return (
-    <dl className={cn("grid grid-cols-[auto_auto] gap-x-6 gap-y-1", className)}>
+    <dl className={cn("grid grid-cols-[auto_auto] gap-x-6 gap-y-1 text-sm", className)}>
       {OPENING_HOURS.map((row) => {
         const isToday = today !== null && row.days.includes(today);
         return (
           <div key={row.label} className="contents">
-            <dt
-              className={cn(isToday ? "text-brand" : "text-muted-foreground", compact && "text-sm")}
-            >
+            <dt className={isToday ? "text-brand" : "text-muted-foreground"}>
               {row.label}
               {isToday && <span className="sr-only"> (hoje)</span>}
             </dt>
-            <dd
-              className={cn(
-                "price-num text-right",
-                isToday && "text-brand",
-                compact ? "text-sm" : "text-lg",
-              )}
-            >
-              {row.hours}
-            </dd>
+            <dd className={cn("price-num text-right", isToday && "text-brand")}>{row.hours}</dd>
           </div>
         );
       })}
