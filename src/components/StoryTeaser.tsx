@@ -96,8 +96,8 @@ export function StoryTeaser() {
       // passar uma tela inteira vazia.
       className="relative z-[45] -mt-[12svh] overflow-hidden bg-[linear-gradient(to_bottom,transparent,var(--background)_12svh)] text-foreground md:-mt-[24svh] md:bg-[linear-gradient(to_bottom,transparent,var(--background)_24svh)]"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 pt-10 md:items-start pb-16 md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:pt-12 md:pb-24">
-        <div className="relative mx-auto w-[min(70vw,400px)]">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 pb-6 pt-6 md:items-start md:grid-cols-[0.9fr_1.1fr] md:gap-20 md:pt-12 md:pb-24">
+        <div className="relative mx-auto w-[58vw] max-w-[400px] md:w-[min(70vw,400px)]">
           <Link
             to="/historia"
             aria-label="Conheça a nossa história"
@@ -107,7 +107,7 @@ export function StoryTeaser() {
             <img
               src="/images/historia/fundadores-3.webp"
               srcSet="/images/historia/fundadores-3-400.webp 400w, /images/historia/fundadores-3-800.webp 800w, /images/historia/fundadores-3.webp 1132w"
-              sizes="min(70vw, 400px)"
+              sizes="(min-width: 768px) 400px, min(58vw, 400px)"
               alt="Paulo e Sonely, fundadores da barbearia"
               width={1132}
               height={1600}
@@ -136,11 +136,14 @@ export function StoryTeaser() {
             mutedFrom={1}
             className="mt-5 font-display text-[2.35rem] leading-[1.04] sm:text-5xl md:text-7xl"
           />
-          <p data-teaser-fade className="mt-7 max-w-md leading-relaxed text-muted-foreground">
+          <p
+            data-teaser-fade
+            className="mt-4 max-w-md md:mt-7 leading-relaxed text-muted-foreground"
+          >
             Antes da barbearia, foi a cozinha, um comodozinho e um espaço onde mal cabia uma pessoa.
             Conheça como Paulo e Sonely construíram tudo isso, juntos.
           </p>
-          <div data-cut aria-hidden className="relative mt-9 h-6 max-w-md">
+          <div data-cut aria-hidden className="relative mt-5 h-6 max-w-md md:mt-9">
             <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-brand-deep/35" />
             <span
               data-cut-line
@@ -155,7 +158,7 @@ export function StoryTeaser() {
           <Link
             data-teaser-fade
             to="/historia"
-            className="group mt-8 inline-flex items-center gap-3 rounded-lg border border-brand-deep/60 px-6 py-3 font-medium text-brand-deep transition-colors hover:border-brand-deep hover:bg-brand/10"
+            className="group mt-4 inline-flex md:mt-8 items-center gap-3 rounded-lg border border-brand-deep/60 px-6 py-3 font-medium text-brand-deep transition-colors hover:border-brand-deep hover:bg-brand/10"
           >
             Conheça nossa história
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />

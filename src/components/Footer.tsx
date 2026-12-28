@@ -23,7 +23,7 @@ const links = [
 export function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto max-w-[1600px] px-6 py-12 sm:px-10 sm:py-16 lg:px-16 xl:px-20">
+      <div className="mx-auto max-w-[1600px] px-6 py-7 sm:px-10 sm:py-16 lg:px-16 xl:px-20">
         <div className="grid grid-cols-1 justify-items-center gap-10 sm:gap-12 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
           <nav aria-label="Rodapé" className="hidden sm:block sm:justify-self-start">
             <ul className="grid grid-cols-2 gap-x-12 gap-y-3 text-center sm:flex sm:flex-col sm:items-start sm:text-left">
@@ -46,8 +46,9 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          {/* só o selo no centro (a logo já está no topo do site): rodapé mais limpo */}
-          <div className="order-first flex flex-col items-center sm:order-none">
+          {/* do tablet para cima (no celular o selo já aparece na foto dos donos);
+              só o selo no centro (a logo já está no topo do site): rodapé mais limpo */}
+          <div className="hidden flex-col items-center sm:flex">
             {/* o selo leva para a página da história; o aviso só aparece no hover/foco */}
             <Link
               to="/historia"
@@ -75,7 +76,7 @@ export function Footer() {
             <OpeningHours compact className="mx-auto mt-2 w-max sm:ml-auto sm:mr-0" />
           </div>
         </div>
-        <div className="mt-12 flex flex-col sm:mt-14 items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+        <div className="mt-6 flex flex-col sm:mt-14 items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
           <span>© {new Date().getFullYear()} Barbearia Paulo e Sonely</span>
           <DevSignature />
         </div>
