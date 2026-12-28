@@ -20,6 +20,12 @@ export const CARD_FEE_NOTICE = "Valores sujeitos a taxa adicional no crédito ou
 export const BOOKING_URL = "https://topsalao.com/app/index.html?id=30506";
 export const WHATSAPP_URL =
   "https://wa.me/5524988214214?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20barbearia%20Paulo%20e%20Sonely.";
+/** WhatsApp com o serviço e o profissional já escritos na mensagem. */
+export const whatsappServiceUrl = (service: string, professional: string) =>
+  `https://wa.me/5524988214214?text=${encodeURIComponent(
+    `Olá! Gostaria de agendar ${service} com ${professional} na barbearia Paulo e Sonely.`,
+  )}`;
+
 export interface OpeningRow {
   label: string;
   hours: string;

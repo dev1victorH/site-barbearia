@@ -11,6 +11,7 @@ import { StoryTeaser } from "@/components/StoryTeaser";
 import { Footer } from "@/components/Footer";
 import { HowToGetThere } from "@/components/HowToGetThere";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { MobileMenu } from "@/components/MobileMenu";
 import { SiteHeader } from "@/components/SiteHeader";
 import { OffscreenPauser } from "@/components/OffscreenPauser";
 import { ToneFade } from "@/components/ToneFade";
@@ -76,6 +77,7 @@ function Index() {
         <SmoothScroll />
         <IntroCurtain />
         <SiteHeader />
+        <MobileMenu />
         {/* Grão de filme sutil sobre o site inteiro */}
         <div aria-hidden="true" className="film-grain" />
 

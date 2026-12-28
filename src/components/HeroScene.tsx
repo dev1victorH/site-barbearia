@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Calendar } from "lucide-react";
 import { AnimatedButton } from "./AnimatedButton";
 import { BrandLogo } from "./BrandLogo";
+import { OpenStatusBadge } from "./OpenStatusBadge";
 import { RevealLines } from "./RevealLines";
 import { BOOKING_URL } from "@/data/services";
 import { shouldPlayIntro } from "@/lib/intro";
@@ -274,6 +275,7 @@ export function HeroScene() {
                 Ver serviços
               </AnimatedButton>
             </div>
+            <OpenStatusBadge className="mt-6" />
           </div>
 
           {/* Convite discreto para rolar: some junto com o texto na primeira rolagem */}

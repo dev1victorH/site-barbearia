@@ -1,9 +1,16 @@
 import { useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { AnimatedButton } from "./AnimatedButton";
-import { BOOKING_URL, CARD_FEE_NOTICE, categories, professionals } from "@/data/services";
+import {
+  BOOKING_URL,
+  CARD_FEE_NOTICE,
+  categories,
+  professionals,
+  whatsappServiceUrl,
+} from "@/data/services";
 import { useServices } from "./services-context";
 import { cn } from "@/lib/utils";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { RevealLines } from "./RevealLines";
 
 /** Quantos serviços aparecem antes do "Ver todos". */
@@ -16,6 +23,10 @@ export function Services() {
     category === "todos"
       ? active.services
       : active.services.filter((s) => s.categoria === category);
+  // Só os filtros que têm algum serviço deste barbeiro
+  const filters = categories.filter(
+    (c) => c.id === "todos" || active.services.some((s) => s.categoria === c.id),
+  );
   // Lista curta por padrão (a da Sol tem 16 itens); "Ver todos" vale só para o barbeiro e filtro atuais.
   const listKey = `${active.id}-${category}`;
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
@@ -100,7 +111,7 @@ export function Services() {
 
         {/* Filtro por categoria */}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          {categories.map((c) => {
+          {filters.map((c) => {
             const selected = c.id === category;
             return (
               <button
@@ -155,7 +166,7 @@ export function Services() {
                     {s.price}
                   </span>
                   {/* Com mouse o botão aparece no hover ou no foco do teclado; no toque fica sempre visível */}
-                  <span className="col-start-2 row-span-2 row-start-1 shrink-0 sm:transition-opacity sm:[@media(hover:hover)]:opacity-0 sm:[@media(hover:hover)]:group-focus-within:opacity-100 sm:[@media(hover:hover)]:group-hover:opacity-100">
+                  <span className="col-start-2 row-span-2 row-start-1 flex shrink-0 items-center gap-2 sm:transition-opacity sm:[@media(hover:hover)]:opacity-0 sm:[@media(hover:hover)]:group-focus-within:opacity-100 sm:[@media(hover:hover)]:group-hover:opacity-100">
                     <AnimatedButton
                       href={BOOKING_URL}
                       size="sm"
@@ -165,14 +176,21 @@ export function Services() {
                     >
                       Agendar →
                     </AnimatedButton>
+                    <AnimatedButton
+                      href={whatsappServiceUrl(s.name, active.name)}
+                      size="sm"
+                      variant="outline"
+                      className="h-10 w-10 border-brand-deep/50 bg-background/60 px-0 text-brand-deep hover:border-brand-deep hover:text-brand-deep sm:h-[30px] sm:w-[30px]"
+                      ariaLabel={`Pedir ${s.name} com ${active.name} pelo WhatsApp`}
+                    >
+                      <WhatsAppIcon className="h-4 w-4" />
+                    </AnimatedButton>
                   </span>
                 </m.li>
               ))}
               {filtered.length === 0 && (
                 <li className="py-8 text-center text-sm text-foreground/60">
-                  {active.services.length === 0
-                    ? `A lista de serviços de ${active.name} chega em breve. Enquanto isso, fale com a gente pelo WhatsApp.`
-                    : `Nenhum serviço nesta categoria para ${active.name}.`}
+                  {`A lista de serviços de ${active.name} chega em breve. Enquanto isso, fale com a gente pelo WhatsApp.`}
                 </li>
               )}
             </m.ul>

@@ -544,3 +544,11 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
     animation: none;
   }
 }
+
+/* Menu do celular: surge suave ao abrir (prefers-reduced-motion já desliga animações) */
+.mobile-menu[open] {
+  animation: mobile-menu-in 0.25s ease-out;
+}
+@keyframes mobile-menu-in {
+  from { opacity: 0; transform: translateY(-12px); }
+}
