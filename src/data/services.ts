@@ -56,6 +56,8 @@ export const ADDRESS = {
   state: "RJ",
 } as const;
 export const MAPS_URL = "https://maps.app.goo.gl/kcDCNJECPr96LuHE8";
+/** Abre direto a janela de avaliação no perfil do Google da barbearia. */
+export const GOOGLE_REVIEW_URL = "https://g.page/r/Ca0NzmD7puM7ECE/review";
 
 export const categories: { id: CategoryId | "todos"; label: string }[] = [
   { id: "todos", label: "Todos" },
